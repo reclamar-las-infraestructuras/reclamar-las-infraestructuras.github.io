@@ -1,0 +1,69 @@
+# Traducción al inglés de la página (index.html → en.html). Mismo formato que app.en.txt.
+
+@@@@
+<html lang="es">
+====
+<html lang="en">
+@@@@
+<title>Reclamar las infraestructuras</title>
+====
+<title>Reclaiming Infrastructures</title>
+@@@@
+<meta name="claude:search" content="Edición web interactiva del libro Reclamar las infraestructuras. La portada es una ciudad ilustrada en sección (cielo, calle y subsuelo) que se puede pulsar y mirar con tres lentes: pensar con, desde y como una infraestructura. Secciones Pensar (tres recorridos), Jugar (siete juegos en forma de baraja, con ficha imprimible y actividad), Aprender (lecturas y muro de imágenes) y El libro (visor página a página). Paleta alegre: azul, amarillo, verde y rojo sobre papel claro.">
+<meta name="description" content="Edición web interactiva de Reclamar las infraestructuras (La Aventura de Aprender, INTEF, 2017): una ciudad para pensar con, desde y como una infraestructura, siete juegos para salir a la calle y una biblioteca de recursos sobre infraestructuras, derechos y comunes urbanos.">
+<meta property="og:title" content="Reclamar las infraestructuras">
+<meta property="og:description" content="Nuestros derechos serán nuestras infraestructuras. Edición web interactiva del libro Reclamar las infraestructuras.">
+<meta property="og:url" content="https://reclamar-las-infraestructuras.github.io/">
+====
+<meta name="claude:search" content="English version of the interactive web edition of the book Reclamar las infraestructuras (Reclaiming Infrastructures). The home page is an illustrated city in cross-section (sky, street and underground) that can be tapped and viewed through three lenses: thinking with, from and as an infrastructure. Sections Think (three routes), Play (seven games as a deck of cards, with printable cards and activities), Learn (readings and image wall) and The book (page-by-page viewer of the Spanish original).">
+<meta name="description" content="Interactive web edition of Reclaiming Infrastructures (La Aventura de Aprender, INTEF, 2017): a city for thinking with, from and as an infrastructure, seven games for going out into the street and a library of resources on infrastructures, rights and the urban commons.">
+<meta property="og:title" content="Reclaiming Infrastructures">
+<meta property="og:description" content="Our rights will be our infrastructures. Interactive web edition of the book Reclaiming Infrastructures.">
+<meta property="og:url" content="https://reclamar-las-infraestructuras.github.io/en.html">
+@@@@
+<meta property="og:locale" content="es_ES">
+====
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+@@@@
+<a class="visually-hidden" href="#main">Saltar al contenido</a>
+====
+<a class="visually-hidden" href="#main">Skip to content</a>
+@@@@
+aria-label="Reclamar las infraestructuras, inicio"><img src="arte/megafono.webp" alt="" width="78" height="50"><span class="brand-t" aria-hidden="true"><b>Reclamar</b><i>las infraestructuras</i></span></a>
+    <nav class="modes" aria-label="Secciones">
+      <a href="#pensar" data-nav="pensar" class="m-pensar">Pensar</a>
+      <a href="#jugar" data-nav="jugar" class="m-jugar">Jugar</a>
+      <a href="#aprender" data-nav="aprender" class="m-aprender">Aprender</a>
+      <a href="#libro" data-nav="libro" class="m-libro">El libro</a>
+====
+aria-label="Reclaiming Infrastructures, home"><img src="arte/megafono.webp" alt="" width="78" height="50"><span class="brand-t" aria-hidden="true"><b>Reclaiming</b><i>infrastructures</i></span></a>
+    <nav class="modes" aria-label="Sections">
+      <a href="#pensar" data-nav="pensar" class="m-pensar">Think</a>
+      <a href="#jugar" data-nav="jugar" class="m-jugar">Play</a>
+      <a href="#aprender" data-nav="aprender" class="m-aprender">Learn</a>
+      <a href="#libro" data-nav="libro" class="m-libro">The book</a>
+@@@@
+<a class="lang-btn" id="langBtn" href="en.html" hreflang="en" lang="en" title="Read this website in English" aria-label="English version">EN</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar entre modo claro y oscuro">
+====
+<a class="lang-btn" id="langBtn" href="./" hreflang="es" lang="es" title="Leer esta web en español" aria-label="Versión en español">ES</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">
+@@@@
+<p class="muted">Cargando el libro…</p>
+====
+<p class="muted">Loading the book…</p>
+@@@@
+<p><b>Reclamar las infraestructuras</b> · Alberto&nbsp;Corsín&nbsp;Jiménez · La Aventura de Aprender (INTEF), 2017</p>
+    <p>Licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Las imágenes conservan la licencia de sus autoras y autores. <a href="#libro">Créditos y cómo citar</a>
+====
+<p><b>Reclaiming Infrastructures</b> (<i lang="es">Reclamar las infraestructuras</i>) · Alberto&nbsp;Corsín&nbsp;Jiménez · La Aventura de Aprender (INTEF), 2017 · English translation of the web edition</p>
+    <p>Licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0</a>. The images keep their authors' licences. <a href="#libro">Credits and how to cite</a>
+@@@@
+<script src="app.js"></script>
+====
+<script src="app.en.js"></script>
+@@@@
+<!-- GoatCounter: cuenta también cada sección (#pensar, #jugar…), porque la web navega por hash -->
+====
+<!-- GoatCounter: counts each section too (#pensar, #jugar…), because the site navigates by hash -->

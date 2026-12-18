@@ -102,9 +102,12 @@ h3 { font-size: 1.2rem; }
 .m-libro { --c: var(--c-libro) !important; }
 .theme-btn { flex: none; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 999px; width: 2.3rem; height: 2.3rem; cursor: pointer; display: grid; place-items: center; }
 .theme-btn svg { width: 1.05rem; height: 1.05rem; }
+.top-tools { display: flex; align-items: center; gap: .4rem; }
+.lang-btn { flex: none; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 999px; min-width: 2.3rem; height: 2.3rem; padding: 0 .55rem; display: grid; place-items: center; font: 800 .8rem/1 var(--f-ui, Overpass, sans-serif); letter-spacing: .06em; color: inherit; text-decoration: none; }
+.lang-btn:hover { background: var(--c-pensar); border-color: var(--c-pensar); color: #fff; }
 @media (max-width: 760px) {
   .top .wrap { grid-template-columns: 1fr auto; grid-template-areas: "brand theme" "nav nav"; gap: .2rem .6rem; padding-block: 10px 6px; }
-  .brand { grid-area: brand; gap: .6rem; } .theme-btn { grid-area: theme; }
+  .brand { grid-area: brand; gap: .6rem; } .top-tools { grid-area: theme; }
   .brand img { width: 58px; } .brand-t b { font-size: .78rem; } .brand-t i { font-size: 1.25rem; }
   .modes { grid-area: nav; justify-content: space-between; flex-wrap: nowrap; gap: .1rem; margin-inline: -6px; }
   .modes a { padding: .5rem .62rem .45rem; font-size: .93rem; gap: .35rem; }

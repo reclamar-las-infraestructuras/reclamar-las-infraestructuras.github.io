@@ -1,0 +1,1179 @@
+# Traducción al inglés de la interfaz (app.js → app.en.js).
+# Cada par: «@@@@», el fragmento exacto de app.js, «====» y su traducción.
+# i18n/build_en.py sustituye todas las apariciones y avisa si un fragmento ya no existe en app.js.
+
+@@@@
+fetch('content.json')
+====
+fetch('content.en.json')
+@@@@
+toast('Copiado al portapapeles'), () => toast('No se ha podido copiar: selecciona el texto a mano')
+====
+toast('Copied to clipboard'), () => toast('Could not copy: please select the text by hand')
+@@@@
+ext(i.src, 'Original') : ''} <span class="muted">(pág. ${i.page})</span>
+====
+ext(i.src, 'Original') : ''} <span class="muted">(book p. ${i.page})</span>
+@@@@
+lb.innerHTML = `<img src="${i.img}" alt="${esc(i.alt)}"><p>${credit(i)}</p><button type="button" aria-label="Cerrar">×</button>`;
+====
+lb.innerHTML = `<img src="${i.img}" alt="${esc(i.alt)}"><p>${credit(i)}</p><button type="button" aria-label="Close">×</button>`;
+@@@@
+con: { n: 'I', t: 'Pensar con las infraestructuras', tema: 'pensar-con' },
+====
+con: { n: 'I', t: 'Thinking with infrastructures', tema: 'pensar-con' },
+@@@@
+desde: { n: 'II', t: 'Pensar desde las infraestructuras', tema: 'pensar-desde' },
+====
+desde: { n: 'II', t: 'Thinking from infrastructures', tema: 'pensar-desde' },
+@@@@
+como: { n: 'III', t: 'Pensar como una infraestructura', tema: 'pensar-como' }
+====
+como: { n: 'III', t: 'Thinking as an infrastructure', tema: 'pensar-como' }
+@@@@
+const range = p => p.length > 1 ? `págs. ${p[0]}–${p[p.length - 1]}` : `pág. ${p[0]}`;
+====
+const range = p => p.length > 1 ? `pp. ${p[0]}–${p[p.length - 1]}` : `p. ${p[0]}`;
+@@@@
+derecho: 'En las barriadas de Lima, a falta de red pública, los vecinos tendieron mallas para atrapar la niebla. Con palos, plásticos y tanques construyeron el derecho humano al agua que nadie les daba.',
+====
+derecho: 'In the barriadas of Lima, with no public network, residents strung up nets to catch the fog. With poles, plastic and tanks they built the human right to water that nobody would give them.',
+@@@@
+'que-es': 'La definición clásica describe las infraestructuras como aquello que sostiene y apuntala otra cosa «desde abajo». No nos percatamos de su existencia hasta que se rompen.',
+====
+'que-es': 'The classic definition describes infrastructures as that which supports and props up something else “from below”. We do not notice they exist until they break.',
+@@@@
+'hacerse-cargo': '«Hacerse cargo» alude a nuestras obligaciones: aceptar que habitamos un problema que nos atraviesa, y buscar maneras de cuidarlo en común.',
+====
+'hacerse-cargo': '“Taking charge” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
+@@@@
+'jugar-con': 'Tomarse algo en serio, jugando: poner «en juego» lo que nos concierne para buscarle quiebros y travesuras a la realidad.',
+====
+'jugar-con': 'Taking something seriously, by playing: putting what concerns us “into play” to find feints and mischief in reality.',
+@@@@
+'sacar-a-la-luz': 'Tenderos colectivos de ropa, apaños de antenas, rampas y resaltos: infraestructuras que no son ni públicas ni privadas y nos permiten sortear en común las rigideces de la ciudad.',
+====
+'sacar-a-la-luz': 'Shared washing lines, improvised aerials, ramps and speed bumps: infrastructures that are neither public nor private and let us get around the rigidities of the city in common.',
+@@@@
+hablar: 'Una infraestructura está «abierta» si podemos examinarla, copiar y modificar su diseño, y distribuir las nuevas versiones en condiciones de apertura idénticas.',
+====
+hablar: 'An infrastructure is “open” if we can examine it, copy and modify its design, and distribute the new versions under identical conditions of openness.',
+@@@@
+complicidades: '¿Qué sistema de organización informal permite a cuatro o seis equipos jugar a la vez en una misma cancha? Una infraestructura que no se puede tocar ni ver.',
+====
+complicidades: 'What informal system of organisation lets four or six teams play at once on the same court? An infrastructure that can be neither touched nor seen.',
+@@@@
+'buscar-las-cosquillas': 'Carmen vive en un bonito bajo que se inunda cada vez que llueve fuerte. Hasta que un día decide investigar por su cuenta.',
+====
+'buscar-las-cosquillas': 'Carmen lives in a lovely ground-floor flat that floods every time it rains heavily. Until one day she decides to investigate on her own.',
+@@@@
+'hacer-mapas': 'Hacer un mapa nos permite poner juntos, en un mismo plano, asuntos que creíamos de cada cual. El mapa se convierte en la primera infraestructura de nuestro problema.',
+====
+'hacer-mapas': 'Making a map lets us bring together, on a single plane, matters we thought belonged to each of us alone. The map becomes the first infrastructure of our problem.',
+@@@@
+controversias: '¿Cómo invitamos a una infraestructura a sentarse a la mesa? ¿A quién sentaríamos para comprender mejor el problema? ¿Y qué datos nos ayudarían?',
+====
+controversias: 'How do we invite an infrastructure to sit at the table? Whom would we seat there to understand the problem better? And what data would help us?',
+@@@@
+'echar-a-volar': '¿Y si en vez de la biblioteca del barrio pensáramos el barrio como biblioteca? Echar a volar significa perder el miedo a imaginar, a especular, a diseñar.'
+====
+'echar-a-volar': 'What if, instead of the neighbourhood library, we thought of the neighbourhood as a library? Taking flight means losing our fear of imagining, speculating, designing.'
+@@@@
+con: { tema: 'pensar-con', t: 'Pensar con', p: 'Mueve la linterna por la ciudad: saca a la luz las infraestructuras humildes y disimuladas.', ids: ['sacar-a-la-luz', 'hablar'] },
+====
+con: { tema: 'pensar-con', t: 'Thinking with', p: 'Move the torch around the city: bring the humble, inconspicuous infrastructures to light.', ids: ['sacar-a-la-luz', 'hablar'] },
+@@@@
+desde: { tema: 'pensar-desde', t: 'Pensar desde', p: 'La ciudad habitada: recorridos, flujos de agua y de datos. Las infraestructuras como complicidades.', ids: ['complicidades', 'buscar-las-cosquillas', 'hacer-mapas'] },
+====
+desde: { tema: 'pensar-desde', t: 'Thinking from', p: 'The inhabited city: routes, flows of water and of data. Infrastructures as complicities.', ids: ['complicidades', 'buscar-las-cosquillas', 'hacer-mapas'] },
+@@@@
+como: { tema: 'pensar-como', t: 'Pensar como', p: 'Todo está conectado con todo: la ciudad se vuelve mutante y cada problema se puede mudar de sitio.', ids: ['controversias', 'echar-a-volar'] }
+====
+como: { tema: 'pensar-como', t: 'Thinking as', p: 'Everything is connected to everything: the city turns mutant and every problem can be moved elsewhere.', ids: ['controversias', 'echar-a-volar'] }
+@@@@
+label: 'Los atrapanieblas de Lima'
+====
+label: 'The fog catchers of Lima'
+@@@@
+>atrapanieblas</text>
+====
+>fog catchers</text>
+@@@@
+label: 'Una corrala con su tendedero'
+====
+label: 'A tenement courtyard with its washing line'
+@@@@
+>tendedero colectivo</text>
+====
+>shared washing line</text>
+@@@@
+>apaño de antenas</text>
+====
+>improvised aerials</text>
+@@@@
+label: 'Una terraza con la sombrilla apuntalada'
+====
+label: 'A café terrace with its propped-up umbrella'
+@@@@
+>sombrilla apuntalada</text>
+====
+>propped-up umbrella</text>
+@@@@
+label: 'Una rampa hecha por el barrio'
+====
+label: 'A ramp built by the neighbourhood'
+@@@@
+>HECHO POR</text><text class="sx-sign xs dark" x="57" y="487">EL BARRIO</text>
+====
+>BUILT BY</text><text class="sx-sign xs dark" x="57" y="487">NEIGHBOURS</text>
+@@@@
+>autoconstrucción</text>
+====
+>self-building</text>
+@@@@
+label: 'Una cancha compartida'
+====
+label: 'A shared court'
+@@@@
+>complicidades</text>
+====
+>complicities</text>
+@@@@
+label: 'El bajo de Carmen'
+====
+label: 'Carmen\'s ground-floor flat'
+@@@@
+vsign: 'AGUAS'
+====
+vsign: 'WATER'
+@@@@
+>alcantarilla que se desborda</text>
+====
+>overflowing sewer</text>
+@@@@
+label: 'Bajar al subsuelo'
+====
+label: 'Go down underground'
+@@@@
+label: 'Una cúpula autoconstruida'
+====
+label: 'A self-built dome'
+@@@@
+>cuidado en común</text>
+====
+>care in common</text>
+@@@@
+label: 'Un mapa en la calle'
+====
+label: 'A map in the street'
+@@@@
+>MAPA</text>
+====
+>MAP</text>
+@@@@
+label: 'Una mesa con un sensor'
+====
+label: 'A table with a sensor'
+@@@@
+>sensor de contaminación</text>
+====
+>pollution sensor</text>
+@@@@
+label: 'El barrio como biblioteca'
+====
+label: 'The neighbourhood as a library'
+@@@@
+'BIBLIOTECA PÚBLICA'
+====
+'PUBLIC LIBRARY'
+@@@@
+>el barrio como biblioteca</text>
+====
+>the neighbourhood as a library</text>
+@@@@
+flag(ex('sacar-a-la-luz') + 150, 316, 'RECLAMAR') + flag(ex('buscar-las-cosquillas') + 90, 316, 'DERECHOS', '#3d6b5a')
+====
+flag(ex('sacar-a-la-luz') + 150, 316, 'RECLAIM') + flag(ex('buscar-las-cosquillas') + 90, 316, 'RIGHTS', '#3d6b5a')
+@@@@
+aria-label="El subsuelo: qué es una infraestructura"
+====
+aria-label="Underground: what an infrastructure is"
+@@@@
+<text class="sub-t" x="24" y="586">A · Cables y fibra</text><text class="sub-t" x="24" y="626">B · Red de distribución de agua</text><text class="sub-t" x="24" y="676">C · Alcantarillado</text><text class="sub-t" x="24" y="862">D · Arroyo enterrado</text>
+====
+<text class="sub-t" x="24" y="586">A · Cables and fibre</text><text class="sub-t" x="24" y="626">B · Water distribution network</text><text class="sub-t" x="24" y="676">C · Sewers</text><text class="sub-t" x="24" y="862">D · Buried stream</text>
+@@@@
+aria-label="Una cometa: infraestructuras que echan a volar"
+====
+aria-label="A kite: infrastructures that take flight"
+@@@@
+>echar a volar</text>
+====
+>taking flight</text>
+@@@@
+aria-label="Grabado de una calle en sección: el cielo con los atrapanieblas y los cables, la calle con sus edificios y el subsuelo con sus conducciones. Cada elemento lleva a un capítulo o a un juego."
+====
+aria-label="Engraving of a street in cross-section: the sky with the fog catchers and the wires, the street with its buildings and the underground with its pipes. Each element leads to a chapter or a game."
+@@@@
+aria-pressed="false" title="${esc(LENS[k].t)}: cambiar la mirada sobre la ciudad">${k}</button>
+====
+aria-pressed="false" title="${esc(LENS[k].t)}: change how you look at the city">${({ con: 'with', desde: 'from', como: 'as' })[k]}</button>
+@@@@
+<h1>Nuestros derechos serán nuestras <span class="sq">infraestructuras</span></h1>
+====
+<h1>Our rights will be our <span class="sq">infrastructures</span></h1>
+@@@@
+<p>Esta web es la edición interactiva digital del libro <em>Reclamar las infraestructuras</em>. Desde aquí queremos invitarte a pensar y soñar otras infraestructuras para tus derechos y aspiraciones.</p>
+====
+<p>This website is the interactive digital edition of the book <em>Reclamar las infraestructuras</em> (Reclaiming Infrastructures). From here we want to invite you to think about and dream up other infrastructures for your rights and aspirations.</p>
+@@@@
+<p>Pulsa y juega con el cielo, la calle o el subsuelo de la ciudad para pensar ${lw('con')} las infraestructuras, para pensar ${lw('desde')} las infraestructuras o para pensar ${lw('como')} una infraestructura.</p>
+====
+<p>Tap and play with the sky, the street or the underground of the city to think ${lw('con')} infrastructures, to think ${lw('desde')} infrastructures or to think ${lw('como')} an infrastructure.</p>
+@@@@
+<p>Además, puedes leer aquí mismo <a class="il il-libro" href="#visor-1">el libro en su edición original</a>, navegar e interactuar con <a class="il il-jugar" href="#jugar">los juegos que propone el libro</a> o consultar <a class="il il-aprender" href="#aprender">los recursos bibliográficos y digitales</a> que se citan en el texto (¡además de enlazar a muchos otros nuevos!).</p>
+====
+<p>You can also read <a class="il il-libro" href="#visor-1">the book in its original Spanish edition</a> right here, browse and interact with <a class="il il-jugar" href="#jugar">the games the book proposes</a> or look up <a class="il il-aprender" href="#aprender">the bibliographic and digital resources</a> cited in the text (and we link to many new ones too!).</p>
+@@@@
+La cometa, el tendedero, la alcantarilla… ¡todo se puede pulsar!</p>
+====
+The kite, the washing line, the sewer… you can tap on everything!</p>
+@@@@
+<p class="urbe-hint">La flecha roja junto a la alcantarilla te lleva <a href="#subsuelo">bajo tierra</a>. <span class="only-touch">Desliza para recorrer la calle.</span></p>
+====
+<p class="urbe-hint">The red arrow next to the sewer takes you <a href="#subsuelo">underground</a>. <span class="only-touch">Swipe to move along the street.</span></p>
+@@@@
+const kick = isT ? `Capítulo ${o.num}` : `Juego ${o.num} · ${PARTS[o.part].t}`;
+====
+const kick = isT ? `Chapter ${o.num}` : `Game ${o.num} · ${PARTS[o.part].t}`;
+@@@@
+<button class="drawer-x" type="button" aria-label="Cerrar">×</button>
+====
+<button class="drawer-x" type="button" aria-label="Close">×</button>
+@@@@
+? `<a class="btn" href="#capitulo-${o.id}">Leer el capítulo</a>${o.juegos[0] ? `<a class="btn ghost" href="#juego-${o.juegos[0]}">Jugar</a>` : ''}`
+====
+? `<a class="btn" href="#capitulo-${o.id}">Read the chapter</a>${o.juegos[0] ? `<a class="btn ghost" href="#juego-${o.juegos[0]}">Play</a>` : ''}`
+@@@@
+: `<a class="btn" href="#juego-${o.id}/actividad">Jugar aquí</a><a class="btn ghost" href="#juego-${o.id}">Ficha</a><a class="btn ghost" href="#juego-${o.id}/texto">Leer</a>`}</div>`;
+====
+: `<a class="btn" href="#juego-${o.id}/actividad">Play here</a><a class="btn ghost" href="#juego-${o.id}">Game card</a><a class="btn ghost" href="#juego-${o.id}/texto">Read</a>`}</div>`;
+@@@@
+aria-label="Quitar esta mirada">×</button>
+====
+aria-label="Remove this way of looking">×</button>
+@@@@
+<p class="ln-go"><a href="#capitulo-${t.id}">Leer el capítulo</a>
+====
+<p class="ln-go"><a href="#capitulo-${t.id}">Read the chapter</a>
+@@@@
+{ k: 'Buscar las cosquillas', h: 'Bajar al subsuelo', t: 'Las grandes infraestructuras imponen. Su complejidad y su tamaño le quitan el aliento a cualquiera. Pero eso no significa que lo tengan todo resuelto. Bajemos a ver una.' },
+====
+{ k: 'Finding the ticklish spots', h: 'Going underground', t: 'Large infrastructures are imposing. Their complexity and size would take anyone\'s breath away. But that does not mean they have everything worked out. Let\'s go down and look at one.' },
+@@@@
+{ k: 'El Canal de Isabel II', n: 'ciclo', t: 'En Madrid, la empresa pública que gestiona el ciclo integral del agua, desde su captura hasta su saneamiento, es el Canal de Isabel II.' },
+====
+{ k: 'The Canal de Isabel II', n: 'ciclo', t: 'In Madrid, the public company that manages the integrated water cycle, from capture to treatment, is the Canal de Isabel II.' },
+@@@@
+{ k: 'Red de distribución', n: 17434, u: 'km', t: 'Una red de distribución de 17.434 km lleva el agua bajo las calles hasta cada casa.' },
+====
+{ k: 'Distribution network', n: 17434, u: 'km', t: 'A 17,434 km distribution network carries water beneath the streets to every home.' },
+@@@@
+{ k: 'Red de saneamiento', n: 14018, u: 'km', t: 'Otra red, de 14.018 km, se la lleva de vuelta. Además: 14 potabilizadoras, 157 depuradoras, 384 depósitos y 23 plantas de reutilización.' },
+====
+{ k: 'Sewerage network', n: 14018, u: 'km', t: 'Another network, 14,018 km long, takes it away again. Plus: 14 drinking water plants, 157 wastewater treatment plants, 384 reservoirs and 23 reuse plants.' },
+@@@@
+{ k: 'Telecontrol', n: 19000, u: 'sensores', t: 'Para dar cuenta de todo ello, un sistema de telecontrol con 19.000 sensores en 1.664 ubicaciones informa del funcionamiento de la red o alerta de fallos.' },
+====
+{ k: 'Remote control', n: 19000, u: 'sensors', t: 'To keep track of it all, a remote control system with 19,000 sensors at 1,664 locations reports on how the network is working or warns of failures.' },
+@@@@
+{ k: 'Carmen', h: 'Llueve', t: 'Imaginemos a Carmen, que vive feliz en un bonito bajo. Un día, tras una lluvia torrencial, descubre que el bajo se ha inundado por el desbordamiento del alcantarillado cercano.' },
+====
+{ k: 'Carmen', h: 'It rains', t: 'Let\'s imagine Carmen, who lives happily in a lovely ground-floor flat. One day, after torrential rain, she finds the flat has flooded because a nearby sewer has overflowed.' },
+@@@@
+{ k: 'Carmen', h: 'Vuelve a ocurrir', t: 'Llama al Canal. Los técnicos le aseguran que no volverá a ocurrir. Pero vuelve a ocurrir, no una, ni dos, sino varias veces más.' },
+====
+{ k: 'Carmen', h: 'It happens again', t: 'She calls the Canal. The technicians assure her it will not happen again. But it does happen again, not once, not twice, but several more times.' },
+@@@@
+{ k: 'Carmen investiga', h: 'Cruzar datos', t: 'Carmen consulta los planos de la red de su barrio y el histórico del telecontrol en temporada de lluvias, y lo contrasta con los datos de la Agencia Estatal de Meteorología. Abre un blog e invita a otras personas con el mismo problema.' },
+====
+{ k: 'Carmen investigates', h: 'Cross-referencing data', t: 'Carmen looks up the network plans for her neighbourhood and the remote control history for the rainy season, and checks them against data from the State Meteorological Agency. She starts a blog and invites other people with the same problem.' },
+@@@@
+{ k: 'Se suman personas', h: 'El mapa habla', t: 'Los fallos se concentran en los barrios con dotaciones más antiguas, construidas sobre el curso de ríos subterráneos. Cruzan unos datos con otros y el mapa «habla»: a dotaciones más antiguas, mayor pérdida de derechos.' },
+====
+{ k: 'More people join', h: 'The map speaks', t: 'The failures are concentrated in neighbourhoods with the oldest facilities, built along the course of underground rivers. They cross-reference the data and the map “speaks”: the older the facilities, the greater the loss of rights.' },
+@@@@
+{ k: 'Ahora dejemos de imaginar', h: 'Datos cerrados', t: 'En el mundo real Carmen no habría podido hacerlo: los datos de los 19.000 sensores del Canal no son abiertos. Son de uso exclusivo de la empresa, aunque sea pública. Con ellos no se puede jugar: no hay manera de buscarles las cosquillas.' }
+====
+{ k: 'Now let\'s stop imagining', h: 'Closed data', t: 'In the real world Carmen could not have done it: the data from the Canal\'s 19,000 sensors are not open. They are for the company\'s exclusive use, even though it is a public company. They cannot be played with: there is no way to find their ticklish spots.' }
+@@@@
+aria-label="Plano de un barrio con sus redes de agua, sensores y un arroyo enterrado"
+====
+aria-label="Map of a neighbourhood with its water networks, sensors and a buried stream"
+@@@@
+<text class="c-lbl c-lbl-river" x="70" y="170">arroyo enterrado</text>
+====
+<text class="c-lbl c-lbl-river" x="70" y="170">buried stream</text>
+@@@@
+<text class="c-lbl c-lbl-old" x="40" y="590">dotaciones antiguas</text>
+====
+<text class="c-lbl c-lbl-old" x="40" y="590">old facilities</text>
+@@@@
+>DATOS CERRADOS</text>
+====
+>CLOSED DATA</text>
+@@@@
+s.n.toLocaleString('es-ES')
+====
+s.n.toLocaleString('en-GB')
+@@@@
+<a class="btn" href="#juego-buscar-las-cosquillas/actividad">Jugar a buscar las cosquillas</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">Leer el texto completo</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">¿Datos que sí son abiertos? <a href="#aprender/dato">AEMET OpenData, datos de calidad del aire de Madrid…</a></p>
+====
+<a class="btn" href="#juego-buscar-las-cosquillas/actividad">Play at finding the ticklish spots</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">Read the full text</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">Data that are open? <a href="#aprender/dato">AEMET OpenData, Madrid air quality data…</a></p>
+@@@@
+<a class="back-city ui" href="#inicio">↑ Volver a la calle</a>
+====
+<a class="back-city ui" href="#inicio">↑ Back to the street</a>
+@@@@
+aria-label="Detalle de la ilustración de la ciudad"
+====
+aria-label="Detail of the city illustration"
+@@@@
+<span>Lám. ${ROMAN[n] || n}</span>
+====
+<span>Plate ${ROMAN[n] || n}</span>
+@@@@
+id === 'que-es' ? 'El subsuelo de la ciudad' : ''
+====
+id === 'que-es' ? 'The city\'s underground' : ''
+@@@@
+derecho: { 2: { h: 'Los cazadores de nubes, hoy', t: 'Chakad Ojani ha estudiado durante años los atrapanieblas de Lima: cómo atrapar la niebla crea nuevas relaciones sociales y ecológicas.', r: ['ojani-2027', 'ng-atrapanieblas'] }, 5: { h: 'El derecho al agua', t: 'La Asamblea General de la ONU actualizó en 2023 la resolución de 2010.', r: ['res-64-292', 'onu-agua-2023'] } },
+====
+derecho: { 2: { h: 'The cloud catchers today', t: 'Chakad Ojani has spent years studying Lima\'s fog catchers: how catching fog creates new social and ecological relations.', r: ['ojani-2027', 'ng-atrapanieblas'] }, 5: { h: 'The right to water', t: 'In 2023 the UN General Assembly updated the 2010 resolution.', r: ['res-64-292', 'onu-agua-2023'] } },
+@@@@
+'que-es': { 1: { h: 'Visibles cuando fallan', t: 'Susan Leigh Star propuso estudiar las infraestructuras justo por eso: porque solo las vemos cuando se rompen.', r: ['star-1999', 'larkin-2013'] }, 3: { h: 'Bajo nuestros pies', r: ['chachra-2023'], href: '#subsuelo', hl: 'Bajar al subsuelo de la ciudad' } },
+====
+'que-es': { 1: { h: 'Visible when they fail', t: 'Susan Leigh Star proposed studying infrastructures for precisely that reason: because we only see them when they break.', r: ['star-1999', 'larkin-2013'] }, 3: { h: 'Beneath our feet', r: ['chachra-2023'], href: '#subsuelo', hl: 'Go down beneath the city' } },
+@@@@
+'hacerse-cargo': { 1: { h: 'Personas como infraestructura', t: 'En Johannesburgo, AbdouMaliq Simone vio cómo las propias redes de personas sostienen la ciudad.', r: ['simone-2004'] }, 2: { h: 'Infraestructuras de lo común', r: ['berlant-2016', 'free-culture'] } },
+====
+'hacerse-cargo': { 1: { h: 'People as infrastructure', t: 'In Johannesburg, AbdouMaliq Simone saw how networks of people themselves hold the city up.', r: ['simone-2004'] }, 2: { h: 'Infrastructures of the commons', r: ['berlant-2016', 'free-culture'] } },
+@@@@
+'jugar-con': { 1: { h: 'Hecho por el barrio', r: ['autobarrios', 'open-source-pedagogy'] } },
+====
+'jugar-con': { 1: { h: 'Built by the neighbourhood', r: ['autobarrios', 'open-source-pedagogy'] } },
+@@@@
+'pensar-con': { 0: { h: 'Un catálogo de apaños', t: 'Cacharreos y tecnologías mundanas de medio mundo, documentados en detalle.', r: ['inteligencias-colectivas'] } },
+====
+'pensar-con': { 0: { h: 'A catalogue of fixes', t: 'Tinkerings and mundane technologies from across half the world, documented in detail.', r: ['inteligencias-colectivas'] } },
+@@@@
+'pensar-desde': { 0: { h: 'Herramientas para habitar', r: ['caja-herramientas', 'mapeo-colectivo'] } },
+====
+'pensar-desde': { 0: { h: 'Tools for inhabiting', r: ['caja-herramientas', 'mapeo-colectivo'] } },
+@@@@
+'pensar-como': { 2: { h: 'La red del Canal', t: 'Este ejemplo, convertido en un recorrido.', href: '#subsuelo', hl: 'Bajar al subsuelo con Carmen' }, 4: { h: 'Otras inteligencias urbanas', r: ['mapping-controversies', 'mattern-city'] } },
+====
+'pensar-como': { 2: { h: 'The Canal\'s network', t: 'This example, turned into a journey.', href: '#subsuelo', hl: 'Go underground with Carmen' }, 4: { h: 'Other urban intelligences', r: ['mapping-controversies', 'mattern-city'] } },
+@@@@
+'sacar-a-la-luz': { 4: { h: 'Infraestructuras humildes', r: ['inteligencias-colectivas', 'star-1999'] } },
+====
+'sacar-a-la-luz': { 4: { h: 'Humble infrastructures', r: ['inteligencias-colectivas', 'star-1999'] } },
+@@@@
+hablar: { 3: { h: 'Licencias libres', r: ['creative-commons'], href: '#juego-hablar/actividad', hl: 'Elegir una licencia aquí' }, 4: { h: 'Dónde publicar', t: 'Documentación abierta y repositorios para que otras personas trabajen a partir de vuestro diseño.', r: ['github', 'oshwa'] }, 5: { h: 'Datos abiertos', href: '#aprender/dato', hl: 'Fuentes de datos abiertos' } },
+====
+hablar: { 3: { h: 'Free licences', r: ['creative-commons'], href: '#juego-hablar/actividad', hl: 'Choose a licence here' }, 4: { h: 'Where to publish', t: 'Open documentation and repositories so that other people can work from your design.', r: ['github', 'oshwa'] }, 5: { h: 'Open data', href: '#aprender/dato', hl: 'Sources of open data' } },
+@@@@
+complicidades: { 2: { h: 'Para investigar en grupo', r: ['caja-herramientas'] } },
+====
+complicidades: { 2: { h: 'For investigating as a group', r: ['caja-herramientas'] } },
+@@@@
+'buscar-las-cosquillas': { 3: { h: 'Bajar al subsuelo', t: 'Este pasaje, convertido en un recorrido por la red.', href: '#subsuelo', hl: 'Bajar con Carmen' }, 5: { h: 'Datos de lluvia', r: ['aemet-opendata'] }, 7: { h: 'Mapas que hablan', r: ['petabencana', 'datos-madrid'] } },
+====
+'buscar-las-cosquillas': { 3: { h: 'Going underground', t: 'This passage, turned into a journey through the network.', href: '#subsuelo', hl: 'Go down with Carmen' }, 5: { h: 'Rainfall data', r: ['aemet-opendata'] }, 7: { h: 'Maps that speak', r: ['petabencana', 'datos-madrid'] } },
+@@@@
+'hacer-mapas': { 3: { h: 'Mapear en colectivo', r: ['mapeo-colectivo', 'manual-iconoclasistas', 'umap'] }, 4: { h: 'Calles tranquilas', r: ['en-bici'] }, 5: { h: 'El inventario', r: ['cadaveres'] } },
+====
+'hacer-mapas': { 3: { h: 'Mapping collectively', r: ['mapeo-colectivo', 'manual-iconoclasistas', 'umap'] }, 4: { h: 'Quiet streets', r: ['en-bici'] }, 5: { h: 'The inventory', r: ['cadaveres'] } },
+@@@@
+controversias: { 2: { h: 'Cartografiar controversias', r: ['mapping-controversies'] }, 5: { h: 'Los datos del aire', r: ['protocolo-no2', 'datos-madrid'] }, 7: { h: 'Sensores ciudadanos', r: ['sensor-community', 'smart-citizen'] } },
+====
+controversias: { 2: { h: 'Mapping controversies', r: ['mapping-controversies'] }, 5: { h: 'Air data', r: ['protocolo-no2', 'datos-madrid'] }, 7: { h: 'Citizen sensors', r: ['sensor-community', 'smart-citizen'] } },
+@@@@
+'echar-a-volar': { 0: { h: 'La biblioteca como infraestructura', r: ['mattern-library', 'klinenberg-2018'] } }
+====
+'echar-a-volar': { 0: { h: 'The library as infrastructure', r: ['mattern-library', 'klinenberg-2018'] } }
+@@@@
+{ n: 1, c: 'r1', t: 'Entender qué es una infraestructura', p: 'Primero, entender qué es una infraestructura,', temas: ['derecho', 'que-es'] },
+====
+{ n: 1, c: 'r1', t: 'Understanding what an infrastructure is', p: 'First, understanding what an infrastructure is,', temas: ['derecho', 'que-es'] },
+@@@@
+{ n: 2, c: 'r2', t: 'Aprender a hacernos cargo de su poder de transformación social', p: 'Después, aprender a hacernos cargo de su poder de transformación social,', temas: ['hacerse-cargo'] },
+====
+{ n: 2, c: 'r2', t: 'Learning to take charge of their power of social transformation', p: 'Then, learning to take charge of their power of social transformation,', temas: ['hacerse-cargo'] },
+@@@@
+{ n: 3, c: 'r3', t: 'Atrevernos a jugar con ellas', p: 'Y por último, atrevernos a jugar con ellas.', temas: ['jugar-con', 'pensar-con', 'pensar-desde', 'pensar-como'] }
+====
+{ n: 3, c: 'r3', t: 'Daring to play with them', p: 'And finally, daring to play with them.', temas: ['jugar-con', 'pensar-con', 'pensar-desde', 'pensar-como'] }
+@@@@
+const CAP_OF = { 'que-es': 'El subsuelo de la ciudad', 'pensar-con': 'La calle, pensada con sus infraestructuras', 'pensar-desde': 'La calle, pensada desde sus infraestructuras', 'pensar-como': 'La calle, pensada como una infraestructura' };
+====
+const CAP_OF = { 'que-es': 'The city\'s underground', 'pensar-con': 'The street, thought with its infrastructures', 'pensar-desde': 'The street, thought from its infrastructures', 'pensar-como': 'The street, thought as an infrastructure' };
+@@@@
+<span class="cc-k">Capítulo ${t.num}</span>
+====
+<span class="cc-k">Chapter ${t.num}</span>
+@@@@
+<p class="reco-k">Recorrido ${r.n}</p>
+====
+<p class="reco-k">Route ${r.n}</p>
+@@@@
+<p class="reco-sub hand">…y tres maneras de pensarlas jugando:</p>
+====
+<p class="reco-sub hand">…and three ways of thinking them through play:</p>
+@@@@
+class="rm-t">salida</text>
+====
+class="rm-t">start</text>
+@@@@
+<h1>Pensar las infraestructuras</h1>
+        <p class="lead">Las infraestructuras son derechos, no cosas. Pensar el <em>derecho a las infraestructuras</em> exige, sin embargo, de una modesta aventura:</p>
+====
+<h1>Thinking infrastructures</h1>
+        <p class="lead">Infrastructures are rights, not things. Thinking the <em>right to infrastructure</em>, however, calls for a modest adventure:</p>
+@@@@
+<p class="pills"><a href="#subsuelo">Bajar al subsuelo de la ciudad</a><a href="#visor-1">Leer el libro en el visor</a></p>
+====
+<p class="pills"><a href="#subsuelo">Go down beneath the city</a><a href="#visor-1">Read the book in the viewer (in Spanish)</a></p>
+@@@@
+<h2>Los juegos para pensar ${esc(PARTS[pk].t.split(' ')[1])}</h2>
+====
+<h2>The games for thinking ${esc(PARTS[pk].t.split(' ')[1])}</h2>
+@@@@
+<h2>Siete juegos para salir a la calle</h2>
+====
+<h2>Seven games for going out into the street</h2>
+@@@@
+<h2>Para practicarlo</h2>
+====
+<h2>To put it into practice</h2>
+@@@@
+nextLink(`#capitulo-${next.id}`, `Capítulo ${next.num}${nrr !== r ? ` · Recorrido ${nrr.n}` : ''}`, esc(next.title), 'pensar') : nextLink('#jugar', 'Y ahora', 'A jugar con las infraestructuras', 'jugar');
+====
+nextLink(`#capitulo-${next.id}`, `Chapter ${next.num}${nrr !== r ? ` · Route ${nrr.n}` : ''}`, esc(next.title), 'pensar') : nextLink('#jugar', 'And now', 'Let\'s play with infrastructures', 'jugar');
+@@@@
+${backLink('#pensar', 'Pensar las infraestructuras')}
+====
+${backLink('#pensar', 'Thinking infrastructures')}
+@@@@
+<p class="kicker">Recorrido ${r.n} · Capítulo ${t.num}</p>
+====
+<p class="kicker">Route ${r.n} · Chapter ${t.num}</p>
+@@@@
+${nr ? `<a href="#aprender/${t.id}">${nr} lectura${nr > 1 ? 's' : ''} y recursos de este capítulo</a>` : ''}<a href="#visor-${t.pages[0]}">Verlo en el libro (${range(t.pages)})</a>
+====
+${nr ? `<a href="#aprender/${t.id}">${nr} reading${nr > 1 ? 's' : ''} and resources for this chapter</a>` : ''}<a href="#visor-${t.pages[0]}">See it in the book, in Spanish (${range(t.pages)})</a>
+@@@@
+'<span class="sello" aria-label="Jugado">¡Jugado!</span>'
+====
+'<span class="sello" aria-label="Played">Played!</span>'
+@@@@
+const w = k => `<a href="#jugar" data-go="mano-${k}" class="wj ${k}"><em>${k}</em></a>`;
+====
+const w = k => `<a href="#jugar" data-go="mano-${k}" class="wj ${k}"><em>${({ con: 'with', desde: 'from', como: 'as' })[k]}</em></a>`;
+@@@@
+<h1>Jugar con las infraestructuras</h1>
+      <p class="lead">Os proponemos siete juegos para salir a la calle a descubrir las infraestructuras que hacen la vida en común posible. Algunos juegos os obligarán a pensar ${w('con')} las infraestructuras; otros juegos os pondrán en situación para pensar ${w('desde')} las infraestructuras; y, finalmente, otros juegos despertarán vuestra imaginación para empezar a pensar ${w('como')} infraestructuras.</p>
+====
+<h1>Playing with infrastructures</h1>
+      <p class="lead">We propose seven games for going out into the street to discover the infrastructures that make life in common possible. Some games will make you think ${w('con')} infrastructures; other games will put you in a position to think ${w('desde')} infrastructures; and, finally, other games will awaken your imagination to start thinking ${w('como')} infrastructures.</p>
+@@@@
+<em><small>pensar</small>${k}</em>
+====
+<em><small>thinking</small>${({ con: 'with', desde: 'from', como: 'as' })[k]}</em>
+@@@@
+<p class="pp-h hand">Vuestro pasaporte de juego</p><p class="pp-t ui">${n ? `Lleváis ${n} de 7 juegos. ${n === 7 ? '¡Pasaporte completo!' : ''}` : 'Cada juego que terminéis dejará aquí su sello.'}</p>
+====
+<p class="pp-h hand">Your game passport</p><p class="pp-t ui">${n ? `You have played ${n} of 7 games. ${n === 7 ? 'Passport complete!' : ''}` : 'Every game you finish will leave its stamp here.'}</p>
+@@@@
+title="Juego ${j.num}: ${esc(j.title)}${p[j.id] ? ' (jugado)' : ''}"
+====
+title="Game ${j.num}: ${esc(j.title)}${p[j.id] ? ' (played)' : ''}"
+@@@@
+<a href="#capitulo-${part.tema}">Leer el capítulo</a></p></header>
+====
+<a href="#capitulo-${part.tema}">Read the chapter</a></p></header>
+@@@@
+<p class="pills"><a href="#capitulo-jugar-con">Antes de jugar: «Jugar con las infraestructuras»</a><a href="#subsuelo">Bajar al subsuelo con Carmen</a></p>
+====
+<p class="pills"><a href="#capitulo-jugar-con">Before playing: “Playing with infrastructures”</a><a href="#subsuelo">Go underground with Carmen</a></p>
+@@@@
+const tabs = [['', 'Ficha'], ['actividad', 'Actividad'], ['texto', 'Texto del libro']];
+    return `<nav class="gtabs no-print" aria-label="Partes del juego">
+====
+const tabs = [['', 'Game card'], ['actividad', 'Activity'], ['texto', 'Text from the book']];
+    return `<nav class="gtabs no-print" aria-label="Parts of the game">
+@@@@
+${backLink('#jugar', 'Todos los juegos')}
+          <p class="kicker">Juego ${j.num} · ${esc(part.t)}</p>
+====
+${backLink('#jugar', 'All the games')}
+          <p class="kicker">Game ${j.num} · ${esc(part.t)}</p>
+@@@@
+<p class="ficha-tit">Ficha del juego ${j.num}</p>
+====
+<p class="ficha-tit">Card for game ${j.num}</p>
+@@@@
+<dt>Objetivo</dt><dd>${esc(j.goal)}</dd>
+              <dt>Qué necesitamos</dt><dd>${esc(j.need)}</dd>
+====
+<dt>Aim</dt><dd>${esc(j.goal)}</dd>
+              <dt>What we need</dt><dd>${esc(j.need)}</dd>
+@@@@
+<h2>Pasos</h2>
+====
+<h2>Steps</h2>
+@@@@
+<h2>Notas</h2>
+====
+<h2>Notes</h2>
+@@@@
+<p class="print-foot">Reclamar las infraestructuras · Juego ${j.num}, ${esc(j.title)} · ${esc(C.meta.license)}</p>
+====
+<p class="print-foot">Reclaiming Infrastructures · Game ${j.num}, ${esc(j.title)} · ${esc(C.meta.license)}</p>
+@@@@
+<button class="btn ghost" type="button" id="printBtn">Imprimir la ficha</button>
+====
+<button class="btn ghost" type="button" id="printBtn">Print the card</button>
+@@@@
+${nextLink(`#juego-${j.id}/actividad`, 'Siguiente', 'Jugar aquí', j.part)}
+====
+${nextLink(`#juego-${j.id}/actividad`, 'Next', 'Play here', j.part)}
+@@@@
+const doneLabel = on => on ? '¡Sellado! Juego jugado ✓' : 'Ya hemos jugado: poner el sello';
+====
+const doneLabel = on => on ? 'Stamped! Game played ✓' : 'We have played it: add the stamp';
+@@@@
+${nextLink(`#juego-${j.id}/texto`, 'Siguiente', 'Leer el texto del libro', j.part)}
+====
+${nextLink(`#juego-${j.id}/texto`, 'Next', 'Read the text from the book', j.part)}
+@@@@
+<h2>Para seguir jugando</h2>
+====
+<h2>To keep on playing</h2>
+@@@@
+<a href="#capitulo-${j.tema}">Capítulo: ${esc(BY.tema[j.tema].title)}</a><a href="#visor-${j.pages[0]}">Verlo en el libro (${range(j.pages)})</a>
+====
+<a href="#capitulo-${j.tema}">Chapter: ${esc(BY.tema[j.tema].title)}</a><a href="#visor-${j.pages[0]}">See it in the book, in Spanish (${range(j.pages)})</a>
+@@@@
+${next ? nextLink(`#juego-${next.id}`, `Juego ${next.num}`, esc(next.title), next.part) : nextLink('#aprender', 'Para terminar', 'Seguir aprendiendo', 'aprender')}
+====
+${next ? nextLink(`#juego-${next.id}`, `Game ${next.num}`, esc(next.title), next.part) : nextLink('#aprender', 'To finish', 'Keep on learning', 'aprender')}
+@@@@
+toast(`Juego ${j.num} sellado en vuestro pasaporte`)
+====
+toast(`Game ${j.num} stamped in your passport`)
+@@@@
+['Alcantarilla', 'pública'], ['Farola', 'pública'], ['Boca de metro', 'pública'], ['Semáforo', 'pública'],
+      ['Paso de cebra', 'pública'], ['Parque infantil', 'pública'], ['Aparcamiento', 'entre lo público y lo privado'], ['Terraza de bar', 'entre lo público y lo privado'],
+      ['Cubos de basura en la acera', 'entre lo público y lo privado'], ['Rampa', 'humilde y disimulada'], ['Resalto', 'humilde y disimulada'], ['Tendedero colectivo', 'humilde y disimulada'],
+      ['Apaño de antenas y cables', 'humilde y disimulada'], ['Alcorque convertido en jardín', 'humilde y disimulada'], ['Sombrilla apuntalada', 'humilde y disimulada'], ['¡Una que no esperabas!', 'comodín']];
+====
+['Drain', 'public'], ['Street lamp', 'public'], ['Metro entrance', 'public'], ['Traffic light', 'public'],
+      ['Zebra crossing', 'public'], ['Playground', 'public'], ['Car park', 'between public and private'], ['Bar terrace', 'between public and private'],
+      ['Bins on the pavement', 'between public and private'], ['Ramp', 'humble and inconspicuous'], ['Speed bump', 'humble and inconspicuous'], ['Shared washing line', 'humble and inconspicuous'],
+      ['Tangle of aerials and cables', 'humble and inconspicuous'], ['Tree pit turned into a garden', 'humble and inconspicuous'], ['Propped-up umbrella', 'humble and inconspicuous'], ['One you didn\'t expect!', 'wild card']];
+@@@@
+<h3>Bingo de infraestructuras</h3>
+      <p class="help">Llevadlo en el móvil durante el paseo por el barrio. Tachad cada infraestructura cuando le saquéis una foto. Son las que cita el libro: las grandes redes públicas, las que están entre lo público y lo privado, y las más humildes y disimuladas.</p>
+====
+<h3>Infrastructure bingo</h3>
+      <p class="help">Take it with you on your phone during your walk around the neighbourhood. Cross off each infrastructure when you take a photo of it. These are the ones the book mentions: the large public networks, the ones between public and private, and the most humble and inconspicuous.</p>
+@@@@
+id="bReset">Vaciar el cartón</button>
+====
+id="bReset">Clear the card</button>
+@@@@
+<h3>Sacar a la luz en un grabado de 1885</h3>
+      <p class="help">Broadway, Nueva York, hacia 1885: la calle está llena de infraestructuras. Pulsa sobre la imagen para marcar cada una que encuentres, ponle nombre y decide de qué tipo es. Ampliad la imagen con el visor si hace falta.</p>
+====
+<h3>Bringing to light in an 1885 engraving</h3>
+      <p class="help">Broadway, New York, around 1885: the street is full of infrastructures. Tap on the image to mark each one you find, give it a name and decide what type it is. Zoom into the image with the viewer if you need to.</p>
+@@@@
+id="pExport">Descargar mis hallazgos</button><button class="btn ghost small" type="button" id="pReset">Borrar las marcas</button>
+====
+id="pExport">Download my findings</button><button class="btn ghost small" type="button" id="pReset">Delete the marks</button>
+@@@@
+total === 16 ? '¡Cartón lleno! Ya sabéis mirar.' : n ? `¡Línea${n > 1 ? 's: ' + n : ''}! Llevas ${total} de 16.` : total ? `Llevas ${total} de 16.` : '';
+====
+total === 16 ? 'Full card! Now you know how to look.' : n ? `Line${n > 1 ? 's: ' + n : ''}! You have ${total} of 16.` : total ? `You have ${total} of 16.` : '';
+@@@@
+const cats = { publica: 'Red pública', medio: 'Entre lo público y lo privado', humilde: 'Humilde y disimulada' };
+====
+const cats = { publica: 'Public network', medio: 'Between public and private', humilde: 'Humble and inconspicuous' };
+@@@@
+aria-label="Nombre de la marca ${k + 1}" placeholder="¿Qué es?"><select data-k="${k}" aria-label="Tipo de la marca ${k + 1}">
+====
+aria-label="Name of mark ${k + 1}" placeholder="What is it?"><select data-k="${k}" aria-label="Type of mark ${k + 1}">
+@@@@
+aria-label="Quitar la marca ${k + 1}">×</button>
+====
+aria-label="Remove mark ${k + 1}">×</button>
+@@@@
+download('sacar-a-la-luz.txt', `Sacar a la luz · Broadway, 1885\n\n` + pins.map((p, k) => `${k + 1}. ${p.t || '(sin nombre)'} · ${cats[p.c]} · posición ${p.x}% / ${p.y}%`).join('\n') + `\n\nBingo: ${cells.filter((c, k) => st[k]).map(c => c[0]).join(', ') || 'sin tachar'}\n`)
+====
+download('bringing-to-light.txt', `Bringing to light · Broadway, 1885\n\n` + pins.map((p, k) => `${k + 1}. ${p.t || '(no name)'} · ${cats[p.c]} · position ${p.x}% / ${p.y}%`).join('\n') + `\n\nBingo: ${cells.filter((c, k) => st[k]).map(c => c[0]).join(', ') || 'nothing crossed off'}\n`)
+@@@@
+<h3>Abrir el diseño de un objeto</h3>
+      <p class="help">Elegid entre todas el objeto o apaño con el que queréis hablar. Primero, la licencia: tres preguntas. Después, la documentación: al rellenar el formulario se escribe un README listo para subir a GitHub o a vuestro blog.</p>
+====
+<h3>Opening the design of an object</h3>
+      <p class="help">Choose together the object or fix you want to talk with. First, the licence: three questions. Then, the documentation: as you fill in the form, a README is written, ready to upload to GitHub or your blog.</p>
+@@@@
+<legend><b>1. ¿Se pueden hacer versiones modificadas de vuestro diseño?</b></legend><div class="opts">
+          <label><input type="radio" name="deriv" value="si"> Sí, que lo modifiquen y lo mejoren</label>
+          <label><input type="radio" name="deriv" value="no"> No, solo copiarlo tal cual</label></div></fieldset>
+====
+<legend><b>1. Can people make modified versions of your design?</b></legend><div class="opts">
+          <label><input type="radio" name="deriv" value="si"> Yes, let them modify and improve it</label>
+          <label><input type="radio" name="deriv" value="no"> No, only copy it as it is</label></div></fieldset>
+@@@@
+<legend><b>2. ¿Las versiones nuevas deben compartirse con la misma licencia?</b></legend><div class="opts">
+          <label><input type="radio" name="sa" value="si"> Sí, que nadie pueda cerrar lo que abrimos (compartir igual)</label>
+          <label><input type="radio" name="sa" value="no"> No hace falta</label></div></fieldset>
+====
+<legend><b>2. Must new versions be shared under the same licence?</b></legend><div class="opts">
+          <label><input type="radio" name="sa" value="si"> Yes, so nobody can close what we opened (share alike)</label>
+          <label><input type="radio" name="sa" value="no"> No need</label></div></fieldset>
+@@@@
+<legend><b>3. ¿Se permite el uso comercial?</b></legend><div class="opts">
+          <label><input type="radio" name="com" value="si"> Sí</label>
+          <label><input type="radio" name="com" value="no"> No, solo usos no comerciales</label></div></fieldset>
+====
+<legend><b>3. Is commercial use allowed?</b></legend><div class="opts">
+          <label><input type="radio" name="com" value="si"> Yes</label>
+          <label><input type="radio" name="com" value="no"> No, non-commercial uses only</label></div></fieldset>
+@@@@
+<h3 style="margin-top:2rem">La documentación</h3>
+====
+<h3 style="margin-top:2rem">The documentation</h3>
+@@@@
+<label>Nombre del objeto<input type="text" id="f-nombre" placeholder="Ej.: el apaño de la sombrilla del bar de la esquina"></label>
+        <label>Quién lo documenta<input type="text" id="f-autoras" placeholder="Nombres del grupo"></label>
+        <label class="full">¿Qué es y qué problema resuelve?<textarea id="f-que"></textarea></label>
+        <label class="full">Materiales que lo componen<textarea id="f-materiales" placeholder="Uno por línea"></textarea></label>
+        <label class="full">Cómo está hecho y cómo funciona<textarea id="f-funciona"></textarea></label>
+        <fieldset class="full" style="border:0;padding:0;margin:0"><legend><b>Con qué lenguajes lo describimos</b></legend>
+====
+<label>Name of the object<input type="text" id="f-nombre" placeholder="E.g. the umbrella fix at the corner bar"></label>
+        <label>Who is documenting it<input type="text" id="f-autoras" placeholder="Names of the group"></label>
+        <label class="full">What is it and what problem does it solve?<textarea id="f-que"></textarea></label>
+        <label class="full">Materials it is made of<textarea id="f-materiales" placeholder="One per line"></textarea></label>
+        <label class="full">How it is made and how it works<textarea id="f-funciona"></textarea></label>
+        <fieldset class="full" style="border:0;padding:0;margin:0"><legend><b>Which languages we describe it with</b></legend>
+@@@@
+${['Texto', 'Fotografías', 'Dibujos y esquemas', 'Vídeo', 'Audio', 'Planos']
+====
+${['Text', 'Photographs', 'Drawings and diagrams', 'Video', 'Audio', 'Plans']
+@@@@
+<label>Dónde lo publicamos<select id="f-donde"><option value="github">Un repositorio en GitHub</option><option value="blog">Un blog</option><option value="ic">Un registro en Inteligencias Colectivas</option><option value="otro">Otro repositorio abierto</option></select></label>
+====
+<label>Where we publish it<select id="f-donde"><option value="github">A repository on GitHub</option><option value="blog">A blog</option><option value="ic">An entry on Inteligencias Colectivas</option><option value="otro">Another open repository</option></select></label>
+@@@@
+<h3 style="margin-top:1.5rem">Vuestro README</h3>
+====
+<h3 style="margin-top:1.5rem">Your README</h3>
+@@@@
+id="mdCopy">Copiar</button><button class="btn ghost small" type="button" id="mdDown">Descargar README.md</button>
+====
+id="mdCopy">Copy</button><button class="btn ghost small" type="button" id="mdDown">Download README.md</button>
+@@@@
+<p class="help" style="margin-top:1rem">Recordad las tres eles del lenguaje de la apertura: <b>licencias</b> (lo que acabáis de elegir), <b>libertades</b> (que se pueda estudiar, copiar, modificar y redistribuir) y <b>legibilidad</b> (que se entienda y que se pueda abrir con programas libres).</p>
+====
+<p class="help" style="margin-top:1rem">Remember the three Ls of the language of openness: <b>licences</b> (what you have just chosen), <b>liberties</b> (that it can be studied, copied, modified and redistributed) and <b>legibility</b> (that it can be understood and opened with free software).</p>
+@@@@
+'si-si-si': ['CC BY-SA 4.0', 'by-sa', 'Reconocimiento – CompartirIgual. Es la licencia de la propia guía.'],
+      'si-no-si': ['CC BY 4.0', 'by', 'Reconocimiento. La más permisiva: basta con citar la autoría.'],
+      'no-x-si': ['CC BY-ND 4.0', 'by-nd', 'Reconocimiento – SinObraDerivada. Se puede compartir, pero no modificar: la infraestructura queda abierta a la vista, no al juego.'],
+      'si-si-no': ['CC BY-NC-SA 4.0', 'by-nc-sa', 'Reconocimiento – NoComercial – CompartirIgual. La que usan, por ejemplo, Iconoclasistas.'],
+      'si-no-no': ['CC BY-NC 4.0', 'by-nc', 'Reconocimiento – NoComercial.'],
+      'no-x-no': ['CC BY-NC-ND 4.0', 'by-nc-nd', 'Reconocimiento – NoComercial – SinObraDerivada. La más restrictiva de las Creative Commons.']
+====
+'si-si-si': ['CC BY-SA 4.0', 'by-sa', 'Attribution – ShareAlike. The licence of the guide itself.'],
+      'si-no-si': ['CC BY 4.0', 'by', 'Attribution. The most permissive: you only need to credit the authors.'],
+      'no-x-si': ['CC BY-ND 4.0', 'by-nd', 'Attribution – NoDerivatives. It can be shared but not modified: the infrastructure stays open to view, not to play.'],
+      'si-si-no': ['CC BY-NC-SA 4.0', 'by-nc-sa', 'Attribution – NonCommercial – ShareAlike. The one used by Iconoclasistas, for example.'],
+      'si-no-no': ['CC BY-NC 4.0', 'by-nc', 'Attribution – NonCommercial.'],
+      'no-x-no': ['CC BY-NC-ND 4.0', 'by-nc-nd', 'Attribution – NonCommercial – NoDerivatives. The most restrictive of the Creative Commons licences.']
+@@@@
+const DONDE = { github: 'un repositorio abierto en GitHub', blog: 'un blog', ic: 'un registro en Inteligencias Colectivas', otro: 'un repositorio abierto' };
+====
+const DONDE = { github: 'an open repository on GitHub', blog: 'a blog', ic: 'an entry on Inteligencias Colectivas', otro: 'an open repository' };
+@@@@
+`<p class="eyebrow">Vuestra licencia</p><p class="lic">${name}</p><p style="margin:.4rem 0">${why}${s.deriv === 'no' ? ' Ojo: sin obras derivadas nadie podrá jugar con vuestro diseño.' : ''}</p>${ext(`https://creativecommons.org/licenses/${code}/4.0/deed.es`, 'Leer la licencia')}`
+====
+`<p class="eyebrow">Your licence</p><p class="lic">${name}</p><p style="margin:.4rem 0">${why}${s.deriv === 'no' ? ' Careful: without derivative works nobody will be able to play with your design.' : ''}</p>${ext(`https://creativecommons.org/licenses/${code}/4.0/deed.en`, 'Read the licence')}`
+@@@@
+const mdTxt = `# ${s.nombre || 'Nombre del objeto'}\n\n${s.que || '¿Qué es y qué problema resuelve?'}\n\n## Materiales\n\n${mats.length ? mats.map(m => '- ' + m).join('\n') : '- …'}\n\n## Cómo está hecho y cómo funciona\n\n${s.funciona || '…'}\n\n## Documentación\n\nEste objeto está descrito con: ${s.medios.length ? s.medios.join(', ').toLowerCase() : '…'}. Usamos formatos abiertos para que cualquiera pueda abrir y editar los archivos.\n\n## Licencia\n\n${name}: https://creativecommons.org/licenses/${code}/4.0/deed.es\n\n## Créditos\n\nDocumentado por ${s.autoras || '…'} y publicado en ${DONDE[s.donde]}, jugando a «Hablar con las infraestructuras» (Alberto Corsín Jiménez, *Reclamar las infraestructuras*, La Aventura de Aprender).\n`;
+====
+const mdTxt = `# ${s.nombre || 'Name of the object'}\n\n${s.que || 'What is it and what problem does it solve?'}\n\n## Materials\n\n${mats.length ? mats.map(m => '- ' + m).join('\n') : '- …'}\n\n## How it is made and how it works\n\n${s.funciona || '…'}\n\n## Documentation\n\nThis object is described with: ${s.medios.length ? s.medios.join(', ').toLowerCase() : '…'}. We use open formats so that anyone can open and edit the files.\n\n## Licence\n\n${name}: https://creativecommons.org/licenses/${code}/4.0/deed.en\n\n## Credits\n\nDocumented by ${s.autoras || '…'} and published on ${DONDE[s.donde]}, playing “Talking with infrastructures” (Alberto Corsín Jiménez, *Reclamar las infraestructuras* [Reclaiming Infrastructures], La Aventura de Aprender).\n`;
+@@@@
+store.get('cancha', { teams: ['Equipo 1', 'Equipo 2', 'Equipo 3', 'Equipo 4'],
+====
+store.get('cancha', { teams: ['Team 1', 'Team 2', 'Team 3', 'Team 4'],
+@@@@
+<h3>El cronómetro de las ocho regiones</h3>
+      <p class="help">Esta es la tarea del compañero que «lleva el tiempo». Elegid el equipo, poned en marcha el reloj y pulsad la región de la cancha donde está jugando el equipo cada vez que se desplace. Al cabo de siete minutos el reloj se para. Repetid con cada equipo y comparad los mapas de calor.</p>
+====
+<h3>The eight-region stopwatch</h3>
+      <p class="help">This is the job of the companion who “keeps the time”. Choose the team, start the clock and tap the region of the court where the team is playing each time it moves. After seven minutes the clock stops. Repeat with each team and compare the heat maps.</p>
+@@@@
+<label for="team" class="visually-hidden">Equipo</label>
+====
+<label for="team" class="visually-hidden">Team</label>
+@@@@
+`<option value="${k}">Sesión ${k + 1}: ${esc(t)}</option>`).join('')}</select><input type="text" id="teamName" aria-label="Nombre del equipo"
+====
+`<option value="${k}">Session ${k + 1}: ${esc(t)}</option>`).join('')}</select><input type="text" id="teamName" aria-label="Team name"
+@@@@
+aria-label="Región ${k + 1}">${k + 1}</button>
+====
+aria-label="Region ${k + 1}">${k + 1}</button>
+@@@@
+<button class="btn" type="button" id="go">Empezar</button><button class="btn ghost small" type="button" id="zero">Reiniciar esta sesión</button>
+====
+<button class="btn" type="button" id="go">Start</button><button class="btn ghost small" type="button" id="zero">Reset this session</button>
+@@@@
+<h3 style="margin-top:1.8rem">Mapas de calor</h3>
+      <p class="help">Más rojo, más tiempo. ¿Hay equipos que se concentran en un rincón? ¿Regiones de gran barullo donde se solapan? ¿Espacios vacíos?</p>
+====
+<h3 style="margin-top:1.8rem">Heat maps</h3>
+      <p class="help">The redder, the more time. Are there teams that concentrate in one corner? Regions of great commotion where they overlap? Empty spaces?</p>
+@@@@
+Gestos, señales y complicidades que habéis visto en las fotos<textarea id="notes" placeholder="¿Cómo se avisan los jugadores de dónde hay un hueco? ¿Cómo se sortea el juego de otro equipo?">
+====
+Gestures, signals and complicities you have seen in the photos<textarea id="notes" placeholder="How do players let each other know where there is a gap? How do they get around another team's game?">
+@@@@
+id="csv">Descargar los datos (CSV)</button>
+====
+id="csv">Download the data (CSV)</button>
+@@@@
+$('#status', el).textContent = '¡Siete minutos! Sesión terminada.';
+====
+$('#status', el).textContent = 'Seven minutes! Session over.';
+@@@@
+$('#go', el).textContent = used() ? 'Seguir' : 'Empezar';
+====
+$('#go', el).textContent = used() ? 'Continue' : 'Start';
+@@@@
+$('#status', el).textContent = 'Pon en marcha el reloj primero.';
+====
+$('#status', el).textContent = 'Start the clock first.';
+@@@@
+$('#status', el).textContent = `El equipo juega en la región ${region + 1}.`;
+====
+$('#status', el).textContent = `The team is playing in region ${region + 1}.`;
+@@@@
+$('#status', el).textContent = 'En pausa.';
+====
+$('#status', el).textContent = 'Paused.';
+@@@@
+$('#go', el).textContent = 'Pausa';
+====
+$('#go', el).textContent = 'Pause';
+@@@@
+region == null ? 'Pulsa la región donde está el equipo.' : `El equipo juega en la región ${region + 1}.`
+====
+region == null ? 'Tap the region where the team is.' : `The team is playing in region ${region + 1}.`
+@@@@
+.textContent = `Sesión ${D.cur + 1}: ${e.target.value}`;
+====
+.textContent = `Session ${D.cur + 1}: ${e.target.value}`;
+@@@@
+'equipo,' + Array.from({ length: 8 }, (_, k) => 'region_' + (k + 1) + '_segundos')
+====
+'team,' + Array.from({ length: 8 }, (_, k) => 'region_' + (k + 1) + '_seconds')
+@@@@
+download('complicidades.csv',
+====
+download('complicities.csv',
+@@@@
+<h3>Cruzar los datos, como Carmen</h3>
+      <p class="help">Un barrio imaginario de 24 manzanas. <span class="ficticio">Datos inventados para jugar</span> Activad y desactivad las capas. Con una sola capa, cada inundación parece un problema de cada vecina. ¿Qué pasa cuando las cruzáis?</p>
+====
+<h3>Cross-referencing the data, like Carmen</h3>
+      <p class="help">An imaginary neighbourhood of 24 blocks. <span class="ficticio">Made-up data for playing</span> Switch the layers on and off. With a single layer, each flood looks like each resident's own problem. What happens when you combine them?</p>
+@@@@
+<label><input type="checkbox" data-l="floods"> 💧 Partes por inundación (2010-2020)</label>
+        <label><input type="checkbox" data-l="age"> 🕰️ Antigüedad de la red de saneamiento</label>
+        <label><input type="checkbox" data-l="river"> 〰️ Antiguo curso de un arroyo subterráneo</label>
+====
+<label><input type="checkbox" data-l="floods"> 💧 Flood reports (2010–2020)</label>
+        <label><input type="checkbox" data-l="age"> 🕰️ Age of the sewer network</label>
+        <label><input type="checkbox" data-l="river"> 〰️ Former course of an underground stream</label>
+@@@@
+<h3 style="margin-top:2rem">Y ahora, dejemos de imaginar</h3>
+      <p class="help">Elegid una infraestructura de vuestra ciudad y averiguad, una por una, estas preguntas. Cada «no» es una cosquilla pendiente.</p>
+====
+<h3 style="margin-top:2rem">And now, let's stop imagining</h3>
+      <p class="help">Choose an infrastructure in your city and find out the answers to these questions, one by one. Every “no” is a ticklish spot waiting to be found.</p>
+@@@@
+<li><p>¿Se pueden consultar los planos de la red en vuestro barrio?</p></li>
+        <li><p>¿Publica la empresa o la administración responsable sus datos de funcionamiento como <a href="#aprender/dato">datos abiertos</a> (descargables, con licencia libre, en formatos que se puedan abrir)?</p></li>
+        <li><p>¿Con qué otros datos se pueden cruzar? Lluvias (AEMET OpenData), padrón, renta, fechas de construcción, quejas vecinales…</p></li>
+        <li><p>¿Quién más tiene el mismo problema? ¿Dónde os vais a juntar para ponerlo en común?</p></li>
+====
+<li><p>Can you consult the plans of the network in your neighbourhood?</p></li>
+        <li><p>Does the company or administration responsible publish its operating data as <a href="#aprender/dato">open data</a> (downloadable, under a free licence, in formats that can be opened)?</p></li>
+        <li><p>What other data can they be cross-referenced with? Rainfall (AEMET OpenData), population register, income, construction dates, residents' complaints…</p></li>
+        <li><p>Who else has the same problem? Where are you going to meet to pool it?</p></li>
+@@@@
+title="Manzana ${k + 1}${ON.age ? ' · red de ' + y : ''}${ON.floods ? ' · ' + floods[k] + ' partes' : ''}"
+====
+title="Block ${k + 1}${ON.age ? ' · network from ' + y : ''}${ON.floods ? ' · ' + floods[k] + ' reports' : ''}"
+@@@@
+if (!n) msg = 'Activa alguna capa.';
+      else if (n === 1 && ON.floods) msg = '<b>Una capa:</b> hay inundaciones aquí y allá. Visto así, cada parte es un problema individual que el técnico «soluciona» y vuelve a pasar.';
+      else if (n === 1) msg = '<b>Una capa:</b> sola, esta información no dice gran cosa. Probad a cruzarla con los partes por inundación.';
+====
+if (!n) msg = 'Switch on a layer.';
+      else if (n === 1 && ON.floods) msg = '<b>One layer:</b> there are floods here and there. Seen like this, each report is an individual problem that the technician “fixes” and then it happens again.';
+      else if (n === 1) msg = '<b>One layer:</b> on its own, this information does not say much. Try combining it with the flood reports.';
+@@@@
+msg = `<b>¡El mapa habla!</b> ${ON.age ? `A red más antigua, más inundaciones (correlación ${rr.toFixed(2)}). ` : ''}${ON.river ? `Sobre el antiguo arroyo hay ${rv.toFixed(1)} partes por manzana, frente a ${nr.toFixed(1)} en el resto. ` : ''}No era un problema de tuberías sueltas: «a dotaciones más antiguas, mayor la pérdida de derechos». Habéis dado con las cosquillas de la infraestructura.`;
+      } else msg = 'Dos capas, pero falta la que recoge el problema: añadid los partes por inundación.';
+====
+msg = `<b>The map speaks!</b> ${ON.age ? `The older the network, the more floods (correlation ${rr.toFixed(2)}). ` : ''}${ON.river ? `Over the old stream there are ${rv.toFixed(1)} reports per block, compared with ${nr.toFixed(1)} elsewhere. ` : ''}It was not a problem of a few stray pipes: “the older the facilities, the greater the loss of rights”. You have found the infrastructure's ticklish spots.`;
+      } else msg = 'Two layers, but the one that records the problem is missing: add the flood reports.';
+@@@@
+const K = { problema: ['Problema', '#b5242a'], sueno: ['Sueño o aspiración', '#2f6fbf'], recurso: ['Recurso o infraestructura escondida', '#1f7a55'], injusticia: ['Injusticia', '#1b1b1b'], alegria: ['Alegría', '#e0a019'] };
+====
+const K = { problema: ['Problem', '#b5242a'], sueno: ['Dream or aspiration', '#2f6fbf'], recurso: ['Resource or hidden infrastructure', '#1f7a55'], injusticia: ['Injustice', '#1b1b1b'], alegria: ['Joy', '#e0a019'] };
+@@@@
+<h3>Mapa, tras mapa, tras mapa</h3>
+      <p class="help">Elegid una categoría y pulsad en el mapa para añadir un punto. Lo que marquéis se guarda en este navegador. Descargad el resultado en GeoJSON para juntar los mapas de todo el grupo o para importarlo en <a href="https://wiki.openstreetmap.org/wiki/ES:UMap" target="_blank" rel="noopener">uMap</a>.</p>
+      <div class="row" style="margin-bottom:.8rem"><label for="mk">Categoría</label>
+====
+<h3>Map after map after map</h3>
+      <p class="help">Choose a category and tap on the map to add a point. What you mark is saved in this browser. Download the result as GeoJSON to put together the whole group's maps or to import it into <a href="https://wiki.openstreetmap.org/wiki/UMap" target="_blank" rel="noopener">uMap</a>.</p>
+      <div class="row" style="margin-bottom:.8rem"><label for="mk">Category</label>
+@@@@
+placeholder="Buscar un lugar (p. ej. Lavapiés, Madrid)" style="width:auto;flex:1;min-width:12rem"><button class="btn small" type="button" id="msb">Ir</button>
+====
+placeholder="Search for a place (e.g. Lavapiés, Madrid)" style="width:auto;flex:1;min-width:12rem"><button class="btn small" type="button" id="msb">Go</button>
+@@@@
+<div id="mapa" role="application" aria-label="Mapa colectivo"><p class="help" style="padding:1rem">Cargando el mapa…</p></div>
+====
+<div id="mapa" role="application" aria-label="Collective map"><p class="help" style="padding:1rem">Loading the map…</p></div>
+@@@@
+id="mexp">Descargar GeoJSON</button><label class="btn ghost small" style="cursor:pointer">Importar GeoJSON<input type="file" id="mimp" accept=".geojson,.json,application/geo+json" hidden></label><button class="btn ghost small" type="button" id="mclr">Borrar todo</button>
+====
+id="mexp">Download GeoJSON</button><label class="btn ghost small" style="cursor:pointer">Import GeoJSON<input type="file" id="mimp" accept=".geojson,.json,application/geo+json" hidden></label><button class="btn ghost small" type="button" id="mclr">Delete everything</button>
+@@@@
+<p class="credit">Cartografía base © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+====
+<p class="credit">Base map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+@@@@
+aria-label="Descripción del punto ${k + 1}" placeholder="¿Qué hay aquí?">
+====
+aria-label="Description of point ${k + 1}" placeholder="What is here?">
+@@@@
+aria-label="Quitar el punto ${k + 1}">×</button>
+====
+aria-label="Remove point ${k + 1}">×</button>
+@@@@
+download('mapa-colectivo.geojson',
+====
+download('collective-map.geojson',
+@@@@
+toast('Puntos importados'); }).catch(() => toast('No se ha podido leer el archivo'));
+====
+toast('Points imported'); }).catch(() => toast('Could not read the file'));
+@@@@
+else toast('No encontrado'); }).catch(() => toast('La búsqueda no está disponible'));
+====
+else toast('Not found'); }).catch(() => toast('Search is not available'));
+@@@@
+'<p class="help" style="padding:1rem">No se ha podido cargar el mapa. Comprueba la conexión.</p>'
+====
+'<p class="help" style="padding:1rem">The map could not be loaded. Check your connection.</p>'
+@@@@
+aire: { t: 'El aire de Madrid', pool: [
+        ['Vecinas con asma', 'humano'], ['Activistas medioambientales', 'humano'], ['Ayuntamiento', 'humano'], ['Científicas de la atmósfera', 'humano'], ['Conductores', 'humano'], ['Niños y niñas que van al cole', 'humano'], ['Comercios del centro', 'humano'],
+        ['Estaciones oficiales de medición', 'cosa'], ['Sensores de bajo coste', 'cosa'], ['Coches diésel', 'cosa'], ['Calefacciones', 'cosa'], ['Árboles', 'cosa'], ['El viento', 'cosa'], ['La boina de contaminación', 'cosa'],
+        ['Datos abiertos de calidad del aire', 'dato'], ['Umbral de 180 µg/m³ (preaviso)', 'dato'], ['Ubicación de las estaciones', 'dato'], ['Ingresos hospitalarios', 'dato'],
+        ['Protocolo por alta contaminación', 'norma'], ['Directiva europea de calidad del aire', 'norma'], ['Zonas de bajas emisiones', 'norma']] },
+      libre: { t: 'Nuestra controversia', pool: [] }
+====
+aire: { t: 'The air of Madrid', pool: [
+        ['Residents with asthma', 'humano'], ['Environmental activists', 'humano'], ['City council', 'humano'], ['Atmospheric scientists', 'humano'], ['Drivers', 'humano'], ['Children on their way to school', 'humano'], ['Shops in the centre', 'humano'],
+        ['Official monitoring stations', 'cosa'], ['Low-cost sensors', 'cosa'], ['Diesel cars', 'cosa'], ['Heating systems', 'cosa'], ['Trees', 'cosa'], ['The wind', 'cosa'], ['The pollution haze', 'cosa'],
+        ['Open air quality data', 'dato'], ['180 µg/m³ threshold (pre-warning)', 'dato'], ['Location of the stations', 'dato'], ['Hospital admissions', 'dato'],
+        ['High pollution protocol', 'norma'], ['European air quality directive', 'norma'], ['Low emission zones', 'norma']] },
+      libre: { t: 'Our controversy', pool: [] }
+@@@@
+const KN = { humano: 'Personas y colectivos', cosa: 'Cosas, artilugios e instrumentos', dato: 'Datos y mediciones', norma: 'Leyes, normas y protocolos' };
+====
+const KN = { humano: 'People and collectives', cosa: 'Things, gadgets and instruments', dato: 'Data and measurements', norma: 'Laws, rules and protocols' };
+@@@@
+<h3>¿Quién se sienta a la mesa?</h3>
+      <p class="help">Elegid una controversia. Pulsad cada actor para sentarlo a la mesa y anotad qué dice o qué datos trae. Las cartografías no discriminan: personas, sensores, leyes y protestas caben por igual. A mayor el número de controversias, mayor la riqueza.</p>
+      <div class="row" style="margin-bottom:1rem"><label for="sc">Controversia</label><select id="sc" style="width:auto"><option value="aire">El aire de Madrid (el ejemplo de la guía)</option><option value="libre">Una controversia propia</option></select><input type="text" id="titulo" placeholder="Título de vuestra controversia"
+====
+<h3>Who sits at the table?</h3>
+      <p class="help">Choose a controversy. Tap each actor to seat them at the table and note down what they say or what data they bring. Cartographies do not discriminate: people, sensors, laws and protests all fit equally. The greater the number of controversies, the greater the richness.</p>
+      <div class="row" style="margin-bottom:1rem"><label for="sc">Controversy</label><select id="sc" style="width:auto"><option value="aire">The air of Madrid (the guide's example)</option><option value="libre">A controversy of your own</option></select><input type="text" id="titulo" placeholder="Title of your controversy"
+@@@@
+placeholder="Invitar a alguien o algo más"
+====
+placeholder="Invite someone or something else"
+@@@@
+id="add">Invitar</button>
+====
+id="add">Invite</button>
+@@@@
+id="mexp">Descargar la cartografía</button><button class="btn ghost small" type="button" id="mclr">Levantar a todos de la mesa</button>
+====
+id="mexp">Download the cartography</button><button class="btn ghost small" type="button" id="mclr">Clear everyone from the table</button>
+@@@@
+'<p class="help">Invitad a la mesa a todo lo que compone vuestro problema.</p>'
+====
+'<p class="help">Invite to the table everything your problem is made of.</p>'
+@@@@
+(S.titulo || 'Nuestra controversia')
+====
+(S.titulo || 'Our controversy')
+@@@@
+${seated.length} a la mesa</small>
+====
+${seated.length} at the table</small>
+@@@@
+`<h3>Qué dice cada cual</h3>`
+====
+`<h3>What each one says</h3>`
+@@@@
+placeholder="¿Qué dice? ¿Qué datos trae? ¿Con quién discute?"
+====
+placeholder="What do they say? What data do they bring? Who do they argue with?"
+@@@@
+$('.tabla', el).firstChild.textContent = S.titulo || 'Nuestra controversia';
+====
+$('.tabla', el).firstChild.textContent = S.titulo || 'Our controversy';
+@@@@
+download('cartografia-de-controversias.txt', `Cartografía de controversias: ${title}\n\n`
+====
+download('cartography-of-controversies.txt', `Cartography of controversies: ${title}\n\n`
+@@@@
+const INF = ['la red de bibliotecas públicas', 'los colegios', 'el polideportivo', 'el mercado de abastos', 'la plaza del barrio', 'el centro de salud', 'el río', 'la wifi pública', 'la parada del autobús', 'el solar abandonado', 'el centro de mayores', 'la red de agua', 'los patios escolares', 'la radio', 'el huerto urbano', 'los bancos de la calle'];
+    const CON = ['Salid a fotografiar todas las infraestructuras escondidas que sostienen {x}. ¿Cuáles nadie había visto?', '¿Bajo qué licencia están los planos, los horarios y los datos de {x}? ¿Se pueden consultar, copiar y modificar?', 'Inventad un lenguaje para hablar con {x}: ¿con fotos, con un mapa sonoro, con un fanzine?', '¿Qué apaños y cacharreos hacen ya las vecinas para que {x} funcione mejor? Documentad uno.'];
+    const DESDE = ['Pasad una tarde en {x} y anotad las complicidades: guiños, turnos y reglas no escritas que permiten compartirlo.', 'Buscadle las cosquillas a {x}: ¿qué dato, cruzado con otro, haría chirriar su funcionamiento?', 'Haced un mapa de {x} que hoy no existe: de sus usos, de sus ausencias, de sus alegrías.', '¿Quién cuida de {x} sin que nadie se lo pida? ¿Cómo se podría reconocer ese cuidado?'];
+    const COMO = ['¡Mutantes! ¿Y si el barrio entero fuera {x}?', 'Sentad a la mesa a {x} con {y}. ¿Qué podrían hacer juntos?', 'Mudad el problema de sitio: ¿qué pasaría si {x} saliera a la calle?', 'Diseñad una infraestructura para hacernos cargo de {x}: ¿quién se junta, dónde, con qué datos?'];
+====
+const INF = ['the public library network', 'the schools', 'the sports centre', 'the food market', 'the neighbourhood square', 'the health centre', 'the river', 'the public wifi', 'the bus stop', 'the abandoned plot', 'the senior centre', 'the water network', 'the school playgrounds', 'the radio', 'the urban garden', 'the street benches'];
+    const CON = ['Go out and photograph all the hidden infrastructures that hold up {x}. Which ones had nobody seen?', 'Under what licence are the plans, timetables and data of {x}? Can they be consulted, copied and modified?', 'Invent a language for talking with {x}: with photos, a sound map, a fanzine?', 'What fixes and tinkerings do residents already make so that {x} works better? Document one.'];
+    const DESDE = ['Spend an afternoon at {x} and note down the complicities: the winks, turns and unwritten rules that make sharing it possible.', 'Find the ticklish spots of {x}: what piece of data, crossed with another, would make it grind?', 'Make a map of {x} that does not exist today: of its uses, its absences, its joys.', 'Who looks after {x} without anyone asking them to? How could that care be recognised?'];
+    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for taking charge of {x}: who gets together, where, with what data?'];
+@@@@
+<h3>C. Cómo reclamar…</h3>
+      <p class="help">La guía termina con dos sugerencias, las bibliotecas y los colegios, y deja la tercera abierta. Elegid (o escribid) una infraestructura de vuestro barrio y tirad los dados: saldrá un reto para pensar <em>con</em>, otro para pensar <em>desde</em> y otro para pensar <em>como</em> ella.</p>
+      <div class="row"><label for="vx">Cómo reclamar</label>
+====
+<h3>C. How to reclaim…</h3>
+      <p class="help">The guide ends with two suggestions, libraries and schools, and leaves the third one open. Choose (or write) an infrastructure in your neighbourhood and roll the dice: you will get one challenge for thinking <em>with</em> it, another for thinking <em>from</em> it and another for thinking <em>as</em> it.</p>
+      <div class="row"><label for="vx">How to reclaim</label>
+@@@@
+id="roll">🎲 Tirar los dados</button>
+====
+id="roll">🎲 Roll the dice</button>
+@@@@
+id="vprint">Imprimir estos retos</button><button class="btn ghost small" type="button" id="vcopy">Copiar</button>
+====
+id="vprint">Print these challenges</button><button class="btn ghost small" type="button" id="vcopy">Copy</button>
+@@@@
+<h3 style="margin-top:2rem">Para no olvidar</h3>
+====
+<h3 style="margin-top:2rem">Not to forget</h3>
+@@@@
+const txt = () => `Cómo reclamar ${S.x}\n\nPensar con: ${fill(CON[S.a])}\nPensar desde: ${fill(DESDE[S.b])}\nPensar como: ${fill(COMO[S.c])}\n`;
+====
+const txt = () => `How to reclaim ${S.x}\n\nThinking with: ${fill(CON[S.a])}\nThinking from: ${fill(DESDE[S.b])}\nThinking as: ${fill(COMO[S.c])}\n`;
+@@@@
+`<div><h4>I. Pensar con</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Pensar desde</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Pensar como</h4><p>${esc(fill(COMO[S.c]))}</p></div>`
+====
+`<div><h4>I. Thinking with</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Thinking from</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Thinking as</h4><p>${esc(fill(COMO[S.c]))}</p></div>`
+@@@@
+toast('Permite las ventanas emergentes para imprimir')
+====
+toast('Allow pop-up windows to print')
+@@@@
+w.document.write(`<!doctype html><meta charset="utf-8"><title>Cómo reclamar ${esc(S.x)}</title>
+====
+w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>How to reclaim ${esc(S.x)}</title>
+@@@@
+text-transform:uppercase">Cómo reclamar ${esc(S.x)}</h1>${['I. Pensar con', 'II. Pensar desde', 'III. Pensar como']
+====
+text-transform:uppercase">How to reclaim ${esc(S.x)}</h1>${['I. Thinking with', 'II. Thinking from', 'III. Thinking as']
+@@@@
+<p style="font-size:.8rem;color:#666">Reclamar las infraestructuras · La Aventura de Aprender</p>
+====
+<p style="font-size:.8rem;color:#666">Reclaiming Infrastructures · La Aventura de Aprender</p>
+@@@@
+const KIND1 = { texto: 'Texto', visual: 'Imagen', herramienta: 'Herramienta', proyecto: 'Proyecto', guia: 'Guía', dato: 'Datos' };
+  const KIND = { texto: 'Textos', proyecto: 'Proyectos', visual: 'Visuales', guia: 'Guías', herramienta: 'Herramientas', dato: 'Datos' };
+====
+const KIND1 = { texto: 'Text', visual: 'Image', herramienta: 'Tool', proyecto: 'Project', guia: 'Guide', dato: 'Data' };
+  const KIND = { texto: 'Texts', proyecto: 'Projects', visual: 'Visuals', guia: 'Guides', herramienta: 'Tools', dato: 'Data' };
+@@@@
+<h1>Seguir aprendiendo</h1>
+      <p class="lead">En esta sección os proponemos lecturas adicionales, referencias y recursos con los que seguir aprendiendo sobre infraestructuras, derechos y comunes urbanos.</p>
+      <nav class="apr-tabs" aria-label="Aprender">
+====
+<h1>Keep on learning</h1>
+      <p class="lead">In this section we suggest further readings, references and resources to keep on learning about infrastructures, rights and the urban commons.</p>
+      <nav class="apr-tabs" aria-label="Learn">
+@@@@
+>Lecturas, proyectos y herramientas <span>
+====
+>Readings, projects and tools <span>
+@@@@
+>Las imágenes del libro <span>
+====
+>The book's images <span>
+@@@@
+<nav class="estante" aria-label="Recursos por tipo">
+====
+<nav class="estante" aria-label="Resources by type">
+@@@@
+`<p class="apr-tema ui">Solo los recursos del capítulo ${BY.tema[f.tema].num}, <b>${esc(BY.tema[f.tema].title)}</b>. <a href="#aprender">Ver todos</a></p>`
+====
+`<p class="apr-tema ui">Only the resources for chapter ${BY.tema[f.tema].num}, <b>${esc(BY.tema[f.tema].title)}</b>. <a href="#aprender">See all</a></p>`
+@@@@
+aria-label="Tipo de recurso"><button type="button" data-v="todos">Todo</button>
+====
+aria-label="Type of resource"><button type="button" data-v="todos">All</button>
+@@@@
+aria-label="Procedencia"><button type="button" data-v="todos">Todos</button><button type="button" data-v="libro">Los del libro</button><button type="button" data-v="nuevo">Nuevos</button>
+====
+aria-label="Origin"><button type="button" data-v="todos">All</button><button type="button" data-v="libro">From the book</button><button type="button" data-v="nuevo">New</button>
+@@@@
+placeholder="Buscar por título, autoría o descripción" aria-label="Buscar recursos"
+====
+placeholder="Search by title, author or description" aria-label="Search resources"
+@@@@
+$('#rcount').textContent = `${items.length} recurso${items.length === 1 ? '' : 's'}`;
+====
+$('#rcount').textContent = `${items.length} resource${items.length === 1 ? '' : 's'}`;
+@@@@
+<section class="rgroup"><h2>Generales</h2>
+====
+<section class="rgroup"><h2>General</h2>
+@@@@
+'<p class="muted">Ningún recurso coincide con estos filtros.</p>'
+====
+'<p class="muted">No resources match these filters.</p>'
+@@@@
+'<span class="rc-new">¡nuevo!</span>' : `<span class="rc-src">En el libro${r.page ? ', pág. ' + r.page : ''}</span>`
+====
+'<span class="rc-new">new!</span>' : `<span class="rc-src">In the book${r.page ? ', p. ' + r.page : ''}</span>`
+@@@@
+<p class="muro-intro hand">Pulsa una imagen para verla en grande. Cada una conserva la licencia de su autora o autor.</p>
+====
+<p class="muro-intro hand">Tap an image to see it full size. Each one keeps its author's licence.</p>
+@@@@
+aria-label="Ampliar: ${esc(i.title)}"
+====
+aria-label="Enlarge: ${esc(i.title)}"
+@@@@
+if (u) serie = serie.replace('colección sobre Ciencia Ciudadana', `<a href="${u}" target="_blank" rel="noopener">colección sobre Ciencia Ciudadana</a>`);
+====
+if (u) serie = serie.replace('Citizen Science collection', `<a href="${u}" target="_blank" rel="noopener">Citizen Science collection</a>`);
+@@@@
+<h1 class="visually-hidden">El libro</h1>
+====
+<h1 class="visually-hidden">The book</h1>
+@@@@
+aria-label="Abrir el libro en el visor"><img src="${pageSrc(1)}" width="${PAGE_W}" height="${PAGE_H}" alt="Cubierta de Reclamar las infraestructuras"></a>
+          <div class="row"><a class="btn" href="#visor-1">Abrir el visor</a><a class="btn ghost" href="${m.pdf}">Descargar el PDF</a></div>
+====
+aria-label="Open the book in the viewer"><img src="${pageSrc(1)}" width="${PAGE_W}" height="${PAGE_H}" alt="Cover of Reclamar las infraestructuras"></a>
+          <div class="row"><a class="btn" href="#visor-1">Open the viewer</a><a class="btn ghost" href="${m.pdf}">Download the PDF</a></div>
+          <p class="ui muted small" style="margin-top:.6rem">The printed book and the PDF are in Spanish.</p>
+@@@@
+<section class="lc"><h2>Cómo citar</h2><p id="cite">${md(m.cite)}</p><button class="btn small" type="button" id="citeBtn">Copiar la cita</button></section>
+        <section class="lc"><h2>Licencia</h2><p>Creative Commons <a href="${m.license_url}" target="_blank" rel="noopener">${m.license}</a> (Reconocimiento – CompartirIgual): se puede copiar, redistribuir y transformar reconociendo la autoría y usando la misma licencia. Las imágenes conservan la licencia de sus autoras y autores (<a href="#aprender/imagenes">ver créditos</a>).</p>
+====
+<section class="lc"><h2>How to cite</h2><p id="cite">${md(m.cite)}</p><button class="btn small" type="button" id="citeBtn">Copy the citation</button></section>
+        <section class="lc"><h2>Licence</h2><p>Creative Commons <a href="${m.license_url}" target="_blank" rel="noopener">${m.license}</a> (Attribution – ShareAlike): it may be copied, redistributed and transformed as long as the authors are credited and the same licence is used. The images keep their authors' licences (<a href="#aprender/imagenes">see credits</a>).</p>
+@@@@
+<section class="lc"><h2>Esta edición web</h2><p>Recoge el texto íntegro del libro, sus imágenes con sus créditos y una selección de recursos puesta al día. Lo que hagáis en los juegos se guarda solo en vuestro navegador.</p></section>
+====
+<section class="lc"><h2>This web edition</h2><p>It contains the full text of the book, its images with their credits and an updated selection of resources. This English version is a translation of the Spanish original. Whatever you do in the games is saved only in your browser.</p></section>
+@@@@
+`Juego ${BY.juego[p.sec[1]].num}. ${BY.juego[p.sec[1]].title}`
+====
+`Game ${BY.juego[p.sec[1]].num}. ${BY.juego[p.sec[1]].title}`
+@@@@
+<section class="visor" id="visor" aria-label="Visor del libro">
+      <h1 class="visually-hidden">El libro, página a página</h1>
+      <div class="v-top ui">
+        <a class="v-back" href="#libro">← El libro</a>
+        <select id="vSec" aria-label="Ir a una parte del libro">
+====
+<section class="visor" id="visor" aria-label="Book viewer">
+      <h1 class="visually-hidden">The book, page by page</h1>
+      <div class="v-top ui">
+        <a class="v-back" href="#libro">← The book</a>
+        <select id="vSec" aria-label="Go to a part of the book">
+@@@@
+<span class="v-actions"><button class="v-btn" id="vZoom" type="button" title="Ampliar">Ampliar</button><a class="v-btn" href="${C.meta.pdf}" title="Descargar el PDF">PDF</a><button class="v-btn" id="vFull" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></span>
+====
+<span class="v-actions"><button class="v-btn" id="vZoom" type="button" title="Zoom in">Zoom</button><a class="v-btn" href="${C.meta.pdf}" title="Download the PDF">PDF</a><button class="v-btn" id="vFull" type="button" title="Full screen" aria-label="Full screen">⛶</button></span>
+@@@@
+aria-label="Página anterior">‹</button>
+====
+aria-label="Previous page">‹</button>
+@@@@
+aria-label="Página siguiente">›</button>
+====
+aria-label="Next page">›</button>
+@@@@
+value="1" aria-label="Página">
+====
+value="1" aria-label="Page">
+@@@@
+aria-expanded="false">Todas las páginas</button>
+====
+aria-expanded="false">All pages</button>
+@@@@
+<nav class="v-thumbs" id="vThumbsBox" hidden aria-label="Todas las páginas">
+====
+<nav class="v-thumbs" id="vThumbsBox" hidden aria-label="All pages">
+@@@@
+alt="Página ${n} del libro"
+====
+alt="Page ${n} of the book"
+@@@@
+$('#vWhere').textContent = a === 1 ? `Cubierta · de ${N}` : `${a === b ? 'Pág. ' + a : `Págs. ${a}–${b}`} de ${N}`;
+====
+$('#vWhere').textContent = a === 1 ? `Cover · of ${N}` : `${a === b ? 'P. ' + a : `Pp. ${a}–${b}`} of ${N}`;
+@@@@
+`<a href="#capitulo-${sec[1]}">Leer en la web: ${esc(BY.tema[sec[1]].title)} →</a>` : `<a href="#juego-${sec[1]}">Ir al juego: ${esc(BY.juego[sec[1]].title)} →</a>`
+====
+`<a href="#capitulo-${sec[1]}">Read it in English: ${esc(BY.tema[sec[1]].title)} →</a>` : `<a href="#juego-${sec[1]}">Go to the game: ${esc(BY.juego[sec[1]].title)} →</a>`
+@@@@
+z.setAttribute('aria-label', 'Página ampliada');
+      z.innerHTML = `<button type="button" aria-label="Cerrar">×</button>
+====
+z.setAttribute('aria-label', 'Enlarged page');
+      z.innerHTML = `<button type="button" aria-label="Close">×</button>
+@@@@
+V.notfound = () => `<section class="page"><div class="wrap narrow"><h1>Página no encontrada</h1><p><a href="#inicio">Volver al inicio</a></p></div></section>`;
+====
+V.notfound = () => `<section class="page"><div class="wrap narrow"><h1>Page not found</h1><p><a href="#inicio">Back to the home page</a></p></div></section>`;
+@@@@
+document.title = (t && h !== 'inicio' ? t.textContent + ' · ' : '') + 'Reclamar las infraestructuras';
+====
+document.title = (t && h !== 'inicio' ? t.textContent + ' · ' : '') + 'Reclaiming Infrastructures';
+@@@@
+main.innerHTML = '<div class="wrap" style="padding-block:4rem"><p>No se ha podido cargar el contenido. Si has abierto el archivo directamente, sírvelo con un servidor web (por ejemplo, <code>python3 -m http.server</code>).</p></div>';
+====
+main.innerHTML = '<div class="wrap" style="padding-block:4rem"><p>The content could not be loaded. If you opened the file directly, serve it with a web server (for example, <code>python3 -m http.server</code>).</p></div>';
