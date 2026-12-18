@@ -45,7 +45,7 @@ derecho: 'In the barriadas of Lima, with no public network, residents strung up 
 @@@@
 'hacerse-cargo': '«Hacerse cargo» alude a nuestras obligaciones: aceptar que habitamos un problema que nos atraviesa, y buscar maneras de cuidarlo en común.',
 ====
-'hacerse-cargo': '“Taking charge” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
+'hacerse-cargo': '“Reckoning with” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
 @@@@
 'jugar-con': 'Tomarse algo en serio, jugando: poner «en juego» lo que nos concierne para buscarle quiebros y travesuras a la realidad.',
 ====
@@ -409,7 +409,7 @@ controversias: { 2: { h: 'Mapping controversies', r: ['mapping-controversies'] }
 @@@@
 { n: 2, c: 'r2', t: 'Aprender a hacernos cargo de su poder de transformación social', p: 'Después, aprender a hacernos cargo de su poder de transformación social,', temas: ['hacerse-cargo'] },
 ====
-{ n: 2, c: 'r2', t: 'Learning to take charge of their power of social transformation', p: 'Then, learning to take charge of their power of social transformation,', temas: ['hacerse-cargo'] },
+{ n: 2, c: 'r2', t: 'Learning to reckon with their power of social transformation', p: 'Then, learning to reckon with their power of social transformation,', temas: ['hacerse-cargo'] },
 @@@@
 { n: 3, c: 'r3', t: 'Atrevernos a jugar con ellas', p: 'Y por último, atrevernos a jugar con ellas.', temas: ['jugar-con', 'pensar-con', 'pensar-desde', 'pensar-como'] }
 ====
@@ -971,7 +971,7 @@ const INF = ['la red de bibliotecas públicas', 'los colegios', 'el polideportiv
 const INF = ['the public library network', 'the schools', 'the sports centre', 'the food market', 'the neighbourhood square', 'the health centre', 'the river', 'the public wifi', 'the bus stop', 'the abandoned plot', 'the senior centre', 'the water network', 'the school playgrounds', 'the radio', 'the urban garden', 'the street benches'];
     const CON = ['Go out and photograph all the hidden infrastructures that hold up {x}. Which ones had nobody seen?', 'Under what licence are the plans, timetables and data of {x}? Can they be consulted, copied and modified?', 'Invent a language for talking with {x}: with photos, a sound map, a fanzine?', 'What fixes and tinkerings do residents already make so that {x} works better? Document one.'];
     const DESDE = ['Spend an afternoon at {x} and note down the complicities: the winks, turns and unwritten rules that make sharing it possible.', 'Find the ticklish spots of {x}: what piece of data, crossed with another, would make it grind?', 'Make a map of {x} that does not exist today: of its uses, its absences, its joys.', 'Who looks after {x} without anyone asking them to? How could that care be recognised?'];
-    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for taking charge of {x}: who gets together, where, with what data?'];
+    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for reckoning with {x}: who gets together, where, with what data?'];
 @@@@
 <h3>C. Cómo reclamar…</h3>
       <p class="help">La guía termina con dos sugerencias, las bibliotecas y los colegios, y deja la tercera abierta. Elegid (o escribid) una infraestructura de vuestro barrio y tirad los dados: saldrá un reto para pensar <em>con</em>, otro para pensar <em>desde</em> y otro para pensar <em>como</em> ella.</p>

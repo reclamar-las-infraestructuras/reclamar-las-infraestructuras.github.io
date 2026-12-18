@@ -98,7 +98,7 @@
   const FRAG = {
     derecho: 'In the barriadas of Lima, with no public network, residents strung up nets to catch the fog. With poles, plastic and tanks they built the human right to water that nobody would give them.',
     'que-es': 'The classic definition describes infrastructures as that which supports and props up something else “from below”. We do not notice they exist until they break.',
-    'hacerse-cargo': '“Taking charge” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
+    'hacerse-cargo': '“Reckoning with” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
     'jugar-con': 'Taking something seriously, by playing: putting what concerns us “into play” to find feints and mischief in reality.',
     'sacar-a-la-luz': 'Shared washing lines, improvised aerials, ramps and speed bumps: infrastructures that are neither public nor private and let us get around the rigidities of the city in common.',
     hablar: 'An infrastructure is “open” if we can examine it, copy and modify its design, and distribute the new versions under identical conditions of openness.',
@@ -567,7 +567,7 @@
   // ---------------------------------------------------------------- pensar: una modesta aventura en tres recorridos
   const RECO = [
     { n: 1, c: 'r1', t: 'Understanding what an infrastructure is', p: 'First, understanding what an infrastructure is,', temas: ['derecho', 'que-es'] },
-    { n: 2, c: 'r2', t: 'Learning to take charge of their power of social transformation', p: 'Then, learning to take charge of their power of social transformation,', temas: ['hacerse-cargo'] },
+    { n: 2, c: 'r2', t: 'Learning to reckon with their power of social transformation', p: 'Then, learning to reckon with their power of social transformation,', temas: ['hacerse-cargo'] },
     { n: 3, c: 'r3', t: 'Daring to play with them', p: 'And finally, daring to play with them.', temas: ['jugar-con', 'pensar-con', 'pensar-desde', 'pensar-como'] }
   ];
   const recoOf = id => RECO.find(r => r.temas.includes(id));
@@ -1140,7 +1140,7 @@
     const INF = ['the public library network', 'the schools', 'the sports centre', 'the food market', 'the neighbourhood square', 'the health centre', 'the river', 'the public wifi', 'the bus stop', 'the abandoned plot', 'the senior centre', 'the water network', 'the school playgrounds', 'the radio', 'the urban garden', 'the street benches'];
     const CON = ['Go out and photograph all the hidden infrastructures that hold up {x}. Which ones had nobody seen?', 'Under what licence are the plans, timetables and data of {x}? Can they be consulted, copied and modified?', 'Invent a language for talking with {x}: with photos, a sound map, a fanzine?', 'What fixes and tinkerings do residents already make so that {x} works better? Document one.'];
     const DESDE = ['Spend an afternoon at {x} and note down the complicities: the winks, turns and unwritten rules that make sharing it possible.', 'Find the ticklish spots of {x}: what piece of data, crossed with another, would make it grind?', 'Make a map of {x} that does not exist today: of its uses, its absences, its joys.', 'Who looks after {x} without anyone asking them to? How could that care be recognised?'];
-    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for taking charge of {x}: who gets together, where, with what data?'];
+    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for reckoning with {x}: who gets together, where, with what data?'];
     const S = store.get('volar', { x: INF[0], a: 0, b: 0, c: 0, y: INF[1] });
     el.innerHTML = `
       <h3>C. How to reclaim…</h3>
