@@ -1,0 +1,1443 @@
+/* Generado por i18n/build_en.py a partir de app.js: no editar a mano. */
+/* Reclamar las infraestructuras · libro-web
+   Sitio estático sin dependencias externas (Leaflet va en vendor/ y se carga solo en el juego de los mapas).
+   Todo el contenido vive en content.json. */
+(function () {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const main = $('#main');
+  let C = null;
+  const BY = { tema: {}, juego: {}, img: {}, rec: {} };
+  const PAGE_W = 910, PAGE_H = 1287;
+
+  // ---------------------------------------------------------------- utilidades
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function md(t) {
+    let h = esc(t);
+    h = h.replace(/(https?:\/\/[^\s<)]+?)([.,;]?)(?=[\s)]|$)/g, (m, u, p) => `<a class="url" href="${u}" target="_blank" rel="noopener">${u}</a>${p}`);
+    h = h.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return h;
+  }
+  const paras = (list, dc) => (list || []).map((p, k) => `<p${dc && !k ? ' class="dc"' : ''}>${md(p.t || p)}</p>`).join('');
+  const pageSrc = n => `p/${String(n).padStart(3, '0')}.webp`;
+  const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  function toast(msg) {
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+  }
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('ri:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('ri:' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
+  };
+  function download(name, text, type = 'text/plain') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function copy(text) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Copied to clipboard'), () => toast('Could not copy: please select the text by hand'));
+  }
+  const fig = (id, cls = 'fig') => {
+    const i = BY.img[id]; if (!i) return '';
+    return `<figure class="${cls}"><img src="${i.img}" alt="${esc(i.alt)}" loading="lazy" data-zoom="${i.id}"><figcaption>${credit(i)}</figcaption></figure>`;
+  };
+  const credit = i => `${esc(i.title)}${i.by ? '. ' + esc(i.by) : ''}${i.lic ? ', ' + esc(i.lic) : ''}.${i.src ? ' ' + ext(i.src, 'Original') : ''} <span class="muted">(book p. ${i.page})</span>`;
+
+  // ---------------------------------------------------------------- tema claro/oscuro
+  const themeBtn = $('#themeBtn');
+  const applyTheme = t => t ? document.documentElement.setAttribute('data-theme', t) : document.documentElement.removeAttribute('data-theme');
+  applyTheme(store.get('tema'));
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const dark = cur === 'dark' || (!cur && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark'; applyTheme(next); store.set('tema', next);
+  });
+
+  // ---------------------------------------------------------------- idioma: el enlace ES/EN lleva a la misma sección en el otro idioma
+  const langBtn = $('#langBtn');
+  if (langBtn) langBtn.addEventListener('click', () => { langBtn.href = langBtn.getAttribute('href').split('#')[0] + location.hash; });
+
+  // ---------------------------------------------------------------- visor de imágenes
+  document.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]'); if (!z) return;
+    const i = BY.img[z.dataset.zoom]; if (!i) return;
+    const lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', i.title);
+    lb.innerHTML = `<img src="${i.img}" alt="${esc(i.alt)}"><p>${credit(i)}</p><button type="button" aria-label="Close">×</button>`;
+    const close = () => { lb.remove(); document.removeEventListener('keydown', k); z.focus && z.focus(); };
+    const k = ev => { if (ev.key === 'Escape') close(); };
+    lb.addEventListener('click', ev => { if (ev.target === lb || ev.target.tagName === 'BUTTON' || ev.target.tagName === 'IMG') close(); });
+    document.addEventListener('keydown', k);
+    document.body.appendChild(lb); $('button', lb).focus();
+  });
+
+  // ---------------------------------------------------------------- vistas
+  // Arquitectura tranquila: cada página hace una sola cosa y enlaza con la siguiente.
+  //   Inicio → tres puertas (Leer, Jugar, Recursos)
+  //   Leer → índice jerárquico → capítulos (solo texto e imágenes)
+  //   Jugar → índice por manera de pensar → juego: ficha · actividad · texto del libro
+  //   Recursos → imágenes | lecturas y herramientas
+  //   El libro → créditos, cita y lector página a página
+  const V = {};
+  const played = () => store.get('jugados', {});
+  const PARTS = {
+    con: { n: 'I', t: 'Thinking with infrastructures', tema: 'pensar-con' },
+    desde: { n: 'II', t: 'Thinking from infrastructures', tema: 'pensar-desde' },
+    como: { n: 'III', t: 'Thinking as an infrastructure', tema: 'pensar-como' }
+  };
+  const FUND = ['derecho', 'que-es', 'hacerse-cargo', 'jugar-con'];
+  const range = p => p.length > 1 ? `pp. ${p[0]}–${p[p.length - 1]}` : `p. ${p[0]}`;
+  const nextLink = (href, small, big, c) => `<a class="next${c ? ' n-' + c : ''}" href="${href}"><small>${small}</small><b>${big}</b><span aria-hidden="true">→</span></a>`;
+  const backLink = (href, t) => `<a class="back ui" href="${href}">← ${t}</a>`;
+  // ---------------------------------------------------------------- la sección urbana (portada)
+  // Un corte vertical de ciudad: cielo, calle y subsuelo. Cada elemento abre un capítulo o un juego.
+  // Tres lentes cambian el comportamiento de la propia web: pensar CON (linterna), DESDE (flujos), COMO (conexiones).
+  const SX = { W: 1920, H: 900, G: 560, T: -200 };
+  const FRAG = {
+    derecho: 'In the barriadas of Lima, with no public network, residents strung up nets to catch the fog. With poles, plastic and tanks they built the human right to water that nobody would give them.',
+    'que-es': 'The classic definition describes infrastructures as that which supports and props up something else “from below”. We do not notice they exist until they break.',
+    'hacerse-cargo': '“Reckoning with” refers to our obligations: accepting that we inhabit a problem that runs through us, and looking for ways to care for it in common.',
+    'jugar-con': 'Taking something seriously, by playing: putting what concerns us “into play” to find feints and mischief in reality.',
+    'sacar-a-la-luz': 'Shared washing lines, improvised aerials, ramps and speed bumps: infrastructures that are neither public nor private and let us get around the rigidities of the city in common.',
+    hablar: 'An infrastructure is “open” if we can examine it, copy and modify its design, and distribute the new versions under identical conditions of openness.',
+    complicidades: 'What informal system of organisation lets four or six teams play at once on the same court? An infrastructure that can be neither touched nor seen.',
+    'buscar-las-cosquillas': 'Carmen lives in a lovely ground-floor flat that floods every time it rains heavily. Until one day she decides to investigate on her own.',
+    'hacer-mapas': 'Making a map lets us bring together, on a single plane, matters we thought belonged to each of us alone. The map becomes the first infrastructure of our problem.',
+    controversias: 'How do we invite an infrastructure to sit at the table? Whom would we seat there to understand the problem better? And what data would help us?',
+    'echar-a-volar': 'What if, instead of the neighbourhood library, we thought of the neighbourhood as a library? Taking flight means losing our fear of imagining, speculating, designing.'
+  };
+  const LENS = {
+    con: { tema: 'pensar-con', t: 'Thinking with', p: 'Move the torch around the city: bring the humble, inconspicuous infrastructures to light.', ids: ['sacar-a-la-luz', 'hablar'] },
+    desde: { tema: 'pensar-desde', t: 'Thinking from', p: 'The inhabited city: routes, flows of water and of data. Infrastructures as complicities.', ids: ['complicidades', 'buscar-las-cosquillas', 'hacer-mapas'] },
+    como: { tema: 'pensar-como', t: 'Thinking as', p: 'Everything is connected to everything: the city turns mutant and every problem can be moved elsewhere.', ids: ['controversias', 'echar-a-volar'] }
+  };
+
+  // Ilustración al modo de las cromolitografías urbanas del siglo XIX (como el Broadway de 1885 que cita la guía):
+  // fachadas con cornisas y rótulos, postes de telégrafo con su maraña de cables… y, debajo, el subsuelo en sección.
+  const INK = '#3b2a1e', CREAM = '#efe3c6', GLASS = '#4a5961', OCHRE = '#d9b273', BRICK = '#b4553f', SLATE = '#59616b';
+  const G = SX.G;
+  const at = (o) => Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(' ');
+  const rect = (x, y, w, h, o = {}) => `<rect ${at({ x, y, width: w, height: h, fill: 'none', stroke: INK, 'stroke-width': 1.3, ...o })}/>`;
+  const path = (d, o = {}) => `<path ${at({ d, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...o })}/>`;
+  const line = (x1, y1, x2, y2, o = {}) => `<line ${at({ x1, y1, x2, y2, stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round', ...o })}/>`;
+  const circ = (cx, cy, r, o = {}) => `<circle ${at({ cx, cy, r, fill: CREAM, stroke: INK, 'stroke-width': 1.2, ...o })}/>`;
+  const txt = (x, y, s, o = {}) => `<text ${at({ x, y, 'text-anchor': 'middle', class: 'sx-sign', ...o })}>${s}</text>`;
+  // Gente con ropa de época: abrigo, sombrero, falda larga
+  function person(x, y, o = {}) {
+    const c = o.c || '#33404a', s = o.s || 1, hat = o.hat !== false, skirt = o.skirt;
+    const h = 30 * s;
+    return `<g class="pp">${skirt
+      ? path(`M${x - 6 * s} ${y} L${x - 2.5 * s} ${y - h * .55} L${x + 2.5 * s} ${y - h * .55} L${x + 6 * s} ${y} Z`, { fill: c, 'stroke-width': .9 })
+      : path(`M${x - 3.6 * s} ${y} L${x - 3 * s} ${y - h * .42} M${x + 3.6 * s} ${y} L${x + 3 * s} ${y - h * .42}`, { 'stroke-width': 2.2 * s, stroke: '#2a2623' })}
+      ${path(`M${x - 4.2 * s} ${y - h * .4} L${x - 3.4 * s} ${y - h * .8} L${x + 3.4 * s} ${y - h * .8} L${x + 4.2 * s} ${y - h * .4} Z`, { fill: c, 'stroke-width': .9 })}
+      ${circ(x, y - h * .9, 3.4 * s, { fill: '#e8c9a8', 'stroke-width': .8 })}
+      ${hat ? rect(x - 3.6 * s, y - h * 1.07, 7.2 * s, 3.6 * s, { fill: '#26221f', stroke: 'none' }) + rect(x - 5 * s, y - h * .97, 10 * s, 1.2 * s, { fill: '#26221f', stroke: 'none' }) : ''}</g>`;
+  }
+  // Fachada con cornisa, ventanas con dintel, balcones, bajos comerciales con toldo y rótulo
+  function facade(x, y, w, h, o = {}) {
+    const fill = o.fill || OCHRE, floors = o.floors || 4, cols = o.cols || 3, shopH = o.shop ? 46 : 0;
+    const fh = (h - shopH - 22) / floors, ww = Math.min(22, (w - 20) / cols - 12), gap = (w - cols * ww) / (cols + 1);
+    let s = rect(x, y, w, h, { fill });
+    if (o.brick) s += rect(x, y, w, h, { fill: 'url(#brick)', stroke: 'none', opacity: .55 });
+    s += rect(x + w - 9, y, 9, h, { fill: 'url(#hatch)', stroke: 'none' });
+    s += rect(x - 6, y - 9, w + 12, 9, { fill: CREAM }) + rect(x - 3, y - 15, w + 6, 6, { fill: CREAM });
+    for (let k = x; k < x + w - 2; k += 7) s += rect(k, y, 3.5, 3.5, { fill: INK, stroke: 'none', opacity: .6 });
+    for (let f = 0; f < floors; f++) {
+      const wy = y + 18 + f * fh;
+      for (let c = 0; c < cols; c++) {
+        const wx = x + gap + c * (ww + gap), wh = fh * .58;
+        if (o.arch && f === 0) s += path(`M${wx} ${wy + wh} V${wy + ww / 2} A${ww / 2} ${ww / 2} 0 0 1 ${wx + ww} ${wy + ww / 2} V${wy + wh} Z`, { fill: GLASS });
+        else s += rect(wx, wy, ww, wh, { fill: GLASS }) + line(wx + ww / 2, wy, wx + ww / 2, wy + wh, { stroke: CREAM, 'stroke-width': 1 }) + line(wx, wy + wh * .45, wx + ww, wy + wh * .45, { stroke: CREAM, 'stroke-width': 1 });
+        s += rect(wx - 3, wy - 4, ww + 6, 3.5, { fill: CREAM, 'stroke-width': .9 }) + rect(wx - 2, wy + wh, ww + 4, 2.5, { fill: CREAM, 'stroke-width': .9 });
+        if (o.shutters) s += rect(wx - 6, wy, 5, wh, { fill: '#5f7a5a', 'stroke-width': .8 }) + rect(wx + ww + 1, wy, 5, wh, { fill: '#5f7a5a', 'stroke-width': .8 });
+      }
+      if (o.balcony && f > 0) { const by = wy + fh * .58 + 3; s += line(x + 4, by, x + w - 4, by, { 'stroke-width': 1.6 }) + line(x + 4, by - 9, x + w - 4, by - 9, { 'stroke-width': 1 }); for (let k = x + 6; k < x + w - 4; k += 4) s += line(k, by - 9, k, by, { 'stroke-width': .6 }); }
+    }
+    if (o.shop) {
+      const sy = y + h - shopH;
+      s += rect(x, sy, w, shopH, { fill: o.shopFill || '#6b3d2e' });
+      s += rect(x + 8, sy + 14, w * .45, shopH - 14, { fill: GLASS }) + rect(x + w * .6, sy + 14, w * .26, shopH - 14, { fill: '#2c2724' });
+      s += path(`M${x - 4} ${sy + 12} L${x + w + 4} ${sy + 12} L${x + w + 12} ${sy + 26} L${x - 12} ${sy + 26} Z`, { fill: 'url(#awn)' });
+      if (o.sign) s += rect(x + 6, sy - 2, w - 12, 13, { fill: '#1f2a33' }) + txt(x + w / 2, sy + 8.5, o.sign, { class: 'sx-sign sm' });
+    }
+    if (o.vsign) s += rect(x + 4, y + 26, 13, o.vsign.length * 9.5 + 8, { fill: '#1f2a33' }) + o.vsign.split('').map((ch, k) => txt(x + 10.5, y + 38 + k * 9.5, ch, { class: 'sx-sign xs' })).join('');
+    return s;
+  }
+  function pole(x, top) {
+    let s = line(x, G, x, top, { stroke: '#5b4634', 'stroke-width': 4.5 });
+    [0, 13, 26].forEach(d => { s += line(x - 22, top + d + 4, x + 22, top + d + 4, { stroke: '#5b4634', 'stroke-width': 2.4 }); for (let k = -18; k <= 18; k += 9) s += circ(x + k, top + d + 2, 1.6, { fill: '#7fb3a8', 'stroke-width': .5 }); });
+    return s;
+  }
+  const flag = (x, y, word, c = BRICK) => line(x, y, x, y - 36, { stroke: '#5b4634', 'stroke-width': 2 }) + path(`M${x} ${y - 36} L${x + 74} ${y - 29} L${x + 64} ${y - 25} L${x + 74} ${y - 19} L${x} ${y - 18} Z`, { fill: c, 'stroke-width': 1 }) + `<text class="sx-flag" x="${x + 4}" y="${y - 24}">${word}</text>`;
+
+  const EL = [
+    { id: 'derecho', kind: 'tema', w: 340, top: 130, label: 'The fog catchers of Lima', draw: () => {
+      let s = path(`M0 ${G} L0 330 C60 300 110 236 170 228 C222 220 262 262 300 330 L340 ${G} Z`, { fill: '#cfa978' });
+      s += path(`M0 ${G} L0 330 C60 300 110 236 170 228 C222 220 262 262 300 330 L340 ${G} Z`, { fill: 'url(#hatch)', stroke: 'none', opacity: .6 });
+      const cols = ['#e7b7b0', '#a9c4cf', '#ecd27a', '#c8d6a7', '#f0ece2', '#d99a7a'];
+      [[22, 472], [62, 438], [104, 498], [150, 452], [198, 476], [238, 432], [276, 494], [128, 404], [182, 384], [86, 520], [226, 520], [300, 520], [40, 520]].forEach(([x, y], k) => {
+        s += rect(x, y, 28, 20, { fill: cols[k % cols.length] }) + rect(x + 4, y + 6, 6, 7, { fill: GLASS, 'stroke-width': .8 }) + rect(x + 16, y + 8, 6, 12, { fill: '#5b4634', 'stroke-width': .8 }) + line(x - 2, y, x + 30, y, { 'stroke-width': 2 });
+      });
+      s += path('M60 548 L80 530 L70 512 L96 494 L88 470 L118 450 L112 424 L140 404 L150 330', { stroke: '#8a6d4f', 'stroke-dasharray': '3 3', 'stroke-width': 1.5 });
+      s += line(136, 236, 136, 150, { stroke: '#5b4634', 'stroke-width': 3.4 }) + line(226, 236, 226, 150, { stroke: '#5b4634', 'stroke-width': 3.4 });
+      s += `<g class="mesh">${rect(136, 154, 90, 50, { fill: 'rgb(255 255 255 / .35)', stroke: INK })}${Array.from({ length: 15 }, (_, k) => line(136 + k * 6, 154, 136 + k * 6, 204, { 'stroke-width': .5 })).join('')}${Array.from({ length: 8 }, (_, k) => line(136, 154 + k * 6.5, 226, 154 + k * 6.5, { 'stroke-width': .5 })).join('')}</g>`;
+      s += path('M181 204 C181 222 222 232 246 244', { stroke: '#3b6f9c', 'stroke-width': 3 }) + rect(238, 240, 24, 28, { fill: '#3b6f9c' });
+      s += person(260, 330, { c: '#9b3b2f', hat: false, s: .9 }) + person(120, 400, { c: '#3d5a6c', skirt: true, hat: false, s: .9 });
+      return s + `<text class="tag-hidden" x="181" y="140">fog catchers</text>`;
+    } },
+    { id: 'sacar-a-la-luz', kind: 'juego', w: 200, top: 270, label: 'A tenement courtyard with its washing line', draw: () => {
+      let s = facade(0, 330, 200, 230, { fill: BRICK, brick: true, floors: 4, cols: 4, balcony: true, shutters: true });
+      [372, 426].forEach((y, r) => { s += path(`M6 ${y} Q100 ${y + 10} 194 ${y}`, { 'stroke-width': .8 }); [18, 44, 70, 98, 124, 150, 172].forEach((x, k) => { const c = ['#f3efe4', '#c0392b', '#7fa4b8', '#efe3c6', '#d9a441'][(k + r) % 5]; s += rect(x, y + 2 + Math.sin(x) * 2, 11, 14 + (k % 2) * 5, { fill: c, 'stroke-width': .7 }); }); });
+      s += line(30, 315, 30, 276, { 'stroke-width': 1.6 }) + line(20, 284, 40, 284) + line(22, 292, 38, 292) + line(70, 315, 70, 290, { 'stroke-width': 1.6 }) + line(60, 296, 80, 296);
+      s += path('M30 284 C60 260 120 300 160 282', { 'stroke-width': .8 }) + path('M70 296 C100 300 140 320 190 296', { 'stroke-width': .8 });
+      s += person(120, 560, { c: '#2f4a3d', skirt: true });
+      return s + `<text class="tag-hidden" x="100" y="366">shared washing line</text><text class="tag-hidden" x="70" y="268">improvised aerials</text>`;
+    } },
+    { id: 'hablar', kind: 'juego', w: 150, top: 360, label: 'A café terrace with its propped-up umbrella', draw: () => {
+      let s = facade(40, 396, 110, 164, { fill: '#e2cfa0', floors: 2, cols: 2, shop: true, sign: 'CAFÉ · BAR', shopFill: '#7a2e24' });
+      s += line(18, 472, 18, G, { 'stroke-width': 2.4 }) + path(`M-30 486 Q18 446 66 486 Z`, { fill: 'url(#awn)' });
+      s += path('M58 484 L86 550', { stroke: BRICK, 'stroke-width': 1.4 }) + rect(80, 546, 16, 13, { fill: '#a0522d' }) + rect(84, 540, 10, 7, { fill: '#a0522d' });
+      s += rect(-6, 530, 24, 3, { fill: '#5b4634' }) + line(-2, 533, -2, G) + line(14, 533, 14, G) + person(-14, G, { c: '#46525e', s: .85 }) + person(30, G, { c: '#7b5a3c', s: .85, skirt: true, hat: false });
+      return s + `<text class="tag-hidden" x="40" y="440">propped-up umbrella</text>`;
+    } },
+    { id: 'jugar-con', kind: 'tema', w: 110, top: 420, label: 'A ramp built by the neighbourhood', draw: () => {
+      let s = path(`M0 ${G} L0 518 C40 518 80 530 110 ${G} Z`, { fill: '#c49a5a' });
+      for (let x = 8; x < 108; x += 11) s += line(x, 518 + Math.max(0, x - 40) * .35, x, G, { 'stroke-width': .8 });
+      s += rect(30, 470, 54, 20, { fill: CREAM }) + `<text class="sx-sign xs dark" x="57" y="479">BUILT BY</text><text class="sx-sign xs dark" x="57" y="487">NEIGHBOURS</text>` + line(40, 490, 40, 520) + line(74, 490, 74, 526);
+      s += person(56, 515, { c: BRICK, hat: false, s: .8 }) + rect(44, 515, 24, 3, { fill: '#26221f', stroke: 'none' }) + line(58, 499, 66, 488, { 'stroke-width': 1.8, stroke: BRICK });
+      return s + `<text class="tag-hidden" x="55" y="460">self-building</text>`;
+    } },
+    { id: 'complicidades', kind: 'juego', w: 240, top: 430, label: 'A shared court', draw: () => {
+      let s = rect(0, 494, 240, 66, { fill: '#c9733f', stroke: 'none', opacity: .85 });
+      s += `<rect x="0" y="494" width="240" height="66" fill="url(#fence)" stroke="${INK}" stroke-width="1.3"/>`;
+      s += line(12, G, 12, 456, { 'stroke-width': 2.4 }) + rect(4, 448, 22, 16, { fill: CREAM }) + line(228, G, 228, 456, { 'stroke-width': 2.4 }) + rect(214, 448, 22, 16, { fill: CREAM });
+      [[46, '#9b3b2f'], [72, '#2d4a63'], [98, '#9b3b2f'], [136, '#2d4a63'], [164, '#e0b33c'], [190, '#9b3b2f'], [206, '#e0b33c']].forEach(([x, c], k) => { s += person(x, G - (k % 2) * 3, { c, hat: false, s: .8 }); });
+      s += circ(118, 540, 4, { fill: '#e07b1f' });
+      return s + `<g class="trail">${path('M46 536 C70 500 120 530 150 505 S200 540 190 520', { class: 'flow r' })}${path('M190 540 C150 520 100 545 80 510 S40 520 30 540', { class: 'flow' })}</g><text class="tag-hidden" x="120" y="486">complicities</text>`;
+    } },
+    { id: 'buscar-las-cosquillas', kind: 'juego', w: 130, top: 290, label: 'Carmen\'s ground-floor flat', draw: () => {
+      let s = facade(0, 330, 130, 230, { fill: OCHRE, floors: 4, cols: 3, balcony: true, vsign: 'WATER' });
+      s += rect(0, G, 130, 54, { fill: '#5a4636' }) + rect(0, G, 130, 54, { fill: 'url(#hatch)', stroke: 'none' }) + rect(14, 546, 40, 26, { fill: GLASS }) + line(34, 546, 34, 572, { stroke: CREAM });
+      s += `<rect class="flood" x="1" y="575" width="128" height="38"/>`;
+      s += path('M66 614 V690', { stroke: '#3b6f9c', 'stroke-width': 4 }) + person(96, G, { c: '#7d3c4a', skirt: true, hat: false });
+      return s + `<text class="tag-hidden" x="65" y="540">overflowing sewer</text>`;
+    } },
+    { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Go down underground', draw: () => `
+      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
+    { id: 'hacerse-cargo', kind: 'tema', w: 150, top: 470, label: 'A self-built dome', draw: () => {
+      let s = path(`M5 ${G} A70 70 0 0 1 145 ${G}`, { fill: 'rgb(239 227 198 / .6)', 'stroke-width': 2.2 });
+      for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; s += line(75 - 70 * Math.cos(a), G - 70 * Math.sin(a), 75, G, { 'stroke-width': .9 }); }
+      s += path(`M5 ${G} L40 ${G - 60} L75 ${G - 70} L110 ${G - 60} L145 ${G}`, { 'stroke-width': .9 }) + path(`M22 ${G - 34} L75 ${G - 70} L128 ${G - 34}`, { 'stroke-width': .9 }) + path(`M10 ${G - 20} L40 ${G - 60} L58 ${G - 30} L92 ${G - 30} L110 ${G - 60} L140 ${G - 20}`, { 'stroke-width': .9 });
+      return s + person(52, G, { c: '#2d4a63' }) + person(98, G, { c: '#9b3b2f', skirt: true, hat: false }) + `<text class="tag-hidden" x="75" y="${G - 82}">care in common</text>`;
+    } },
+    { id: 'hacer-mapas', kind: 'juego', w: 60, top: 440, label: 'A map in the street', draw: () => {
+      let s = rect(14, 470, 32, 90, { fill: '#2f4a3d' }) + path('M10 470 Q30 452 50 470 Z', { fill: '#2f4a3d' }) + circ(30, 452, 3, { fill: '#2f4a3d' });
+      s += rect(17, 480, 26, 36, { fill: CREAM }) + path('M19 488 L28 494 L24 504 L38 510 M22 512 L32 498 L41 490', { 'stroke-width': .8, stroke: '#3b6f9c' });
+      s += circ(26, 492, 2.2, { fill: BRICK, stroke: 'none' }) + circ(36, 508, 2.2, { fill: BRICK, stroke: 'none' }) + rect(17, 522, 26, 20, { fill: '#e8c46a' }) + `<text class="sx-sign xs dark" x="30" y="534">MAP</text>`;
+      return s + rect(10, 556, 40, 4, { fill: '#2f4a3d' });
+    } },
+    { id: 'controversias', kind: 'juego', w: 150, top: 380, label: 'A table with a sensor', draw: () => {
+      let s = `<ellipse cx="66" cy="530" rx="50" ry="8" fill="#8a5a3b" stroke="${INK}" stroke-width="1.3"/>` + line(36, 536, 36, G, { 'stroke-width': 2 }) + line(96, 536, 96, G, { 'stroke-width': 2 });
+      s += rect(52, 516, 14, 10, { fill: '#fffaf0', 'stroke-width': .8 }) + rect(72, 518, 16, 9, { fill: '#fffaf0', 'stroke-width': .8 });
+      s += person(10, G, { c: '#2d4a63' }) + person(120, G, { c: '#9b3b2f', skirt: true, hat: false }) + person(66, 520, { c: '#46525e', s: .7, hat: false });
+      s += line(140, G, 140, 426, { stroke: '#2f3a33', 'stroke-width': 3.4 }) + path('M132 426 L148 426 L144 414 L136 414 Z', { fill: '#2f3a33' }) + rect(122, 430, 36, 24, { fill: BRICK }) + `<text class="sx-sign xs" x="140" y="446">NO2</text>`;
+      s += `<g class="waves">${path('M160 404 a10 10 0 0 1 0 16', { stroke: BRICK })}${path('M166 398 a18 18 0 0 1 0 28', { stroke: BRICK })}</g>`;
+      return s + `<text class="tag-hidden" x="96" y="404">pollution sensor</text>`;
+    } },
+    { id: 'echar-a-volar', kind: 'juego', w: 220, top: 300, label: 'The neighbourhood as a library', draw: () => {
+      let s = path('M-8 386 L110 336 L228 386 Z', { fill: CREAM, 'stroke-width': 1.6 }) + path('M28 378 L110 346 L192 378 Z', { fill: 'url(#hatch)', stroke: 'none' }) + circ(110, 366, 9, { fill: '#e8c46a' });
+      s += rect(-4, 386, 228, 16, { fill: CREAM }) + txt(110, 398, 'PUBLIC LIBRARY', { class: 'sx-sign sm dark' });
+      s += rect(4, 402, 212, 140, { fill: '#e9ddc0' });
+      [18, 58, 98, 138, 178].forEach(x => { s += rect(x, 406, 22, 132, { fill: '#f4ecd8' }) + rect(x + 14, 406, 8, 132, { fill: 'url(#hatch)', stroke: 'none' }) + rect(x - 3, 402, 28, 6, { fill: CREAM }) + rect(x - 3, 536, 28, 6, { fill: CREAM }); });
+      s += rect(-4, 542, 228, 6, { fill: CREAM }) + rect(-10, 548, 240, 6, { fill: CREAM }) + rect(-16, 554, 252, 6, { fill: CREAM });
+      s += person(60, G, { c: '#7d3c4a', skirt: true }) + person(150, G, { c: '#2d4a63', hat: false, s: .8 }) + rect(158, 520, 12, 9, { fill: '#f2b233', 'stroke-width': .8 });
+      return s + `<text class="tag-hidden" x="110" y="320">the neighbourhood as a library</text>`;
+    } }
+  ];
+
+  function sectionSvg() {
+    let out = '';
+    const gap = (SX.W - EL.reduce((a, e) => a + e.w, 0)) / (EL.length + 1);
+    let x = gap;
+    EL.forEach(e => {
+      e.x = Math.round(x);
+      const attrs = e.kind === 'link' ? `data-href="${e.href}"` : `data-${e.kind}="${e.id}"`;
+      out += `<g class="hs" id="hs-${e.id}" ${attrs} transform="translate(${e.x} 0)" tabindex="0" role="button" aria-label="${esc(e.label)}"><rect class="hit" x="-8" y="${e.top}" width="${e.w + 16}" height="${G - e.top + (e.id === 'buscar-las-cosquillas' ? 56 : 6)}"/>${e.draw()}</g>`;
+      x += e.w + gap;
+    });
+    const ex = id => EL.find(e => e.id === id).x, cx = id => { const e = EL.find(q => q.id === id); return e.x + e.w / 2; };
+    // Fondo: ciudad lejana en azul pálido, como la perspectiva del grabado
+    let far = '';
+    for (let k = 0, fx = 300; fx < SX.W; k++) { const w = 50 + (k * 37) % 60, h = 60 + (k * 53) % 110; far += `<rect x="${fx}" y="${G - h - 60}" width="${w}" height="${h + 60}" fill="#b9c7c4" stroke="#9aaaa8" stroke-width="1"/>`; for (let r = 0; r < h / 24; r++) far += `<line x1="${fx + 8}" y1="${G - h - 44 + r * 24}" x2="${fx + w - 8}" y2="${G - h - 44 + r * 24}" stroke="#a5b4b2" stroke-width="5" stroke-dasharray="6 7"/>`; if (k % 3 === 0) far += `<path d="M${fx + w / 2} ${G - h - 60} v-40" stroke="#9aaaa8" stroke-width="3"/>`; fx += w + 6; }
+    // Postes de telégrafo y su maraña de cables
+    const poles = [ex('sacar-a-la-luz') - 18, ex('jugar-con') - 10, ex('bajar') - 8, ex('controversias') + 170, ex('echar-a-volar') + 240].map((px, k) => [px, [140, 170, 150, 190, 160][k]]);
+    let wires = '';
+    for (let i = 0; i < poles.length - 1; i++) { const [x1, t1] = poles[i], [x2, t2] = poles[i + 1]; [0, 13, 26].forEach(d => [-18, -9, 0, 9, 18].forEach((o, k) => { const y1 = t1 + d + 2, y2 = t2 + d + 2; wires += `<path d="M${x1 + o} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + 26 + k * 3} ${x2 + o} ${y2}" class="wire"/>`; })); }
+    wires += `<path d="M${poles[0][0]} ${poles[0][1] + 2} Q${poles[0][0] - 120} ${poles[0][1] + 70} ${ex('derecho') + 230} 240" class="wire"/>`;
+    [['sacar-a-la-luz', 40], ['buscar-las-cosquillas', 60], ['echar-a-volar', 110]].forEach(([id, dx]) => { const bx = ex(id) + dx; const p = poles.reduce((a, b) => Math.abs(b[0] - bx) < Math.abs(a[0] - bx) ? b : a); wires += `<path d="M${p[0]} ${p[1] + 28} Q${(p[0] + bx) / 2} ${p[1] + 90} ${bx} ${id === 'echar-a-volar' ? 340 : 320}" class="wire"/>`; });
+    const flags = flag(ex('sacar-a-la-luz') + 150, 316, 'RECLAIM') + flag(ex('buscar-las-cosquillas') + 90, 316, 'RIGHTS', '#3d6b5a');
+    // Subsuelo en sección: estratos, conducciones, alcantarilla de ladrillo, arroyo enterrado
+    const sub = `
+      <g class="hs" id="hs-que-es" data-tema="que-es" tabindex="0" role="button" aria-label="Underground: what an infrastructure is">
+        <rect class="hit" x="0" y="${G + 16}" width="${SX.W}" height="${SX.H - G - 16}"/>
+        ${[592, 598, 604].map((y, k) => `<line x1="0" y1="${y}" x2="${SX.W}" y2="${y}" class="${k === 1 ? 'cable r' : 'cable'}"/>`).join('')}
+        <rect x="0" y="632" width="${SX.W}" height="16" fill="url(#pipeG)" stroke="${INK}" stroke-width="1.2"/>
+        ${Array.from({ length: 24 }, (_, k) => `<rect x="${k * 82 + 30}" y="629" width="7" height="22" fill="#4f6f88" stroke="${INK}" stroke-width=".8"/>`).join('')}
+        <path class="water-flow" d="M0 640 H${SX.W}"/>
+        ${[ex('sacar-a-la-luz') + 100, ex('hablar') + 95, ex('buscar-las-cosquillas') + 100, ex('echar-a-volar') + 110].map(x => `<rect x="${x - 3}" y="${G + 14}" width="6" height="${632 - G - 14}" fill="url(#pipeG)" stroke="${INK}" stroke-width=".8"/>`).join('')}
+        <rect x="0" y="682" width="${SX.W}" height="58" rx="29" fill="url(#brick)" stroke="${INK}" stroke-width="1.4"/>
+        <rect x="0" y="690" width="${SX.W}" height="42" rx="21" fill="#2a211b"/>
+        <rect x="0" y="716" width="${SX.W}" height="12" fill="#4b5d52"/>
+        <path class="sewer-flow" d="M0 722 H${SX.W}"/>
+        <path d="M0 818 C200 790 360 850 560 810 S900 780 1100 820 S1500 850 1920 802" fill="none" stroke="#6d5a46" stroke-width="22" stroke-linecap="round"/>
+        <path class="river" d="M0 818 C200 790 360 850 560 810 S900 780 1100 820 S1500 850 1920 802"/>
+        <text class="sub-t" x="24" y="586">A · Cables and fibre</text><text class="sub-t" x="24" y="626">B · Water distribution network</text><text class="sub-t" x="24" y="676">C · Sewers</text><text class="sub-t" x="24" y="862">D · Buried stream</text>
+      </g>`;
+    const ramp = EL.find(e => e.id === 'jugar-con'), hx = ramp.x + 66, hy = 488, KX = SX.W / 2;
+    const bow = (x, y, c) => path(`M${x - 9} ${y - 5} L${x + 9} ${y + 5} L${x + 9} ${y - 5} L${x - 9} ${y + 5} Z`, { fill: c, 'stroke-width': .9 });
+    const kite = `<g class="hs" id="hs-cometa" data-juego="echar-a-volar" tabindex="0" role="button" aria-label="A kite: infrastructures that take flight">
+        <rect class="hit" x="${KX - 62}" y="-190" width="124" height="290"/>
+        ${path(`M${KX} -38 C${KX - 30} 120 ${hx + 40} 330 ${hx} ${hy}`, { 'stroke-width': .9, opacity: .8 })}
+        <g class="kite-tail">${path(`M${KX} -38 q-16 20 0 40 q16 20 0 40 q-14 18 2 38`, { stroke: '#3b2a1e', 'stroke-width': 1.2 })}${bow(KX, 2, '#f2b233')}${bow(KX, 42, '#c73a27')}${bow(KX + 2, 80, '#2f6fa6')}</g>
+        <g class="kite-body">
+          ${path(`M${KX} -178 L${KX - 46} -122 L${KX} -122 Z`, { fill: '#c73a27', stroke: 'none' })}${path(`M${KX} -178 L${KX + 46} -122 L${KX} -122 Z`, { fill: '#f2b233', stroke: 'none' })}
+          ${path(`M${KX - 46} -122 L${KX} -38 L${KX} -122 Z`, { fill: '#2f6fa6', stroke: 'none' })}${path(`M${KX + 46} -122 L${KX} -38 L${KX} -122 Z`, { fill: '#4f9e6b', stroke: 'none' })}
+          ${path(`M${KX} -178 L${KX + 46} -122 L${KX} -38 L${KX - 46} -122 Z`, { 'stroke-width': 1.8 })}${line(KX, -178, KX, -38, { 'stroke-width': 1 })}${line(KX - 46, -122, KX + 46, -122, { 'stroke-width': 1 })}
+        </g>
+        <text class="tag-hidden" x="${KX + 120}" y="-112">taking flight</text>
+      </g>`;
+    const walk = `<g class="walkers"><path class="walk" d="M0 ${G + 8} H${SX.W}"/><path class="walk b" d="M${SX.W} ${G + 12} H0"/></g>`;
+    const pairs = [['echar-a-volar', 'complicidades'], ['echar-a-volar', 'hacerse-cargo'], ['controversias', 'buscar-las-cosquillas'], ['controversias', 'hacer-mapas'], ['sacar-a-la-luz', 'hablar'], ['hacerse-cargo', 'jugar-con'], ['derecho', 'buscar-las-cosquillas'], ['echar-a-volar', 'sacar-a-la-luz']];
+    const links = `<g class="links">${pairs.map(([a, b]) => { const x1 = cx(a), x2 = cx(b), h = Math.min(300, 70 + Math.abs(x1 - x2) * .22), y = G + 14; return `<path class="link" d="M${x1} ${y} C${x1} ${y + h} ${x2} ${y + h} ${x2} ${y}"/>`; }).join('')}${pairs.flat().filter((v, i, a) => a.indexOf(v) === i).map(id => `<circle class="node" cx="${cx(id)}" cy="${G + 14}" r="7"/>`).join('')}</g>`;
+    const fog = `<g class="fog">${[[60, 190, 110], [230, 140, 140], [400, 210, 90], [130, 262, 80], [520, 120, 120]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .3}"/>`).join('')}</g>`;
+    const clouds = `<g class="clouds">${[[560, -140, 150], [1320, -70, 120], [1680, -150, 140], [700, 40, 90]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .28}"/><ellipse cx="${x + r * .4}" cy="${y - r * .12}" rx="${r * .6}" ry="${r * .25}"/>`).join('')}</g>`;
+    return `<svg class="sx" viewBox="0 ${SX.T} ${SX.W} ${SX.H - SX.T}" role="img" aria-label="Engraving of a street in cross-section: the sky with the fog catchers and the wires, the street with its buildings and the underground with its pipes. Each element leads to a chapter or a game.">
+      <style>.hit{fill:transparent}.dark,.tag-hidden,.links,.walkers,.trail,.flood,.water-flow,.sewer-flow{opacity:0}.sx-sign{font:400 11px "IM Fell English SC",Georgia,serif;fill:#f3e7c9;letter-spacing:.06em}.sx-sign.sm{font-size:10px}.sx-sign.xs{font-size:8.5px}.sx-sign.dark{fill:#2a1e16}.sx-flag{font:400 8.5px "IM Fell English SC",Georgia,serif;fill:#fff7e6}.wire{fill:none;stroke:#2f2620;stroke-width:.7;opacity:.75}.cable{stroke:#2a211b;stroke-width:1.6}.cable.r{stroke:#b4413a}.sub-t{fill:#f6ead0;font:italic 400 15px "IM Fell English SC",Georgia,serif;paint-order:stroke;stroke:#3b2a1e;stroke-width:3px}.grain{mix-blend-mode:multiply;opacity:.35}.clouds ellipse{fill:#fbf6ea;opacity:.8}.fog ellipse{fill:#fbf8f0;opacity:.8}.river{fill:none;stroke:#6aa3c9;stroke-width:8;stroke-dasharray:10 6}.flow,.walk,.link{fill:none}.node{fill:#b4241f}.dark{fill:#0b0b0b}</style>
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3e0e2"/><stop offset=".5" stop-color="#e2eedf"/><stop offset="1" stop-color="#f6efd9"/></linearGradient>
+        <linearGradient id="grainF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".22" stop-color="#fff"/></linearGradient>
+        <mask id="grainM"><rect x="0" y="${SX.T}" width="${SX.W}" height="${SX.H - SX.T}" fill="url(#grainF)"/></mask>
+        <linearGradient id="soilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a3e"/><stop offset=".3" stop-color="#9a7653"/><stop offset=".7" stop-color="#8a6a4a"/><stop offset="1" stop-color="#5e4632"/></linearGradient>
+        <linearGradient id="pipeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a60"/><stop offset=".35" stop-color="#9bbbd0"/><stop offset="1" stop-color="#2a3f52"/></linearGradient>
+        <pattern id="brick" width="14" height="8" patternUnits="userSpaceOnUse"><rect width="14" height="8" fill="none"/><path d="M0 0H14M0 4H14M0 8H14M4 0V4M11 4V8" stroke="#6e2c20" stroke-width=".7" opacity=".7"/></pattern>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="${INK}" stroke-width="1" opacity=".45"/></pattern>
+        <pattern id="stip" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#3b2a1e" opacity=".45"/><circle cx="7" cy="7" r=".7" fill="#3b2a1e" opacity=".35"/><circle cx="6" cy="1.5" r=".5" fill="#f1e3c0" opacity=".5"/></pattern>
+        <pattern id="awn" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#b4413a"/><rect x="5" width="5" height="10" fill="#f1e6cf"/></pattern>
+        <pattern id="fence" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#3b2a1e" stroke-width=".6" opacity=".7"/></pattern>
+        <pattern id="cobble" width="12" height="7" patternUnits="userSpaceOnUse"><rect width="12" height="7" fill="#8f8577"/><rect x="1" y="1" width="10" height="5" rx="2" fill="#a59a8a"/></pattern>
+        <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .55 0"/></filter>
+        <radialGradient id="lampG"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+        <mask id="lamp"><rect x="0" y="${SX.T}" width="${SX.W}" height="${SX.H - SX.T}" fill="#fff"/><circle id="lampC" cx="-400" cy="-400" r="170" fill="url(#lampG)"/></mask>
+      </defs>
+      <rect x="0" y="${SX.T}" width="${SX.W}" height="${G - SX.T}" fill="url(#skyG)"/>
+      ${clouds}
+      <g opacity=".45">${far}</g>
+      ${fog}
+      <rect x="0" y="${G + 14}" width="${SX.W}" height="${SX.H - G - 14}" fill="url(#soilG)"/>
+      <rect x="0" y="${G + 14}" width="${SX.W}" height="${SX.H - G - 14}" fill="url(#stip)"/>
+      ${[600, 760].map(y => `<path d="M0 ${y} Q480 ${y + 10} 960 ${y - 4} T1920 ${y + 6}" stroke="#4a3626" stroke-width="1" fill="none" opacity=".6"/>`).join('')}
+      ${wires}
+      ${poles.map(([px, t]) => pole(px, t)).join('')}
+      ${flags}
+      <rect x="0" y="${G}" width="${SX.W}" height="14" fill="url(#cobble)" stroke="${INK}" stroke-width="1.3"/>
+      ${sub}${links}${out}${kite}${walk}
+      <rect x="0" y="${SX.T}" width="${SX.W}" height="${SX.H - SX.T}" filter="url(#paper)" class="grain" mask="url(#grainM)"/>
+      <rect class="dark" x="0" y="${SX.T}" width="${SX.W}" height="${SX.H - SX.T}" mask="url(#lamp)"/>
+    </svg>`;
+  }
+
+  const lw = k => `<button type="button" class="lw" data-lens="${k}" aria-pressed="false" title="${esc(LENS[k].t)}: change how you look at the city">${({ con: 'with', desde: 'from', como: 'as' })[k]}</button>`;
+  const skyDeco = () => `<svg class="urbe-deco" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      ${[[150, 70, 90], [1260, 52, 110], [760, 360, 70], [1380, 330, 60]].map(([x, y, r]) => `<g class="cl"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .3}"/><ellipse cx="${x + r * .35}" cy="${y - r * .16}" rx="${r * .55}" ry="${r * .28}"/><ellipse cx="${x - r * .3}" cy="${y - r * .08}" rx="${r * .4}" ry="${r * .22}"/></g>`).join('')}
+      <g class="birds">${[[600, 34, 1], [636, 52, .8], [668, 28, .7]].map(([x, y, k]) => `<path class="bird" d="M${x} ${y} q${7 * k} ${-8 * k} ${14 * k} 0 q${7 * k} ${-8 * k} ${14 * k} 0"/>`).join('')}</g>
+    </svg>`;
+  V.inicio = () => `
+    <section class="urbe" data-lens="">
+      <div class="urbe-head">
+        ${skyDeco()}
+        <div class="wrap">
+          <h1>Our rights will be our <span class="sq">infrastructures</span></h1>
+          <div class="urbe-intro">
+            <p>This website is the interactive digital edition of the book <em>Reclamar las infraestructuras</em> (Reclaiming Infrastructures). From here we want to invite you to think about and dream up other infrastructures for your rights and aspirations.</p>
+            <p>Tap and play with the sky, the street or the underground of the city to think ${lw('con')} infrastructures, to think ${lw('desde')} infrastructures or to think ${lw('como')} an infrastructure.</p>
+            <p>You can also read <a class="il il-libro" href="#visor-1">the book in its original Spanish edition</a> right here, browse and interact with <a class="il il-jugar" href="#jugar">the games the book proposes</a> or look up <a class="il il-aprender" href="#aprender">the bibliographic and digital resources</a> cited in the text (and we link to many new ones too!).</p>
+            <p class="urbe-hand"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M4 4 C14 2 26 6 30 14 S32 24 40 26 M33 20 L40 26 L32 28" fill="none" stroke="#1f4f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>The kite, the washing line, the sewer… you can tap on everything!</p>
+          </div>
+        </div>
+      </div>
+      <div class="sx-zone">
+        <div class="lens-note" id="lensNote" aria-live="polite" hidden></div>
+        <div class="sx-wrap" id="sxWrap">${sectionSvg()}<div class="sx-tip" id="sxTip" hidden></div></div>
+      </div>
+      <p class="urbe-hint">The red arrow next to the sewer takes you <a href="#subsuelo">underground</a>. <span class="only-touch">Swipe to move along the street.</span></p>
+      <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+    </section>`;
+
+  function mountInicio() {
+    const svg = $('.sx'), tip = $('#sxTip'), wrap = $('#sxWrap'), city = $('.urbe'), drawer = $('#drawer');
+    const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    const lampC = $('#lampC');
+    svg.addEventListener('pointermove', e => {
+      const p = pt(e); lampC.setAttribute('cx', p.x); lampC.setAttribute('cy', p.y);
+      const g = e.target.closest('.hs');
+      if (g) {
+        const r = wrap.getBoundingClientRect();
+        tip.hidden = false; tip.textContent = g.getAttribute('aria-label');
+        tip.style.left = (e.clientX - r.left + wrap.scrollLeft) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+      } else tip.hidden = true;
+    });
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+    const open = g => {
+      if (g.dataset.href) { location.hash = g.dataset.href; return; }
+      $$('.hs.on', svg).forEach(x => x.classList.remove('on')); g.classList.add('on');
+      const isT = !!g.dataset.tema, id = g.dataset.tema || g.dataset.juego;
+      const o = isT ? BY.tema[id] : BY.juego[id], img = BY.img[isT ? o.hero : o.img];
+      const kick = isT ? `Chapter ${o.num}` : `Game ${o.num} · ${PARTS[o.part].t}`;
+      drawer.style.setProperty('--dc', isT ? 'var(--c-pensar)' : `var(--c-${o.part})`); drawer.style.setProperty('--dco', !isT && o.part === 'con' ? '#2b2118' : '#fff');
+      drawer.innerHTML = `
+        <button class="drawer-x" type="button" aria-label="Close">×</button>
+        <p class="kicker">${kick}</p>
+        <h2>${esc(o.title)}</h2>
+        <img src="${img.img}" alt="${esc(img.alt)}" data-zoom="${img.id}">
+        <p class="frag">${esc(FRAG[id] || o.lead || o.goal)}</p>
+        <div class="drawer-go">${isT
+          ? `<a class="btn" href="#capitulo-${o.id}">Read the chapter</a>${o.juegos[0] ? `<a class="btn ghost" href="#juego-${o.juegos[0]}">Play</a>` : ''}`
+          : `<a class="btn" href="#juego-${o.id}/actividad">Play here</a><a class="btn ghost" href="#juego-${o.id}">Game card</a><a class="btn ghost" href="#juego-${o.id}/texto">Read</a>`}</div>`;
+      drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('show'));
+      $('.drawer-x', drawer).addEventListener('click', close);
+    };
+    const close = () => { drawer.classList.remove('show'); $$('.hs.on', svg).forEach(x => x.classList.remove('on')); setTimeout(() => { drawer.hidden = true; }, 250); };
+    svg.addEventListener('click', e => { const g = e.target.closest('.hs'); if (g) open(g); else close(); });
+    svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hs')) { e.preventDefault(); open(e.target.closest('.hs')); } });
+    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') close(); if (!document.body.contains(drawer)) document.removeEventListener('keydown', esc_); });
+    const note = $('#lensNote');
+    const setLens = (k, go) => {
+      city.dataset.lens = k || '';
+      $$('.lw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lens === k)));
+      $$('.hs', svg).forEach(g => g.classList.toggle('lit', !!k && LENS[k].ids.includes(g.dataset.juego)));
+      if (!k) { note.hidden = true; note.innerHTML = ''; return; }
+      const l = LENS[k], t = BY.tema[l.tema];
+      note.innerHTML = `<div class="ln-card" data-l="${k}"><button type="button" class="ln-x" aria-label="Remove this way of looking">×</button><b>${esc(t.title)}</b><p>${esc(l.p)}</p><p class="ln-go"><a href="#capitulo-${t.id}">Read the chapter</a>${l.ids.map(id => `<a href="#juego-${id}">${esc(BY.juego[id].title)}</a>`).join('')}</p></div>`;
+      note.hidden = false;
+      $('.ln-x', note).addEventListener('click', () => setLens(''));
+      if (k === 'con' && !matchMedia('(hover: hover)').matches) { lampC.setAttribute('cx', 960); lampC.setAttribute('cy', 380); }
+      if (go) { // llevar la ciudad a la vista para que se vea el cambio
+        const top = $('.sx-zone').getBoundingClientRect().top, hh = $('.top').offsetHeight;
+        if (top > hh + 12) window.scrollTo({ top: scrollY + top - hh - 6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    };
+    $$('.lw').forEach(b => b.addEventListener('click', () => setLens(city.dataset.lens === b.dataset.lens ? '' : b.dataset.lens, true)));
+    // En pantallas estrechas la calle se desliza: empezar centrados en la cometa
+    requestAnimationFrame(() => { wrap.scrollLeft = Math.max(0, (wrap.scrollWidth - wrap.clientWidth) / 2); });
+  }
+
+  // ---------------------------------------------------------------- bajar al subsuelo: el Canal de Isabel II
+  // El texto del juego 4, troceado. Al avanzar, el plano se dibuja, llueve, se inunda el bajo de Carmen,
+  // se cruzan capas de datos… y al final los sensores se apagan: sus datos no son abiertos.
+  const CANAL = [
+    { k: 'Finding the ticklish spots', h: 'Going underground', t: 'Large infrastructures are imposing. Their complexity and size would take anyone\'s breath away. But that does not mean they have everything worked out. Let\'s go down and look at one.' },
+    { k: 'The Canal de Isabel II', n: 'ciclo', t: 'In Madrid, the public company that manages the integrated water cycle, from capture to treatment, is the Canal de Isabel II.' },
+    { k: 'Distribution network', n: 17434, u: 'km', t: 'A 17,434 km distribution network carries water beneath the streets to every home.' },
+    { k: 'Sewerage network', n: 14018, u: 'km', t: 'Another network, 14,018 km long, takes it away again. Plus: 14 drinking water plants, 157 wastewater treatment plants, 384 reservoirs and 23 reuse plants.' },
+    { k: 'Remote control', n: 19000, u: 'sensors', t: 'To keep track of it all, a remote control system with 19,000 sensors at 1,664 locations reports on how the network is working or warns of failures.' },
+    { k: 'Carmen', h: 'It rains', t: 'Let\'s imagine Carmen, who lives happily in a lovely ground-floor flat. One day, after torrential rain, she finds the flat has flooded because a nearby sewer has overflowed.' },
+    { k: 'Carmen', h: 'It happens again', t: 'She calls the Canal. The technicians assure her it will not happen again. But it does happen again, not once, not twice, but several more times.' },
+    { k: 'Carmen investigates', h: 'Cross-referencing data', t: 'Carmen looks up the network plans for her neighbourhood and the remote control history for the rainy season, and checks them against data from the State Meteorological Agency. She starts a blog and invites other people with the same problem.' },
+    { k: 'More people join', h: 'The map speaks', t: 'The failures are concentrated in neighbourhoods with the oldest facilities, built along the course of underground rivers. They cross-reference the data and the map “speaks”: the older the facilities, the greater the loss of rights.' },
+    { k: 'Now let\'s stop imagining', h: 'Closed data', t: 'In the real world Carmen could not have done it: the data from the Canal\'s 19,000 sensors are not open. They are for the company\'s exclusive use, even though it is a public company. They cannot be played with: there is no way to find their ticklish spots.' }
+  ];
+  function canalSvg() {
+    // Plano de barrio: casco antiguo irregular a la izquierda, ensanche en cuadrícula a la derecha, un arroyo enterrado.
+    let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
+    const W = 800, H = 600, streets = [], nodes = [];
+    for (let i = 0; i <= 8; i++) { const y = 40 + i * 65; streets.push(`M20 ${y + (r() - .5) * 18} L${W - 20} ${y + (r() - .5) * 8}`); }
+    for (let i = 0; i <= 11; i++) { const x = 30 + i * 68; streets.push(`M${x + (r() - .5) * 20} 30 L${x + (r() - .5) * 6} ${H - 30}`); }
+    for (let i = 0; i <= 11; i++) for (let j = 0; j <= 8; j++) nodes.push([30 + i * 68 + (r() - .5) * 10, 40 + j * 65 + (r() - .5) * 10]);
+    const river = 'M20 120 C160 160 220 300 330 330 S520 420 560 560';
+    const nearRiver = nodes.filter(([x, y]) => { const ty = x < 330 ? 120 + (x - 20) * .68 : 330 + (x - 330) * 1.0; return Math.abs(y - ty) < 50 && x < 600; });
+    const sensors = nodes.filter((_, k) => k % 3 === 0);
+    const carmen = nearRiver[Math.floor(nearRiver.length / 2)] || [300, 330];
+    return `<svg class="canal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of a neighbourhood with its water networks, sensors and a buried stream">
+      <rect class="c-bg" width="${W}" height="${H}"/>
+      <g class="c-streets">${streets.map(d => `<path d="${d}"/>`).join('')}</g>
+      <path class="c-river" d="${river}"/>
+      <g class="c-dist">${streets.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g>
+      <g class="c-san">${streets.filter((_, k) => k % 2 === 0).map(d => `<path pathLength="1" d="${d}" transform="translate(5 5)"/>`).join('')}</g>
+      <g class="c-sens">${sensors.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="4" style="--d:${(k % 17) * .12}s"/>`).join('')}</g>
+      <g class="c-rain">${Array.from({ length: 70 }, () => { const x = r() * W, y = r() * H; return `<line x1="${x}" y1="${y}" x2="${x - 8}" y2="${y + 22}" style="--d:${(r() * 1.2).toFixed(2)}s"/>`; }).join('')}</g>
+      <g class="c-floods">${nearRiver.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="13" style="--d:${k * .12}s"/>`).join('')}</g>
+      <g class="c-aemet">${[[120, 90], [420, 260], [650, 140], [260, 480]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="34"/><text y="5">mm</text></g>`).join('')}</g>
+      <g class="c-carmen" transform="translate(${carmen[0]} ${carmen[1]})"><circle class="c-home" r="11"/><text y="-18">Carmen</text><circle class="c-ring" r="11"/></g>
+      <g class="c-old">${nodes.filter(([x]) => x < 330).map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6"/>`).join('')}</g>
+      <text class="c-lbl c-lbl-river" x="70" y="170">buried stream</text>
+      <text class="c-lbl c-lbl-old" x="40" y="590">old facilities</text>
+      <g class="c-lock"><rect x="${W / 2 - 120}" y="${H / 2 - 34}" width="240" height="68" rx="6"/><text x="${W / 2}" y="${H / 2 + 8}">CLOSED DATA</text></g>
+    </svg>`;
+  }
+  V.subsuelo = () => `
+    <section class="canal-page">
+      <div class="canal-stage"><div class="canal-fig">${canalSvg()}<div class="canal-count" id="canalCount" aria-hidden="true"></div></div></div>
+      <div class="canal-steps">
+        ${CANAL.map((s, i) => `<div class="cstep" data-i="${i}"><div class="cstep-in">
+          <p class="kicker">${esc(s.k)}</p>${s.h ? `<h${i ? 2 : 1}>${esc(s.h)}</h${i ? 2 : 1}>` : ''}
+          ${s.n && typeof s.n === 'number' ? `<p class="big-n">${s.n.toLocaleString('en-GB')} <small>${s.u}</small></p>` : ''}
+          <p>${esc(s.t)}</p>
+          ${i === CANAL.length - 1 ? `<div class="row" style="margin-top:1rem"><a class="btn" href="#juego-buscar-las-cosquillas/actividad">Play at finding the ticklish spots</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">Read the full text</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">Data that are open? <a href="#aprender/dato">AEMET OpenData, Madrid air quality data…</a></p>` : ''}
+        </div></div>`).join('')}
+      </div>
+      <a class="back-city ui" href="#inicio">↑ Back to the street</a>
+    </section>`;
+  function mountSubsuelo() {
+    const fig = $('.canal-fig');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = +e.target.dataset.i; fig.dataset.step = i;
+      $$('.cstep').forEach(s => s.classList.toggle('on', s === e.target));
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    $$('.cstep').forEach(s => io.observe(s));
+    fig.dataset.step = 0;
+  }
+
+  // ---------------------------------------------------------------- láminas: recortes de la ciudad
+  // La misma ilustración de la portada sirve de cabecera a cada capítulo y juego: cada página es un detalle de la calle.
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  const PLATE_OF = { 'pensar-con': ['sacar-a-la-luz', 'hablar'], 'pensar-desde': ['complicidades', 'buscar-las-cosquillas', 'bajar', 'hacerse-cargo', 'hacer-mapas'], 'pensar-como': ['controversias', 'echar-a-volar'] };
+  let sxReady = false;
+  function ensureSx() {
+    if (sxReady) return;
+    const svg = sectionSvg().replace('<svg class="sx"', '<svg xmlns="http://www.w3.org/2000/svg" class="sx"');
+    document.documentElement.style.setProperty('--sx', `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`);
+    sxReady = true;
+  }
+  function plateBox(id) {
+    if (id === 'que-es') return [240, 548, 980, 352];
+    if (id === 'echar-a-volar') return [640, -200, 640, 760];
+    const ids = PLATE_OF[id] || [id], els = ids.map(i => EL.find(e => e.id === i)).filter(Boolean);
+    if (!els.length) return [0, SX.T, SX.W, SX.H - SX.T];
+    let x0 = Math.min(...els.map(e => e.x)) - 50, x1 = Math.max(...els.map(e => e.x + e.w)) + 50;
+    const top = Math.min(...els.map(e => e.top)) - 30;
+    let y = Math.max(SX.T, top), h = G + 80 - y, w = Math.max(x1 - x0, h * 1.5);
+    x0 = Math.max(0, Math.min(SX.W - w, (x0 + x1) / 2 - w / 2));
+    return [x0, y, Math.min(w, SX.W), h];
+  }
+  function plate(id, cls = '', ratio = 0) {
+    ensureSx();
+    let [x, y, w, h] = plateBox(id); const H = SX.H - SX.T;
+    if (ratio) { // forzar proporción manteniendo el centro del detalle
+      const cx = x + w / 2, cy = y + h / 2;
+      if (w / h < ratio) { w = Math.min(SX.W, h * ratio); } else { h = Math.min(H, w / ratio); }
+      if (w / h > ratio + .01) h = w / ratio;
+      x = Math.max(0, Math.min(SX.W - w, cx - w / 2)); y = Math.max(SX.T, Math.min(SX.H - h, cy - h / 2));
+    }
+    const px = w >= SX.W ? 0 : x / (SX.W - w) * 100, py = h >= H ? 0 : (y - SX.T) / (H - h) * 100;
+    return `<div class="plate ${cls}" role="img" aria-label="Detail of the city illustration" style="aspect-ratio:${w.toFixed(0)}/${h.toFixed(0)};background-size:${(SX.W / w * 100).toFixed(2)}% auto;background-position:${px.toFixed(2)}% ${py.toFixed(2)}%"></div>`;
+  }
+  const plateCap = (n, t) => `<p class="plate-cap"><span>Plate ${ROMAN[n] || n}</span> ${t}</p>`;
+  const elOf = id => { const e = EL.find(q => q.id === id); return e ? e.label : id === 'que-es' ? 'The city\'s underground' : ''; };
+
+  // ---------------------------------------------------------------- notas al margen: abrir el texto a otros textos
+  const NOTAS = {
+    derecho: { 2: { h: 'The cloud catchers today', t: 'Chakad Ojani has spent years studying Lima\'s fog catchers: how catching fog creates new social and ecological relations.', r: ['ojani-2027', 'ng-atrapanieblas'] }, 5: { h: 'The right to water', t: 'In 2023 the UN General Assembly updated the 2010 resolution.', r: ['res-64-292', 'onu-agua-2023'] } },
+    'que-es': { 1: { h: 'Visible when they fail', t: 'Susan Leigh Star proposed studying infrastructures for precisely that reason: because we only see them when they break.', r: ['star-1999', 'larkin-2013'] }, 3: { h: 'Beneath our feet', r: ['chachra-2023'], href: '#subsuelo', hl: 'Go down beneath the city' } },
+    'hacerse-cargo': { 1: { h: 'People as infrastructure', t: 'In Johannesburg, AbdouMaliq Simone saw how networks of people themselves hold the city up.', r: ['simone-2004'] }, 2: { h: 'Infrastructures of the commons', r: ['berlant-2016', 'free-culture'] } },
+    'jugar-con': { 1: { h: 'Built by the neighbourhood', r: ['autobarrios', 'open-source-pedagogy'] } },
+    'pensar-con': { 0: { h: 'A catalogue of fixes', t: 'Tinkerings and mundane technologies from across half the world, documented in detail.', r: ['inteligencias-colectivas'] } },
+    'pensar-desde': { 0: { h: 'Tools for inhabiting', r: ['caja-herramientas', 'mapeo-colectivo'] } },
+    'pensar-como': { 2: { h: 'The Canal\'s network', t: 'This example, turned into a journey.', href: '#subsuelo', hl: 'Go underground with Carmen' }, 4: { h: 'Other urban intelligences', r: ['mapping-controversies', 'mattern-city'] } },
+    'sacar-a-la-luz': { 4: { h: 'Humble infrastructures', r: ['inteligencias-colectivas', 'star-1999'] } },
+    hablar: { 3: { h: 'Free licences', r: ['creative-commons'], href: '#juego-hablar/actividad', hl: 'Choose a licence here' }, 4: { h: 'Where to publish', t: 'Open documentation and repositories so that other people can work from your design.', r: ['github', 'oshwa'] }, 5: { h: 'Open data', href: '#aprender/dato', hl: 'Sources of open data' } },
+    complicidades: { 2: { h: 'For investigating as a group', r: ['caja-herramientas'] } },
+    'buscar-las-cosquillas': { 3: { h: 'Going underground', t: 'This passage, turned into a journey through the network.', href: '#subsuelo', hl: 'Go down with Carmen' }, 5: { h: 'Rainfall data', r: ['aemet-opendata'] }, 7: { h: 'Maps that speak', r: ['petabencana', 'datos-madrid'] } },
+    'hacer-mapas': { 3: { h: 'Mapping collectively', r: ['mapeo-colectivo', 'manual-iconoclasistas', 'umap'] }, 4: { h: 'Quiet streets', r: ['en-bici'] }, 5: { h: 'The inventory', r: ['cadaveres'] } },
+    controversias: { 2: { h: 'Mapping controversies', r: ['mapping-controversies'] }, 5: { h: 'Air data', r: ['protocolo-no2', 'datos-madrid'] }, 7: { h: 'Citizen sensors', r: ['sensor-community', 'smart-citizen'] } },
+    'echar-a-volar': { 0: { h: 'The library as infrastructure', r: ['mattern-library', 'klinenberg-2018'] } }
+  };
+  function nota(n) {
+    const rs = (n.r || []).map(id => BY.rec[id]).filter(Boolean);
+    return `<aside class="nota"><p class="nota-h">${esc(n.h)}</p>${n.t ? `<p>${esc(n.t)}</p>` : ''}<ul>${rs.map(r => `<li>${ext(r.url, esc(r.title))}${r.by ? `<span>${esc(r.by)}${r.year ? ', ' + r.year : ''}</span>` : ''}</li>`).join('')}${n.href ? `<li class="int"><a href="${n.href}">${esc(n.hl)}</a></li>` : ''}</ul></aside>`;
+  }
+  // párrafos con sus notas intercaladas (el índice cuenta los párrafos de toda la página)
+  function parasN(list, id, start) {
+    const ns = NOTAS[id] || {};
+    return (list || []).map((p, k) => `${ns[start + k] ? nota(ns[start + k]) : ''}<p>${md(p.t || p)}</p>`).join('');
+  }
+
+  // ---------------------------------------------------------------- pensar: una modesta aventura en tres recorridos
+  const RECO = [
+    { n: 1, c: 'r1', t: 'Understanding what an infrastructure is', p: 'First, understanding what an infrastructure is,', temas: ['derecho', 'que-es'] },
+    { n: 2, c: 'r2', t: 'Learning to reckon with their power of social transformation', p: 'Then, learning to reckon with their power of social transformation,', temas: ['hacerse-cargo'] },
+    { n: 3, c: 'r3', t: 'Daring to play with them', p: 'And finally, daring to play with them.', temas: ['jugar-con', 'pensar-con', 'pensar-desde', 'pensar-como'] }
+  ];
+  const recoOf = id => RECO.find(r => r.temas.includes(id));
+  const partOf = id => Object.keys(PARTS).find(k => PARTS[k].tema === id);
+  const TILT = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1, -2.6, 1.9];
+  const CAP_OF = { 'que-es': 'The city\'s underground', 'pensar-con': 'The street, thought with its infrastructures', 'pensar-desde': 'The street, thought from its infrastructures', 'pensar-como': 'The street, thought as an infrastructure' };
+  const capOf = id => CAP_OF[id] || elOf(id);
+  const gchip = j => `<a href="#juego-${j.id}" class="gchip ${j.part}"><span>${j.num}</span>${esc(j.title)}</a>`;
+
+  function chapterCard(t, k, wide) {
+    const pk = partOf(t.id);
+    const games = t.id !== 'jugar-con' && t.juegos.length ? `<span class="cc-games">${t.juegos.map(id => gchip(BY.juego[id])).join('')}</span>` : '';
+    return `<li class="cc${pk ? ' ' + pk : ''}${wide ? ' wide' : ''}" style="--r:${TILT[(t.num + k) % TILT.length]}deg">
+      <a href="#capitulo-${t.id}" class="cc-link"><span class="pc">${plate(t.id, '', 1.5)}</span>
+      <span class="cc-body"><span class="cc-k">Chapter ${t.num}</span><b>${esc(t.title)}</b><small>${esc(t.lead)}</small></span></a>${games}</li>`;
+  }
+  function recoBlock(r) {
+    const ts = r.temas.map(id => BY.tema[id]);
+    const first = r.n === 3 ? ts.slice(0, 1) : ts, ways = r.n === 3 ? ts.slice(1) : [];
+    return `
+      <section class="reco ${r.c}" id="reco-${r.n}">
+        <header class="reco-h"><span class="reco-n" aria-hidden="true">${r.n}</span><div><p class="reco-k">Route ${r.n}</p><h2>${esc(r.t)}</h2></div></header>
+        <ol class="reco-cards${first.length === 1 ? ' solo' : ''}">${first.map((t, k) => chapterCard(t, k, first.length === 1)).join('')}</ol>
+        ${ways.length ? `<p class="reco-sub hand">…and three ways of thinking them through play:</p><ol class="reco-cards ways">${ways.map((t, k) => chapterCard(t, k + 1)).join('')}</ol>` : ''}
+      </section>`;
+  }
+  const rutaMap = () => {
+    const stops = [[150, 282, 'r1'], [292, 226, 'r2'], [362, 118, 'r3']];
+    return `<svg class="ruta-map" viewBox="0 0 440 400" aria-hidden="true">
+      <path d="M34 372 C110 372 92 292 150 282 S262 300 292 226 S262 146 362 118" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15" opacity=".9"/>
+      <circle cx="34" cy="372" r="9" fill="#fff"/><text x="52" y="396" class="rm-t">start</text>
+      ${stops.map(([x, y, c], k) => `<g class="rm-stop ${c}"><circle cx="${x}" cy="${y}" r="27" fill="var(--k)" stroke="#fff" stroke-width="5"/><text x="${x}" y="${y + 10}" class="rm-n">${k + 1}</text></g>`).join('')}
+      <g class="rm-kite"><path d="M362 118 C380 90 368 60 392 30" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M392 2 L410 24 L392 52 L374 24 Z" fill="#f2b233" stroke="#fff" stroke-width="2"/><path d="M374 24 L410 24 M392 2 L392 52" stroke="#fff" stroke-width="1"/></g>
+    </svg>`;
+  };
+  V.pensar = () => `
+    <section class="band pensar"><div class="wrap band-grid deco">
+      <div>
+        <h1>Thinking infrastructures</h1>
+        <p class="lead">Infrastructures are rights, not things. Thinking the <em>right to infrastructure</em>, however, calls for a modest adventure:</p>
+        <ol class="aventura">${RECO.map(r => `<li><a href="#pensar" data-go="reco-${r.n}" class="${r.c}"><span class="av-n">${r.n}</span><span class="av-t">${esc(r.p)}</span></a></li>`).join('')}</ol>
+      </div>
+      ${rutaMap()}
+    </div></section>
+    <div class="wrap recos">
+      ${RECO.map(recoBlock).join('')}
+      <p class="pills"><a href="#subsuelo">Go down beneath the city</a><a href="#visor-1">Read the book in the viewer (in Spanish)</a></p>
+    </div>`;
+
+  V.capitulo = id => {
+    const t = BY.tema[id]; if (!t) return V.notfound();
+    const i = C.temas.indexOf(t), next = C.temas[i + 1];
+    const pk = partOf(id), r = recoOf(id);
+    let pi = 0;
+    const body = t.blocks.map((b, k) => {
+      const ps = parasN(b.paras, id, pi); pi += (b.paras || []).length;
+      return `${b.h ? `<h2>${esc(b.h)}</h2>` : ''}${b.intro ? `<p>${md(b.intro)}</p>` : ''}${b.list ? `<ol class="four">${b.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${ps}${k === 0 ? `<blockquote class="pull">${esc(t.quote)}</blockquote>` : ''}${b.img ? fig(b.img) : ''}`;
+    }).join('');
+    const js = t.juegos.map(j => BY.juego[j]);
+    let games = '';
+    if (pk) games = `<div class="end-block"><h2>The games for thinking ${esc(PARTS[pk].t.split(' ')[1])}</h2><ol class="baraja mini">${js.map(naipe).join('')}</ol></div>`;
+    else if (id === 'jugar-con') games = `<div class="end-block"><h2>Seven games for going out into the street</h2><p class="cc-games big">${C.juegos.map(gchip).join('')}</p></div>`;
+    else if (js.length) games = `<div class="end-block"><h2>To put it into practice</h2><p class="cc-games big">${js.map(gchip).join('')}</p></div>`;
+    const nr = C.recursos.filter(r => !r.id.startsWith('img-') && r.temas.includes(t.id)).length;
+    const nrr = next && recoOf(next.id);
+    const nx = next ? nextLink(`#capitulo-${next.id}`, `Chapter ${next.num}${nrr !== r ? ` · Route ${nrr.n}` : ''}`, esc(next.title), 'pensar') : nextLink('#jugar', 'And now', 'Let\'s play with infrastructures', 'jugar');
+    return `
+    <article class="chapter ${pk || r.c}">
+      <header class="band ${pk || r.c}"><div class="wrap band-grid">
+        <div>
+          ${backLink('#pensar', 'Thinking infrastructures')}
+          <p class="kicker">Route ${r.n} · Chapter ${t.num}</p>
+          <h1>${esc(t.title)}</h1>
+          <p class="lead">${esc(t.lead)}</p>
+        </div>
+        <figure class="pc band-pc" style="--r:2deg">${plate(id, '', 1.45)}<figcaption>${esc(capOf(id))}</figcaption></figure>
+      </div></header>
+      <div class="wrap narrow page-body">
+        <div class="prose with-notes">${body}${fig(t.hero)}</div>
+        ${games}
+        <p class="pills">${nr ? `<a href="#aprender/${t.id}">${nr} reading${nr > 1 ? 's' : ''} and resources for this chapter</a>` : ''}<a href="#visor-${t.pages[0]}">See it in the book, in Spanish (${range(t.pages)})</a></p>
+        ${nx}
+      </div>
+    </article>`;
+  };
+
+  // ---------------------------------------------------------------- jugar: una baraja de siete juegos
+  function naipe(j, k) {
+    const p = played();
+    return `<li class="naipe-li" style="--r:${TILT[(j.num * 3 + k) % TILT.length]}deg"><a class="naipe ${j.part}" href="#juego-${j.id}">
+      <span class="idx" aria-hidden="true">${j.num}</span><span class="idx b" aria-hidden="true">${j.num}</span>
+      ${plate(j.id, '', 1.3)}
+      <b>${esc(j.title)}</b><small>${esc(j.goal)}</small>
+      ${p[j.id] ? '<span class="sello" aria-label="Played">Played!</span>' : ''}</a></li>`;
+  }
+  V.jugar = () => {
+    const p = played(), n = C.juegos.filter(j => p[j.id]).length;
+    const w = k => `<a href="#jugar" data-go="mano-${k}" class="wj ${k}"><em>${({ con: 'with', desde: 'from', como: 'as' })[k]}</em></a>`;
+    return `
+    <section class="band jugar"><div class="wrap band-grid deco">
+      <div>
+      <h1>Playing with infrastructures</h1>
+      <p class="lead">We propose seven games for going out into the street to discover the infrastructures that make life in common possible. Some games will make you think ${w('con')} infrastructures; other games will put you in a position to think ${w('desde')} infrastructures; and, finally, other games will awaken your imagination to start thinking ${w('como')} infrastructures.</p>
+      </div>
+      <div class="fan" aria-hidden="true">${Object.keys(PARTS).map((k, i) => `<a href="#jugar" data-go="mano-${k}" tabindex="-1" class="fan-c ${k}" style="--i:${i - 1}"><span class="fan-n">${['I', 'II', 'III'][i]}</span><span class="fan-s"></span><em><small>thinking</small>${({ con: 'with', desde: 'from', como: 'as' })[k]}</em><span class="fan-n b">${['I', 'II', 'III'][i]}</span></a>`).join('')}</div>
+    </div></section>
+    <div class="wrap jugar-page">
+      <div class="pasaporte">
+        <div class="pp-txt"><p class="pp-h hand">Your game passport</p><p class="pp-t ui">${n ? `You have played ${n} of 7 games. ${n === 7 ? 'Passport complete!' : ''}` : 'Every game you finish will leave its stamp here.'}</p></div>
+        <ol class="sellos">${C.juegos.map(j => `<li class="${j.part}${p[j.id] ? ' on' : ''}"><a href="#juego-${j.id}" title="Game ${j.num}: ${esc(j.title)}${p[j.id] ? ' (played)' : ''}"><span>${j.num}</span></a></li>`).join('')}</ol>
+      </div>
+      ${Object.entries(PARTS).map(([k, part]) => `
+        <section class="mano ${k}" id="mano-${k}">
+          <header class="mano-h"><h2><span>${esc(part.t)}</span></h2><p>${esc(BY.tema[part.tema].lead)} <a href="#capitulo-${part.tema}">Read the chapter</a></p></header>
+          <ol class="baraja">${C.juegos.filter(j => j.part === k).map(naipe).join('')}</ol>
+        </section>`).join('')}
+      <p class="pills"><a href="#capitulo-jugar-con">Before playing: “Playing with infrastructures”</a><a href="#subsuelo">Go underground with Carmen</a></p>
+    </div>`;
+  };
+
+  function gameNav(j, cur) {
+    const tabs = [['', 'Game card'], ['actividad', 'Activity'], ['texto', 'Text from the book']];
+    return `<nav class="gtabs no-print" aria-label="Parts of the game">${tabs.map(([s, t]) => `<a href="#juego-${j.id}${s ? '/' + s : ''}"${cur === s ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+  }
+  function gameHead(j, cur) {
+    const part = PARTS[j.part];
+    return `
+      <header class="band ${j.part} game-band${cur ? ' compact' : ''}"><div class="wrap band-grid">
+        <div>
+          ${backLink('#jugar', 'All the games')}
+          <p class="kicker">Game ${j.num} · ${esc(part.t)}</p>
+          <h1>${esc(j.title)}</h1>
+          ${cur ? '' : `<p class="lead">${esc(j.goal)}</p>`}
+          ${gameNav(j, cur)}
+        </div>
+        ${cur ? '' : `<figure class="pc band-pc no-print" style="--r:-2deg">${plate(j.id, '', 1.4)}<figcaption>${esc(elOf(j.id))}</figcaption></figure>`}
+      </div></header>`;
+  }
+
+  V.juego = (id, sub) => {
+    const j = BY.juego[id]; if (!j) return V.notfound();
+    if (sub === 'actividad') return V.actividad(j);
+    if (sub === 'texto') return V.texto(j);
+    const img = BY.img[j.img];
+    return `
+    <article class="game ${j.part}">
+      ${gameHead(j, '')}
+      <div class="wrap narrow page-body">
+        <div class="ficha-card ${j.part}">
+          <p class="ficha-tit">Card for game ${j.num}</p>
+          <div class="ficha-top">
+            <dl>
+              <dt>Aim</dt><dd>${esc(j.goal)}</dd>
+              <dt>What we need</dt><dd>${esc(j.need)}</dd>
+            </dl>
+            <img src="${img.img}" alt="${esc(img.alt)}" data-zoom="${img.id}">
+          </div>
+          <h2>Steps</h2>
+          <ol class="pasos">${j.ficha.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+          <div class="notes-lines" aria-hidden="true"><h2>Notes</h2>${'<div></div>'.repeat(7)}</div>
+          <p class="print-foot">Reclaiming Infrastructures · Game ${j.num}, ${esc(j.title)} · ${esc(C.meta.license)}</p>
+        </div>
+        <div class="row no-print" style="margin-top:1.5rem">
+          <button class="btn ghost" type="button" id="printBtn">Print the card</button>
+        </div>
+        ${nextLink(`#juego-${j.id}/actividad`, 'Next', 'Play here', j.part)}
+      </div>
+    </article>`;
+  };
+
+  const doneLabel = on => on ? 'Stamped! Game played ✓' : 'We have played it: add the stamp';
+  V.actividad = j => `
+    <article class="game ${j.part}">
+      ${gameHead(j, 'actividad')}
+      <div class="wrap page-body">
+        <div class="activity ${j.part}" id="act"></div>
+        <div class="narrow-head">
+          <div class="row" style="margin-top:1.6rem"><button class="btn stamp" type="button" id="doneBtn" aria-pressed="${played()[j.id] ? 'true' : 'false'}">${doneLabel(played()[j.id])}</button></div>
+          ${nextLink(`#juego-${j.id}/texto`, 'Next', 'Read the text from the book', j.part)}
+        </div>
+      </div>
+    </article>`;
+
+  V.texto = j => {
+    const i = C.juegos.indexOf(j), next = C.juegos[i + 1];
+    const steps = j.steps ? `<ol class="steps">${j.steps.map(s => Array.isArray(s) ? `<li><h3>${esc(s[0])}</h3><p>${md(s[1])}</p></li>` : `<li><p>${md(s)}</p></li>`).join('')}</ol>` : '';
+    const sub = (j.sub || []).map(b => `<h2>${esc(b.h)}</h2>${b.list ? `<ol class="four">${b.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : paras(b.paras)}`).join('');
+    const rs = j.recursos.map(r => BY.rec[r]).filter(Boolean);
+    return `
+    <article class="game ${j.part}">
+      ${gameHead(j, 'texto')}
+      <div class="wrap narrow page-body">
+        <div class="prose with-notes">
+          ${parasN(j.paras, j.id, 0)}
+          ${j.side ? `<aside class="side">${md(j.side)}</aside>` : ''}
+          ${steps}
+          ${sub}
+          ${paras(j.after)}
+          ${j.imgs.map(x => fig(x)).join('')}
+        </div>
+        ${rs.length ? `<div class="end-block"><h2>To keep on playing</h2><ul class="plain-list">${rs.map(r => `<li>${ext(r.url, esc(r.title))}${r.by ? ` <span class="muted">· ${esc(r.by)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+        <p class="pills"><a href="#capitulo-${j.tema}">Chapter: ${esc(BY.tema[j.tema].title)}</a><a href="#visor-${j.pages[0]}">See it in the book, in Spanish (${range(j.pages)})</a></p>
+        ${next ? nextLink(`#juego-${next.id}`, `Game ${next.num}`, esc(next.title), next.part) : nextLink('#aprender', 'To finish', 'Keep on learning', 'aprender')}
+      </div>
+    </article>`;
+  };
+
+  function mountJuego(j, sub) {
+    if (sub === 'actividad') {
+      ACT[j.activity]($('#act'), j);
+      $('#doneBtn').addEventListener('click', e => {
+        const p = played(); p[j.id] = !p[j.id]; store.set('jugados', p);
+        e.currentTarget.setAttribute('aria-pressed', String(!!p[j.id])); e.currentTarget.textContent = doneLabel(p[j.id]);
+        if (p[j.id]) toast(`Game ${j.num} stamped in your passport`);
+      });
+    } else if (!sub) {
+      $('#printBtn').addEventListener('click', () => window.print());
+    }
+  }
+
+  // ---------------------------------------------------------------- actividades
+  const ACT = {};
+
+  // 1. Sacar a la luz: bingo de infraestructuras + etiquetar el grabado de Broadway
+  ACT.bingo = (el) => {
+    const cells = [
+      ['Drain', 'public'], ['Street lamp', 'public'], ['Metro entrance', 'public'], ['Traffic light', 'public'],
+      ['Zebra crossing', 'public'], ['Playground', 'public'], ['Car park', 'between public and private'], ['Bar terrace', 'between public and private'],
+      ['Bins on the pavement', 'between public and private'], ['Ramp', 'humble and inconspicuous'], ['Speed bump', 'humble and inconspicuous'], ['Shared washing line', 'humble and inconspicuous'],
+      ['Tangle of aerials and cables', 'humble and inconspicuous'], ['Tree pit turned into a garden', 'humble and inconspicuous'], ['Propped-up umbrella', 'humble and inconspicuous'], ['One you didn\'t expect!', 'wild card']];
+    const st = store.get('bingo', {});
+    const pins = store.get('pins', []);
+    const lines = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+    el.innerHTML = `
+      <h3>Infrastructure bingo</h3>
+      <p class="help">Take it with you on your phone during your walk around the neighbourhood. Cross off each infrastructure when you take a photo of it. These are the ones the book mentions: the large public networks, the ones between public and private, and the most humble and inconspicuous.</p>
+      <div class="bingo">${cells.map((c, k) => `<button type="button" aria-pressed="${st[k] ? 'true' : 'false'}" data-k="${k}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('')}</div>
+      <p class="bingo-win" id="win" aria-live="polite"></p>
+      <div class="row" style="margin-top:.6rem"><button class="btn ghost small" type="button" id="bReset">Clear the card</button></div>
+      <hr style="margin:2rem 0;border:0;border-top:1px solid var(--line)">
+      <h3>Bringing to light in an 1885 engraving</h3>
+      <p class="help">Broadway, New York, around 1885: the street is full of infrastructures. Tap on the image to mark each one you find, give it a name and decide what type it is. Zoom into the image with the viewer if you need to.</p>
+      <div class="tagger" id="tagger"><img src="arte/broadway.webp" alt="${esc(BY.img.broadway.alt)}" draggable="false"></div>
+      <p class="credit">${credit(BY.img.broadway)}</p>
+      <ol class="pinlist" id="pinlist"></ol>
+      <div class="row" style="margin-top:.8rem"><button class="btn small" type="button" id="pExport">Download my findings</button><button class="btn ghost small" type="button" id="pReset">Delete the marks</button></div>`;
+    const check = () => {
+      const n = lines.filter(l => l.every(k => st[k])).length, total = Object.values(st).filter(Boolean).length;
+      $('#win', el).textContent = total === 16 ? 'Full card! Now you know how to look.' : n ? `Line${n > 1 ? 's: ' + n : ''}! You have ${total} of 16.` : total ? `You have ${total} of 16.` : '';
+    };
+    $$('.bingo button', el).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.k; st[k] = !st[k]; b.setAttribute('aria-pressed', String(!!st[k])); store.set('bingo', st); check();
+    }));
+    $('#bReset', el).addEventListener('click', () => { for (const k in st) delete st[k]; store.set('bingo', st); $$('.bingo button', el).forEach(b => b.setAttribute('aria-pressed', 'false')); check(); });
+    check();
+    const cats = { publica: 'Public network', medio: 'Between public and private', humilde: 'Humble and inconspicuous' };
+    const tagger = $('#tagger', el), list = $('#pinlist', el);
+    const draw = () => {
+      $$('.pin', tagger).forEach(p => p.remove());
+      pins.forEach((p, k) => { const d = document.createElement('span'); d.className = 'pin c-' + p.c; d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.textContent = k + 1; tagger.appendChild(d); });
+      list.innerHTML = pins.map((p, k) => `<li><b class="c-${p.c}" style="background:${p.c === 'publica' ? '#1b1b1b' : p.c === 'medio' ? '#6b6b6b' : 'var(--red)'}">${k + 1}</b><input type="text" value="${esc(p.t)}" data-k="${k}" aria-label="Name of mark ${k + 1}" placeholder="What is it?"><select data-k="${k}" aria-label="Type of mark ${k + 1}">${Object.entries(cats).map(([v, n]) => `<option value="${v}" ${p.c === v ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="xbtn" type="button" data-del="${k}" aria-label="Remove mark ${k + 1}">×</button></li>`).join('');
+    };
+    tagger.addEventListener('click', e => {
+      const r = tagger.getBoundingClientRect();
+      pins.push({ x: +((e.clientX - r.left) / r.width * 100).toFixed(2), y: +((e.clientY - r.top) / r.height * 100).toFixed(2), t: '', c: 'humilde' });
+      store.set('pins', pins); draw(); const inp = $$('input', list).pop(); inp && inp.focus();
+    });
+    list.addEventListener('input', e => { const k = e.target.dataset.k; if (k == null) return; if (e.target.tagName === 'INPUT') pins[k].t = e.target.value; else pins[k].c = e.target.value; store.set('pins', pins); if (e.target.tagName === 'SELECT') draw(); });
+    list.addEventListener('click', e => { const k = e.target.dataset.del; if (k == null) return; pins.splice(+k, 1); store.set('pins', pins); draw(); });
+    $('#pReset', el).addEventListener('click', () => { pins.length = 0; store.set('pins', pins); draw(); });
+    $('#pExport', el).addEventListener('click', () => download('bringing-to-light.txt', `Bringing to light · Broadway, 1885\n\n` + pins.map((p, k) => `${k + 1}. ${p.t || '(no name)'} · ${cats[p.c]} · position ${p.x}% / ${p.y}%`).join('\n') + `\n\nBingo: ${cells.filter((c, k) => st[k]).map(c => c[0]).join(', ') || 'nothing crossed off'}\n`));
+    draw();
+  };
+
+  // 2. Hablar con las infraestructuras: elegir licencia + documentación abierta
+  ACT.licencia = (el) => {
+    const s = store.get('licencia', { deriv: 'si', sa: 'si', com: 'si', nombre: '', que: '', materiales: '', funciona: '', medios: [], donde: 'github', autoras: '' });
+    el.innerHTML = `
+      <h3>Opening the design of an object</h3>
+      <p class="help">Choose together the object or fix you want to talk with. First, the licence: three questions. Then, the documentation: as you fill in the form, a README is written, ready to upload to GitHub or your blog.</p>
+      <div class="form-grid">
+        <fieldset class="full" style="border:0;padding:0;margin:0"><legend><b>1. Can people make modified versions of your design?</b></legend><div class="opts">
+          <label><input type="radio" name="deriv" value="si"> Yes, let them modify and improve it</label>
+          <label><input type="radio" name="deriv" value="no"> No, only copy it as it is</label></div></fieldset>
+        <fieldset class="full" id="saField" style="border:0;padding:0;margin:0"><legend><b>2. Must new versions be shared under the same licence?</b></legend><div class="opts">
+          <label><input type="radio" name="sa" value="si"> Yes, so nobody can close what we opened (share alike)</label>
+          <label><input type="radio" name="sa" value="no"> No need</label></div></fieldset>
+        <fieldset class="full" style="border:0;padding:0;margin:0"><legend><b>3. Is commercial use allowed?</b></legend><div class="opts">
+          <label><input type="radio" name="com" value="si"> Yes</label>
+          <label><input type="radio" name="com" value="no"> No, non-commercial uses only</label></div></fieldset>
+      </div>
+      <div class="result" id="licRes" aria-live="polite"></div>
+      <h3 style="margin-top:2rem">The documentation</h3>
+      <div class="form-grid" style="margin-top:.8rem">
+        <label>Name of the object<input type="text" id="f-nombre" placeholder="E.g. the umbrella fix at the corner bar"></label>
+        <label>Who is documenting it<input type="text" id="f-autoras" placeholder="Names of the group"></label>
+        <label class="full">What is it and what problem does it solve?<textarea id="f-que"></textarea></label>
+        <label class="full">Materials it is made of<textarea id="f-materiales" placeholder="One per line"></textarea></label>
+        <label class="full">How it is made and how it works<textarea id="f-funciona"></textarea></label>
+        <fieldset class="full" style="border:0;padding:0;margin:0"><legend><b>Which languages we describe it with</b></legend><div class="row" style="margin-top:.4rem">
+          ${['Text', 'Photographs', 'Drawings and diagrams', 'Video', 'Audio', 'Plans'].map(m => `<label style="font-weight:400"><input type="checkbox" name="medios" value="${m}"> ${m}</label>`).join('')}</div></fieldset>
+        <label>Where we publish it<select id="f-donde"><option value="github">A repository on GitHub</option><option value="blog">A blog</option><option value="ic">An entry on Inteligencias Colectivas</option><option value="otro">Another open repository</option></select></label>
+      </div>
+      <h3 style="margin-top:1.5rem">Your README</h3>
+      <pre class="md" id="mdOut"></pre>
+      <div class="row"><button class="btn small" type="button" id="mdCopy">Copy</button><button class="btn ghost small" type="button" id="mdDown">Download README.md</button></div>
+      <p class="help" style="margin-top:1rem">Remember the three Ls of the language of openness: <b>licences</b> (what you have just chosen), <b>liberties</b> (that it can be studied, copied, modified and redistributed) and <b>legibility</b> (that it can be understood and opened with free software).</p>`;
+    const LIC = {
+      'si-si-si': ['CC BY-SA 4.0', 'by-sa', 'Attribution – ShareAlike. The licence of the guide itself.'],
+      'si-no-si': ['CC BY 4.0', 'by', 'Attribution. The most permissive: you only need to credit the authors.'],
+      'no-x-si': ['CC BY-ND 4.0', 'by-nd', 'Attribution – NoDerivatives. It can be shared but not modified: the infrastructure stays open to view, not to play.'],
+      'si-si-no': ['CC BY-NC-SA 4.0', 'by-nc-sa', 'Attribution – NonCommercial – ShareAlike. The one used by Iconoclasistas, for example.'],
+      'si-no-no': ['CC BY-NC 4.0', 'by-nc', 'Attribution – NonCommercial.'],
+      'no-x-no': ['CC BY-NC-ND 4.0', 'by-nc-nd', 'Attribution – NonCommercial – NoDerivatives. The most restrictive of the Creative Commons licences.']
+    };
+    const DONDE = { github: 'an open repository on GitHub', blog: 'a blog', ic: 'an entry on Inteligencias Colectivas', otro: 'an open repository' };
+    const lic = () => LIC[`${s.deriv}-${s.deriv === 'no' ? 'x' : s.sa}-${s.com}`];
+    const set = (n, v) => { const r = $(`input[name=${n}][value=${v}]`, el); if (r) r.checked = true; };
+    set('deriv', s.deriv); set('sa', s.sa); set('com', s.com);
+    ['nombre', 'autoras', 'que', 'materiales', 'funciona'].forEach(k => { $('#f-' + k, el).value = s[k]; });
+    $('#f-donde', el).value = s.donde;
+    $$('input[name=medios]', el).forEach(c => { c.checked = s.medios.includes(c.value); });
+    const render = () => {
+      const [name, code, why] = lic();
+      $('#saField', el).style.opacity = s.deriv === 'no' ? .4 : 1;
+      $$('input[name=sa]', el).forEach(r => { r.disabled = s.deriv === 'no'; });
+      $('#licRes', el).innerHTML = `<p class="eyebrow">Your licence</p><p class="lic">${name}</p><p style="margin:.4rem 0">${why}${s.deriv === 'no' ? ' Careful: without derivative works nobody will be able to play with your design.' : ''}</p>${ext(`https://creativecommons.org/licenses/${code}/4.0/deed.en`, 'Read the licence')}`;
+      const mats = s.materiales.split('\n').map(x => x.trim()).filter(Boolean);
+      const mdTxt = `# ${s.nombre || 'Name of the object'}\n\n${s.que || 'What is it and what problem does it solve?'}\n\n## Materials\n\n${mats.length ? mats.map(m => '- ' + m).join('\n') : '- …'}\n\n## How it is made and how it works\n\n${s.funciona || '…'}\n\n## Documentation\n\nThis object is described with: ${s.medios.length ? s.medios.join(', ').toLowerCase() : '…'}. We use open formats so that anyone can open and edit the files.\n\n## Licence\n\n${name}: https://creativecommons.org/licenses/${code}/4.0/deed.en\n\n## Credits\n\nDocumented by ${s.autoras || '…'} and published on ${DONDE[s.donde]}, playing “Talking with infrastructures” (Alberto Corsín Jiménez, *Reclamar las infraestructuras* [Reclaiming Infrastructures], La Aventura de Aprender).\n`;
+      $('#mdOut', el).textContent = mdTxt; store.set('licencia', s); return mdTxt;
+    };
+    el.addEventListener('input', e => {
+      const t = e.target;
+      if (t.type === 'radio') s[t.name] = t.value;
+      else if (t.name === 'medios') s.medios = $$('input[name=medios]:checked', el).map(c => c.value);
+      else if (t.id && t.id.startsWith('f-')) s[t.id.slice(2)] = t.value;
+      render();
+    });
+    $('#mdCopy', el).addEventListener('click', () => copy(render()));
+    $('#mdDown', el).addEventListener('click', () => download('README.md', render(), 'text/markdown'));
+    render();
+  };
+
+  // 3. Complicidades: cronometrar las ocho regiones de la cancha
+  ACT.cancha = (el) => {
+    const D = store.get('cancha', { teams: ['Team 1', 'Team 2', 'Team 3', 'Team 4'], data: [[], [], [], []], cur: 0, notes: '' });
+    D.data = D.data.map(a => a.length === 8 ? a : Array(8).fill(0));
+    let running = false, region = null, last = 0, timer = null;
+    const LIMIT = 7 * 60 * 1000;
+    el.innerHTML = `
+      <h3>The eight-region stopwatch</h3>
+      <p class="help">This is the job of the companion who “keeps the time”. Choose the team, start the clock and tap the region of the court where the team is playing each time it moves. After seven minutes the clock stops. Repeat with each team and compare the heat maps.</p>
+      <div class="court-wrap">
+        <div>
+          <div class="row" style="margin-bottom:.6rem"><label for="team" class="visually-hidden">Team</label><select id="team" style="width:auto">${D.teams.map((t, k) => `<option value="${k}">Session ${k + 1}: ${esc(t)}</option>`).join('')}</select><input type="text" id="teamName" aria-label="Team name" style="width:12rem" value="${esc(D.teams[D.cur])}"></div>
+          <div class="court" id="court">${Array.from({ length: 8 }, (_, k) => `<button type="button" data-r="${k}" aria-label="Region ${k + 1}">${k + 1}</button>`).join('')}</div>
+        </div>
+        <div>
+          <p class="clock" id="clock">7:00</p>
+          <div class="row"><button class="btn" type="button" id="go">Start</button><button class="btn ghost small" type="button" id="zero">Reset this session</button></div>
+          <p class="help" id="status" aria-live="polite" style="margin-top:.6rem"></p>
+        </div>
+      </div>
+      <h3 style="margin-top:1.8rem">Heat maps</h3>
+      <p class="help">The redder, the more time. Are there teams that concentrate in one corner? Regions of great commotion where they overlap? Empty spaces?</p>
+      <div class="heats" id="heats"></div>
+      <label style="display:block;margin-top:1.5rem">Gestures, signals and complicities you have seen in the photos<textarea id="notes" placeholder="How do players let each other know where there is a gap? How do they get around another team's game?">${esc(D.notes)}</textarea></label>
+      <div class="row" style="margin-top:.8rem"><button class="btn small" type="button" id="csv">Download the data (CSV)</button></div>`;
+    const used = () => D.data[D.cur].reduce((a, b) => a + b, 0);
+    const fmt = ms => { const s = Math.max(0, Math.round((LIMIT - ms) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const tick = () => {
+      if (running && region != null) { const now = performance.now(); D.data[D.cur][region] += now - last; last = now; }
+      if (used() >= LIMIT) { stop(); $('#status', el).textContent = 'Seven minutes! Session over.'; }
+      $('#clock', el).textContent = fmt(used()); heats();
+    };
+    const stop = () => { running = false; clearInterval(timer); $('#go', el).textContent = used() ? 'Continue' : 'Start'; store.set('cancha', D); };
+    const heats = () => {
+      $('#heats', el).innerHTML = D.data.map((a, k) => { const tot = a.reduce((x, y) => x + y, 0) || 1, mx = Math.max(...a) || 1;
+        return `<div><b class="ui">${esc(D.teams[k])}</b><div class="heat">${a.map((v, r) => `<div style="background:rgb(181 36 42 / ${(.08 + .92 * v / mx).toFixed(2)})">${Math.round(v / tot * 100)}%</div>`).join('')}</div></div>`; }).join('');
+    };
+    $('#court', el).addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (!running) { $('#status', el).textContent = 'Start the clock first.'; return; }
+      tick(); region = +b.dataset.r; last = performance.now();
+      $$('#court button', el).forEach(x => x.classList.toggle('on', x === b));
+      $('#status', el).textContent = `The team is playing in region ${region + 1}.`;
+    });
+    $('#go', el).addEventListener('click', () => {
+      if (running) { tick(); stop(); $('#status', el).textContent = 'Paused.'; return; }
+      if (used() >= LIMIT) return;
+      running = true; last = performance.now(); timer = setInterval(tick, 250); $('#go', el).textContent = 'Pause';
+      $('#status', el).textContent = region == null ? 'Tap the region where the team is.' : `The team is playing in region ${region + 1}.`;
+    });
+    $('#zero', el).addEventListener('click', () => { stop(); D.data[D.cur] = Array(8).fill(0); region = null; $$('#court button', el).forEach(x => x.classList.remove('on')); tick(); store.set('cancha', D); });
+    $('#team', el).value = D.cur;
+    $('#team', el).addEventListener('change', e => { if (running) { tick(); stop(); } D.cur = +e.target.value; region = null; $('#teamName', el).value = D.teams[D.cur]; $$('#court button', el).forEach(x => x.classList.remove('on')); tick(); store.set('cancha', D); });
+    $('#teamName', el).addEventListener('input', e => { D.teams[D.cur] = e.target.value; $(`#team option[value="${D.cur}"]`, el).textContent = `Session ${D.cur + 1}: ${e.target.value}`; heats(); store.set('cancha', D); });
+    $('#notes', el).addEventListener('input', e => { D.notes = e.target.value; store.set('cancha', D); });
+    $('#csv', el).addEventListener('click', () => download('complicities.csv', 'team,' + Array.from({ length: 8 }, (_, k) => 'region_' + (k + 1) + '_seconds').join(',') + '\n' + D.data.map((a, k) => `"${D.teams[k].replace(/"/g, '""')}",` + a.map(v => (v / 1000).toFixed(1)).join(',')).join('\n') + '\n', 'text/csv'));
+    tick();
+    window.addEventListener('hashchange', () => { if (running) { tick(); stop(); } }, { once: true });
+  };
+
+  // 4. Buscar las cosquillas: cruzar capas de datos (inventados) hasta que el mapa hable
+  ACT.cosquillas = (el) => {
+    // Barrio imaginario de 6×4 manzanas. Los datos son ficticios y sirven para practicar el cruce.
+    const year = [1912, 1925, 1931, 1958, 1972, 1990, 1908, 1919, 1949, 1966, 1985, 2004, 1915, 1928, 1954, 1979, 1998, 2011, 1960, 1971, 1983, 1995, 2006, 2015];
+    const river = [0, 1, 6, 7, 12, 13, 14];
+    const floods = year.map((y, k) => Math.max(0, Math.round((2020 - y) / 14 + (river.includes(k) ? 3 : 0) - 2 + ((k * 7) % 3) - 1)));
+    const ON = store.get('capas', { floods: true, age: false, river: false });
+    el.innerHTML = `
+      <h3>Cross-referencing the data, like Carmen</h3>
+      <p class="help">An imaginary neighbourhood of 24 blocks. <span class="ficticio">Made-up data for playing</span> Switch the layers on and off. With a single layer, each flood looks like each resident's own problem. What happens when you combine them?</p>
+      <div class="layers">
+        <label><input type="checkbox" data-l="floods"> 💧 Flood reports (2010–2020)</label>
+        <label><input type="checkbox" data-l="age"> 🕰️ Age of the sewer network</label>
+        <label><input type="checkbox" data-l="river"> 〰️ Former course of an underground stream</label>
+      </div>
+      <div class="city" id="city"></div>
+      <div class="result" id="speak" aria-live="polite"></div>
+      <h3 style="margin-top:2rem">And now, let's stop imagining</h3>
+      <p class="help">Choose an infrastructure in your city and find out the answers to these questions, one by one. Every “no” is a ticklish spot waiting to be found.</p>
+      <ol class="steps" style="margin-top:.5rem">
+        <li><p>Can you consult the plans of the network in your neighbourhood?</p></li>
+        <li><p>Does the company or administration responsible publish its operating data as <a href="#aprender/dato">open data</a> (downloadable, under a free licence, in formats that can be opened)?</p></li>
+        <li><p>What other data can they be cross-referenced with? Rainfall (AEMET OpenData), population register, income, construction dates, residents' complaints…</p></li>
+        <li><p>Who else has the same problem? Where are you going to meet to pool it?</p></li>
+      </ol>`;
+    const city = $('#city', el);
+    const draw = () => {
+      $$('.layers input', el).forEach(i => { i.checked = !!ON[i.dataset.l]; });
+      city.innerHTML = year.map((y, k) => {
+        const old = (2020 - y) / 112;
+        const bg = ON.age ? `rgb(${Math.round(240 - 70 * old)} ${Math.round(236 - 170 * old)} ${Math.round(226 - 170 * old)})` : '';
+        return `<div class="${ON.river && river.includes(k) ? 'river' : ''}" style="${bg ? 'background:' + bg + ';color:' + (old > .6 ? '#fff' : '#222') : ''}" title="Block ${k + 1}${ON.age ? ' · network from ' + y : ''}${ON.floods ? ' · ' + floods[k] + ' reports' : ''}">${ON.age ? y : ''}<span class="drops">${ON.floods ? '💧'.repeat(Math.min(floods[k], 6)) : ''}</span></div>`;
+      }).join('');
+      const n = Object.values(ON).filter(Boolean).length;
+      let msg;
+      if (!n) msg = 'Switch on a layer.';
+      else if (n === 1 && ON.floods) msg = '<b>One layer:</b> there are floods here and there. Seen like this, each report is an individual problem that the technician “fixes” and then it happens again.';
+      else if (n === 1) msg = '<b>One layer:</b> on its own, this information does not say much. Try combining it with the flood reports.';
+      else if (ON.floods && (ON.age || ON.river)) {
+        const xs = year.map(y => 2020 - y), m = a => a.reduce((x, y) => x + y, 0) / a.length;
+        const mx = m(xs), my = m(floods); let sxy = 0, sx = 0, sy = 0;
+        xs.forEach((x, k) => { sxy += (x - mx) * (floods[k] - my); sx += (x - mx) ** 2; sy += (floods[k] - my) ** 2; });
+        const rr = sxy / Math.sqrt(sx * sy);
+        const rv = m(river.map(k => floods[k])), nr = m(floods.filter((_, k) => !river.includes(k)));
+        msg = `<b>The map speaks!</b> ${ON.age ? `The older the network, the more floods (correlation ${rr.toFixed(2)}). ` : ''}${ON.river ? `Over the old stream there are ${rv.toFixed(1)} reports per block, compared with ${nr.toFixed(1)} elsewhere. ` : ''}It was not a problem of a few stray pipes: “the older the facilities, the greater the loss of rights”. You have found the infrastructure's ticklish spots.`;
+      } else msg = 'Two layers, but the one that records the problem is missing: add the flood reports.';
+      $('#speak', el).innerHTML = msg;
+      store.set('capas', ON);
+    };
+    $$('.layers input', el).forEach(i => i.addEventListener('change', () => { ON[i.dataset.l] = i.checked; draw(); }));
+    draw();
+  };
+
+  // 5. Hacer mapas: mapa colectivo con Leaflet + OpenStreetMap, exportable a GeoJSON
+  ACT.mapa = (el) => {
+    const K = { problema: ['Problem', '#b5242a'], sueno: ['Dream or aspiration', '#2f6fbf'], recurso: ['Resource or hidden infrastructure', '#1f7a55'], injusticia: ['Injustice', '#1b1b1b'], alegria: ['Joy', '#e0a019'] };
+    const pts = store.get('mapa', []);
+    el.innerHTML = `
+      <h3>Map after map after map</h3>
+      <p class="help">Choose a category and tap on the map to add a point. What you mark is saved in this browser. Download the result as GeoJSON to put together the whole group's maps or to import it into <a href="https://wiki.openstreetmap.org/wiki/UMap" target="_blank" rel="noopener">uMap</a>.</p>
+      <div class="row" style="margin-bottom:.8rem"><label for="mk">Category</label><select id="mk" style="width:auto">${Object.entries(K).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select>
+        <input type="text" id="ms" placeholder="Search for a place (e.g. Lavapiés, Madrid)" style="width:auto;flex:1;min-width:12rem"><button class="btn small" type="button" id="msb">Go</button></div>
+      <div id="mapa" role="application" aria-label="Collective map"><p class="help" style="padding:1rem">Loading the map…</p></div>
+      <ol class="pinlist" id="mlist"></ol>
+      <div class="row" style="margin-top:.8rem"><button class="btn small" type="button" id="mexp">Download GeoJSON</button><label class="btn ghost small" style="cursor:pointer">Import GeoJSON<input type="file" id="mimp" accept=".geojson,.json,application/geo+json" hidden></label><button class="btn ghost small" type="button" id="mclr">Delete everything</button></div>
+      <p class="credit">Base map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>`;
+    let map = null, layer = null;
+    const list = $('#mlist', el);
+    const drawList = () => {
+      list.innerHTML = pts.map((p, k) => `<li><b style="background:${K[p.k][1]}">${k + 1}</b><input type="text" value="${esc(p.t)}" data-k="${k}" aria-label="Description of point ${k + 1}" placeholder="What is here?"><span class="muted" style="font-size:.85rem">${K[p.k][0]}</span><button class="xbtn" type="button" data-del="${k}" aria-label="Remove point ${k + 1}">×</button></li>`).join('');
+      if (layer) { layer.clearLayers(); pts.forEach((p, k) => window.L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 2, fillColor: K[p.k][1], fillOpacity: .95 }).bindTooltip(`${k + 1}. ${esc(p.t || K[p.k][0])}`).addTo(layer)); }
+      store.set('mapa', pts);
+    };
+    const geo = () => JSON.stringify({ type: 'FeatureCollection', features: pts.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { name: p.t, categoria: K[p.k][0] } })) }, null, 1);
+    list.addEventListener('input', e => { const k = e.target.dataset.k; if (k != null) { pts[k].t = e.target.value; store.set('mapa', pts); } });
+    list.addEventListener('change', drawList);
+    list.addEventListener('click', e => { const k = e.target.dataset.del; if (k != null) { pts.splice(+k, 1); drawList(); } });
+    $('#mexp', el).addEventListener('click', () => download('collective-map.geojson', geo(), 'application/geo+json'));
+    $('#mclr', el).addEventListener('click', () => { pts.length = 0; drawList(); });
+    $('#mimp', el).addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(t => { const g = JSON.parse(t); const inv = Object.fromEntries(Object.entries(K).map(([k, [n]]) => [n, k]));
+        (g.features || []).filter(x => x.geometry && x.geometry.type === 'Point').forEach(x => pts.push({ lng: x.geometry.coordinates[0], lat: x.geometry.coordinates[1], t: (x.properties || {}).name || '', k: inv[(x.properties || {}).categoria] || 'recurso' }));
+        drawList(); toast('Points imported'); }).catch(() => toast('Could not read the file'));
+    });
+    $('#msb', el).addEventListener('click', () => {
+      const q = $('#ms', el).value.trim(); if (!q || !map) return;
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q)).then(r => r.json()).then(r => { if (r[0]) map.setView([+r[0].lat, +r[0].lon], 16); else toast('Not found'); }).catch(() => toast('Search is not available'));
+    });
+    $('#ms', el).addEventListener('keydown', e => { if (e.key === 'Enter') $('#msb', el).click(); });
+    loadLeaflet().then(L => {
+      const box = $('#mapa', el); if (!box) return; box.innerHTML = '';
+      const start = pts.length ? [pts[pts.length - 1].lat, pts[pts.length - 1].lng] : [40.4168, -3.7038];
+      map = L.map(box).setView(start, 14);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+      layer = L.layerGroup().addTo(map);
+      map.on('click', e => { pts.push({ lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6), t: '', k: $('#mk', el).value }); drawList(); const i = $$('input', list).pop(); i && i.focus(); });
+      drawList();
+    }).catch(() => { $('#mapa', el).innerHTML = '<p class="help" style="padding:1rem">The map could not be loaded. Check your connection.</p>'; drawList(); });
+    drawList();
+  };
+  let leafletP = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletP) return leafletP;
+    leafletP = new Promise((ok, ko) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/leaflet/leaflet.css'; document.head.appendChild(css);
+      const s = document.createElement('script'); s.src = 'vendor/leaflet/leaflet.js'; s.onload = () => ok(window.L); s.onerror = ko; document.head.appendChild(s);
+    });
+    return leafletP;
+  }
+
+  // 6. Cartografiar controversias: sentar a la mesa a todo lo que compone el problema
+  ACT.mesa = (el) => {
+    const SC = {
+      aire: { t: 'The air of Madrid', pool: [
+        ['Residents with asthma', 'humano'], ['Environmental activists', 'humano'], ['City council', 'humano'], ['Atmospheric scientists', 'humano'], ['Drivers', 'humano'], ['Children on their way to school', 'humano'], ['Shops in the centre', 'humano'],
+        ['Official monitoring stations', 'cosa'], ['Low-cost sensors', 'cosa'], ['Diesel cars', 'cosa'], ['Heating systems', 'cosa'], ['Trees', 'cosa'], ['The wind', 'cosa'], ['The pollution haze', 'cosa'],
+        ['Open air quality data', 'dato'], ['180 µg/m³ threshold (pre-warning)', 'dato'], ['Location of the stations', 'dato'], ['Hospital admissions', 'dato'],
+        ['High pollution protocol', 'norma'], ['European air quality directive', 'norma'], ['Low emission zones', 'norma']] },
+      libre: { t: 'Our controversy', pool: [] }
+    };
+    const S = store.get('mesa', { sc: 'aire', sel: {}, voz: {}, custom: [], titulo: '' });
+    const KN = { humano: 'People and collectives', cosa: 'Things, gadgets and instruments', dato: 'Data and measurements', norma: 'Laws, rules and protocols' };
+    el.innerHTML = `
+      <h3>Who sits at the table?</h3>
+      <p class="help">Choose a controversy. Tap each actor to seat them at the table and note down what they say or what data they bring. Cartographies do not discriminate: people, sensors, laws and protests all fit equally. The greater the number of controversies, the greater the richness.</p>
+      <div class="row" style="margin-bottom:1rem"><label for="sc">Controversy</label><select id="sc" style="width:auto"><option value="aire">The air of Madrid (the guide's example)</option><option value="libre">A controversy of your own</option></select><input type="text" id="titulo" placeholder="Title of your controversy" style="width:auto;flex:1;min-width:12rem"></div>
+      <div class="table-wrap">
+        <div class="mesa" id="mesa"></div>
+        <div>
+          <div id="pool"></div>
+          <div class="row" style="margin-top:.8rem"><input type="text" id="nuevo" placeholder="Invite someone or something else" style="width:auto;flex:1;min-width:10rem"><select id="nk" style="width:auto">${Object.entries(KN).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select><button class="btn small" type="button" id="add">Invite</button></div>
+        </div>
+      </div>
+      <div class="voices" id="voices"></div>
+      <div class="row" style="margin-top:1rem"><button class="btn small" type="button" id="mexp">Download the cartography</button><button class="btn ghost small" type="button" id="mclr">Clear everyone from the table</button></div>`;
+    const pool = () => SC[S.sc].pool.concat(S.custom.filter(c => c[2] === S.sc).map(c => [c[0], c[1]]));
+    const draw = () => {
+      $('#sc', el).value = S.sc; $('#titulo', el).value = S.titulo; $('#titulo', el).hidden = S.sc !== 'libre';
+      const P = pool(), seated = P.filter(p => S.sel[p[0]]);
+      $('#pool', el).innerHTML = Object.entries(KN).map(([k, n]) => { const items = P.filter(p => p[1] === k); return items.length ? `<p class="eyebrow" style="margin:.8rem 0 .4rem">${n}</p><div class="pool">${items.map(p => `<button type="button" aria-pressed="${S.sel[p[0]] ? 'true' : 'false'}" data-a="${esc(p[0])}">${esc(p[0])}</button>`).join('')}</div>` : ''; }).join('') || '<p class="help">Invite to the table everything your problem is made of.</p>';
+      const title = S.sc === 'libre' ? (S.titulo || 'Our controversy') : SC[S.sc].t;
+      $('#mesa', el).innerHTML = `<div class="tabla">${esc(title)}<br><small class="ui" style="font-size:.8rem;text-transform:none">${seated.length} at the table</small></div>` + seated.map((p, k) => {
+        const a = -Math.PI / 2 + k * 2 * Math.PI / Math.max(seated.length, 1), rr = 40 + (k % 2) * 7;
+        return `<span class="seat k-${p[1]}" style="left:${50 + rr * Math.cos(a)}%;top:${50 + rr * Math.sin(a)}%" data-a="${esc(p[0])}">${esc(p[0])}</span>`; }).join('');
+      $('#voices', el).innerHTML = seated.length ? `<h3>What each one says</h3>` + seated.map(p => `<label>${esc(p[0])} <span class="muted" style="font-weight:400">(${KN[p[1]].toLowerCase()})</span><textarea data-v="${esc(p[0])}" placeholder="What do they say? What data do they bring? Who do they argue with?">${esc(S.voz[p[0]] || '')}</textarea></label>`).join('') : '';
+      store.set('mesa', S);
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (b) { const a = b.dataset.a; S.sel[a] = !S.sel[a]; draw(); }
+    });
+    el.addEventListener('input', e => { if (e.target.dataset.v) { S.voz[e.target.dataset.v] = e.target.value; store.set('mesa', S); } if (e.target.id === 'titulo') { S.titulo = e.target.value; store.set('mesa', S); $('.tabla', el).firstChild.textContent = S.titulo || 'Our controversy'; } });
+    $('#sc', el).addEventListener('change', e => { S.sc = e.target.value; draw(); });
+    $('#add', el).addEventListener('click', () => { const v = $('#nuevo', el).value.trim(); if (!v) return; S.custom.push([v, $('#nk', el).value, S.sc]); S.sel[v] = true; $('#nuevo', el).value = ''; draw(); });
+    $('#nuevo', el).addEventListener('keydown', e => { if (e.key === 'Enter') $('#add', el).click(); });
+    $('#mclr', el).addEventListener('click', () => { S.sel = {}; draw(); });
+    $('#mexp', el).addEventListener('click', () => {
+      const P = pool().filter(p => S.sel[p[0]]); const title = S.sc === 'libre' ? (S.titulo || 'Our controversy') : SC[S.sc].t;
+      download('cartography-of-controversies.txt', `Cartography of controversies: ${title}\n\n` + Object.entries(KN).map(([k, n]) => { const it = P.filter(p => p[1] === k); return it.length ? `${n.toUpperCase()}\n` + it.map(p => `- ${p[0]}${S.voz[p[0]] ? ': ' + S.voz[p[0]] : ''}`).join('\n') + '\n' : ''; }).join('\n'));
+    });
+    draw();
+  };
+
+  // 7. Echar a volar: generador de «Cómo reclamar…»
+  ACT.volar = (el) => {
+    const INF = ['the public library network', 'the schools', 'the sports centre', 'the food market', 'the neighbourhood square', 'the health centre', 'the river', 'the public wifi', 'the bus stop', 'the abandoned plot', 'the senior centre', 'the water network', 'the school playgrounds', 'the radio', 'the urban garden', 'the street benches'];
+    const CON = ['Go out and photograph all the hidden infrastructures that hold up {x}. Which ones had nobody seen?', 'Under what licence are the plans, timetables and data of {x}? Can they be consulted, copied and modified?', 'Invent a language for talking with {x}: with photos, a sound map, a fanzine?', 'What fixes and tinkerings do residents already make so that {x} works better? Document one.'];
+    const DESDE = ['Spend an afternoon at {x} and note down the complicities: the winks, turns and unwritten rules that make sharing it possible.', 'Find the ticklish spots of {x}: what piece of data, crossed with another, would make it grind?', 'Make a map of {x} that does not exist today: of its uses, its absences, its joys.', 'Who looks after {x} without anyone asking them to? How could that care be recognised?'];
+    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for reckoning with {x}: who gets together, where, with what data?'];
+    const S = store.get('volar', { x: INF[0], a: 0, b: 0, c: 0, y: INF[1] });
+    el.innerHTML = `
+      <h3>C. How to reclaim…</h3>
+      <p class="help">The guide ends with two suggestions, libraries and schools, and leaves the third one open. Choose (or write) an infrastructure in your neighbourhood and roll the dice: you will get one challenge for thinking <em>with</em> it, another for thinking <em>from</em> it and another for thinking <em>as</em> it.</p>
+      <div class="row"><label for="vx">How to reclaim</label><input type="text" id="vx" list="vlist" style="width:auto;flex:1;min-width:14rem"><datalist id="vlist">${INF.map(i => `<option value="${esc(i)}">`).join('')}</datalist><button class="btn" type="button" id="roll">🎲 Roll the dice</button></div>
+      <div class="dice" id="dice"></div>
+      <div class="row" style="margin-top:1rem"><button class="btn ghost small" type="button" id="vprint">Print these challenges</button><button class="btn ghost small" type="button" id="vcopy">Copy</button></div>
+      <h3 style="margin-top:2rem">Not to forget</h3>
+      <ul>${C.juegos[6].sub[2].list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const fill = s => s.replace('{x}', S.x).replace('{y}', S.y);
+    const txt = () => `How to reclaim ${S.x}\n\nThinking with: ${fill(CON[S.a])}\nThinking from: ${fill(DESDE[S.b])}\nThinking as: ${fill(COMO[S.c])}\n`;
+    const draw = () => {
+      $('#vx', el).value = S.x;
+      $('#dice', el).innerHTML = `<div><h4>I. Thinking with</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Thinking from</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Thinking as</h4><p>${esc(fill(COMO[S.c]))}</p></div>`;
+      store.set('volar', S);
+    };
+    const rnd = n => Math.floor(Math.random() * n);
+    $('#roll', el).addEventListener('click', () => { S.a = rnd(CON.length); S.b = rnd(DESDE.length); S.c = rnd(COMO.length); do { S.y = INF[rnd(INF.length)]; } while (S.y === S.x); draw(); });
+    $('#vx', el).addEventListener('input', e => { S.x = e.target.value || '…'; $('#dice', el) && draw(); $('#vx', el).value = e.target.value; });
+    $('#vcopy', el).addEventListener('click', () => copy(txt()));
+    $('#vprint', el).addEventListener('click', () => {
+      const w = window.open('', '_blank'); if (!w) { toast('Allow pop-up windows to print'); return; }
+      w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>How to reclaim ${esc(S.x)}</title><body style="font-family:Georgia,serif;max-width:40rem;margin:2rem auto;line-height:1.5"><h1 style="font-family:Impact,sans-serif;text-transform:uppercase">How to reclaim ${esc(S.x)}</h1>${['I. Thinking with', 'II. Thinking from', 'III. Thinking as'].map((h, k) => `<h2 style="font-family:Impact,sans-serif;color:#b5242a;text-transform:uppercase">${h}</h2><p>${esc(fill([CON[S.a], DESDE[S.b], COMO[S.c]][k]))}</p>${'<div style="border-bottom:1px solid #999;height:1cm"></div>'.repeat(4)}`).join('')}<p style="font-size:.8rem;color:#666">Reclaiming Infrastructures · La Aventura de Aprender</p></body>`);
+      w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+    });
+    draw();
+  };
+
+
+  // ---------------------------------------------------------------- aprender: lecturas, referencias y recursos
+  const KIND1 = { texto: 'Text', visual: 'Image', herramienta: 'Tool', proyecto: 'Project', guia: 'Guide', dato: 'Data' };
+  const KIND = { texto: 'Texts', proyecto: 'Projects', visual: 'Visuals', guia: 'Guides', herramienta: 'Tools', dato: 'Data' };
+  const lecturas = () => C.recursos.filter(r => !r.id.startsWith('img-'));
+  const temaColor = id => partOf(id) || (recoOf(id) || RECO[0]).c;
+
+  function aprBand(cur) {
+    const n = k => lecturas().filter(r => r.kind === k).length;
+    return `<section class="band aprender"><div class="wrap band-grid deco">
+      <div>
+      <h1>Keep on learning</h1>
+      <p class="lead">In this section we suggest further readings, references and resources to keep on learning about infrastructures, rights and the urban commons.</p>
+      <nav class="apr-tabs" aria-label="Learn">
+        <a href="#aprender"${cur === 'recursos' ? ' aria-current="page"' : ''}>Readings, projects and tools <span>${lecturas().length}</span></a>
+        <a href="#aprender/imagenes"${cur === 'imagenes' ? ' aria-current="page"' : ''}>The book's images <span>${C.images.length}</span></a>
+      </nav>
+      </div>
+      <nav class="estante" aria-label="Resources by type">${Object.entries(KIND).map(([k, t], i) => `<a href="#aprender/${k}" class="lomo k-${k}" style="--h:${[92, 78, 86, 70, 96, 82][i]}%;--t:${[0, -3, 2, 0, -2, 4][i]}deg"><span>${t}</span><b>${n(k)}</b></a>`).join('')}</nav>
+    </div></section>`;
+  }
+  V.aprender = arg => {
+    const f = { origin: 'todos', kind: 'todos', q: '', tema: null };
+    if (arg && BY.tema[arg]) f.tema = arg; else if (arg && KIND[arg]) f.kind = arg; else if (arg === 'nuevo' || arg === 'libro') f.origin = arg;
+    setTimeout(() => mountAprender(f), 0);
+    return `
+    ${aprBand('recursos')}
+    <div class="wrap apr">
+      ${f.tema ? `<p class="apr-tema ui">Only the resources for chapter ${BY.tema[f.tema].num}, <b>${esc(BY.tema[f.tema].title)}</b>. <a href="#aprender">See all</a></p>` : ''}
+      <div class="filtros ui">
+        <div class="seg kinds" data-f="kind" role="group" aria-label="Type of resource"><button type="button" data-v="todos">All</button>${Object.entries(KIND).map(([k, n]) => `<button type="button" data-v="${k}" class="k-${k}">${n}</button>`).join('')}</div>
+        <div class="seg" data-f="origin" role="group" aria-label="Origin"><button type="button" data-v="todos">All</button><button type="button" data-v="libro">From the book</button><button type="button" data-v="nuevo">New</button></div>
+        <input type="search" id="fq" placeholder="Search by title, author or description" aria-label="Search resources">
+      </div>
+      <p class="count ui" id="rcount" aria-live="polite"></p>
+      <div id="rlist"></div>
+    </div>`;
+  };
+  function mountAprender(f) {
+    const box = $('#rlist'); if (!box) return;
+    const all = lecturas();
+    const sync = () => {
+      $$('.filtros [data-f]').forEach(row => $$('button', row).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === f[row.dataset.f]))));
+      const q = plain(f.q);
+      const items = all.filter(r => (f.origin === 'todos' || r.origin === f.origin) && (f.kind === 'todos' || r.kind === f.kind) && (!f.tema || r.temas.includes(f.tema)) && (!q || plain(`${r.title} ${r.by} ${r.desc}`).includes(q)));
+      $('#rcount').textContent = `${items.length} resource${items.length === 1 ? '' : 's'}`;
+      const groups = (f.tema ? [BY.tema[f.tema]] : C.temas).map(t => [t, items.filter(r => (f.tema ? f.tema : r.temas[0]) === t.id)]);
+      const rest = f.tema ? [] : items.filter(r => !r.temas.length);
+      const sortR = l => l.sort((a, b) => (b.pin || 0) - (a.pin || 0) || (a.origin === b.origin ? 0 : a.origin === 'nuevo' ? 1 : -1) || (a.page || 99) - (b.page || 99));
+      box.innerHTML = groups.filter(g => g[1].length).map(([t, l]) => `
+        <section class="rgroup ${temaColor(t.id)}"><h2><span class="rg-n">${t.num}</span><a href="#capitulo-${t.id}">${esc(t.title)}</a></h2><ul class="rcards">${sortR(l).map(rcard).join('')}</ul></section>`).join('')
+        + (rest.length ? `<section class="rgroup"><h2>General</h2><ul class="rcards">${sortR(rest).map(rcard).join('')}</ul></section>` : '')
+        || '<p class="muted">No resources match these filters.</p>';
+    };
+    $$('.filtros [data-f]').forEach(row => row.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f[row.dataset.f] = b.dataset.v; sync(); }));
+    $('#fq').addEventListener('input', e => { f.q = e.target.value; sync(); });
+    sync();
+  }
+  function rcard(r) {
+    return `<li class="rc k-${r.kind}">
+      <p class="rc-top ui"><span class="rc-kind">${KIND1[r.kind]}</span>${r.origin === 'nuevo' ? '<span class="rc-new">new!</span>' : `<span class="rc-src">In the book${r.page ? ', p. ' + r.page : ''}</span>`}</p>
+      <h3>${r.url ? ext(r.url, esc(r.title)) : esc(r.title)}</h3>
+      ${r.by || r.year ? `<p class="rc-by ui">${esc(r.by || '')}${r.by && r.year ? ' · ' : ''}${r.year || ''}</p>` : ''}
+      <p class="rc-desc">${esc(r.desc)}</p>
+      ${(r.alt || []).length ? `<p class="rc-alt ui">${r.alt.map(a => ext(a[1], esc(a[0]))).join(' · ')}</p>` : ''}
+    </li>`;
+  }
+  V.imagenes = () => `
+    ${aprBand('imagenes')}
+    <div class="wrap apr">
+      <p class="muro-intro hand">Tap an image to see it full size. Each one keeps its author's licence.</p>
+      <ul class="muro">${C.images.map((i, k) => `
+        <li style="--r:${TILT[k % TILT.length]}deg"><figure><button type="button" data-zoom="${i.id}" aria-label="Enlarge: ${esc(i.title)}"><img src="${i.img}" loading="lazy" alt="${esc(i.alt)}"></button>
+        <figcaption><b>${esc(i.title)}</b><span>${esc(i.by || '')}${i.lic ? ' · ' + esc(i.lic) : ''}</span>${i.src ? ext(i.src, 'Original') : ''}</figcaption></figure></li>`).join('')}
+      </ul>
+    </div>`;
+
+  // ---------------------------------------------------------------- el libro
+  V.libro = () => {
+    const m = C.meta, u = (m.serie.match(/\((https?:[^)\s]+)\)/) || [])[1];
+    let serie = md(m.serie.replace(/\s*\(https?:[^)\s]+\)\s*$/, ''));
+    if (u) serie = serie.replace('Citizen Science collection', `<a href="${u}" target="_blank" rel="noopener">Citizen Science collection</a>`);
+    return `
+    <section class="libro-page"><div class="wrap">
+      <h1 class="visually-hidden">The book</h1>
+      <div class="libro-grid">
+        <div class="libro-cover">
+          <a href="#visor-1" class="book3d" aria-label="Open the book in the viewer"><img src="${pageSrc(1)}" width="${PAGE_W}" height="${PAGE_H}" alt="Cover of Reclamar las infraestructuras"></a>
+          <div class="row"><a class="btn" href="#visor-1">Open the viewer</a><a class="btn ghost" href="${m.pdf}">Download the PDF</a></div>
+          <p class="ui muted small" style="margin-top:.6rem">The printed book and the PDF are in Spanish.</p>
+        </div>
+        <div class="libro-text">
+          <p class="serie">${serie}.</p>
+          <p class="bio">${esc(m.bio)}</p>
+        </div>
+      </div>
+      <div class="libro-cards">
+        <section class="lc"><h2>How to cite</h2><p id="cite">${md(m.cite)}</p><button class="btn small" type="button" id="citeBtn">Copy the citation</button></section>
+        <section class="lc"><h2>Licence</h2><p>Creative Commons <a href="${m.license_url}" target="_blank" rel="noopener">${m.license}</a> (Attribution – ShareAlike): it may be copied, redistributed and transformed as long as the authors are credited and the same licence is used. The images keep their authors' licences (<a href="#aprender/imagenes">see credits</a>).</p><p class="muted ui small">${esc(m.license_note)}</p></section>
+        <section class="lc"><h2>This web edition</h2><p>It contains the full text of the book, its images with their credits and an updated selection of resources. This English version is a translation of the Spanish original. Whatever you do in the games is saved only in your browser.</p></section>
+      </div>
+    </div></section>`;
+  };
+
+  // ---------------------------------------------------------------- visor: el libro impreso, página a página
+  V.visor = () => {
+    const secs = []; let prev = '';
+    C.pages.forEach(p => {
+      const key = p.sec ? p.sec.join(':') : p.label; if (key === prev) return; prev = key;
+      secs.push([p.n, p.sec ? (p.sec[0] === 'tema' ? BY.tema[p.sec[1]].title : `Game ${BY.juego[p.sec[1]].num}. ${BY.juego[p.sec[1]].title}`) : p.label]);
+    });
+    return `
+    <section class="visor" id="visor" aria-label="Book viewer">
+      <h1 class="visually-hidden">The book, page by page</h1>
+      <div class="v-top ui">
+        <a class="v-back" href="#libro">← The book</a>
+        <select id="vSec" aria-label="Go to a part of the book">${secs.map(([n, t]) => `<option value="${n}">${esc(t)}</option>`).join('')}</select>
+        <span class="v-actions"><button class="v-btn" id="vZoom" type="button" title="Zoom in">Zoom</button><a class="v-btn" href="${C.meta.pdf}" title="Download the PDF">PDF</a><button class="v-btn" id="vFull" type="button" title="Full screen" aria-label="Full screen">⛶</button></span>
+      </div>
+      <div class="v-stage" id="vStage">
+        <button class="v-nav prev" id="vPrev" type="button" aria-label="Previous page">‹</button>
+        <div class="v-book" id="vBook"></div>
+        <button class="v-nav next" id="vNext" type="button" aria-label="Next page">›</button>
+      </div>
+      <div class="v-bar ui">
+        <input type="range" id="vRange" min="1" max="${C.pages.length}" value="1" aria-label="Page">
+        <span class="v-where" id="vWhere" aria-live="polite"></span>
+        <button class="v-btn" id="vThumbs" type="button" aria-expanded="false">All pages</button>
+      </div>
+      <p class="v-link ui" id="vLink"></p>
+      <nav class="v-thumbs" id="vThumbsBox" hidden aria-label="All pages">${C.pages.map(p => `<button type="button" data-n="${p.n}"><img src="${pageSrc(p.n)}" loading="lazy" alt="">${p.n}</button>`).join('')}</nav>
+    </section>`;
+  };
+  function mountVisor(n0) {
+    const N = C.pages.length, book = $('#vBook'), stage = $('#vStage'), range_ = $('#vRange'), sel = $('#vSec');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let single = false, sp = [1], busy = false;
+    const spreadOf = n => { n = Math.min(Math.max(+n || 1, 1), N); return single ? [n] : n === 1 ? [1] : n % 2 === 0 ? (n < N ? [n, n + 1] : [n]) : [n - 1, n]; };
+    const pg = n => n ? `<img src="${pageSrc(n)}" width="${PAGE_W}" height="${PAGE_H}" alt="Page ${n} of the book" draggable="false">` : '';
+    const slots = s => single ? [null, s[0]] : s[0] === 1 ? [null, 1] : [s[0], s[1] || null];
+    function paint(s) {
+      const [l, r] = slots(s);
+      book.innerHTML = `<div class="pg l" data-n="${l || ''}">${pg(l)}</div><div class="pg r" data-n="${r || ''}">${pg(r)}</div>`;
+      book.classList.toggle('cover', !single && s[0] === 1);
+    }
+    function ui() {
+      const a = sp[0], b = sp[sp.length - 1];
+      range_.value = a;
+      $('#vWhere').textContent = a === 1 ? `Cover · of ${N}` : `${a === b ? 'P. ' + a : `Pp. ${a}–${b}`} of ${N}`;
+      let o = sel.options[0]; [...sel.options].forEach(x => { if (+x.value <= b) o = x; }); sel.value = o.value;
+      const sec = (C.pages[b - 1].sec || C.pages[a - 1].sec);
+      $('#vLink').innerHTML = sec ? (sec[0] === 'tema' ? `<a href="#capitulo-${sec[1]}">Read it in English: ${esc(BY.tema[sec[1]].title)} →</a>` : `<a href="#juego-${sec[1]}">Go to the game: ${esc(BY.juego[sec[1]].title)} →</a>`) : '';
+      $('#vPrev').disabled = a <= 1; $('#vNext').disabled = b >= N;
+      $$('#vThumbsBox button').forEach(t => t.toggleAttribute('aria-current', sp.includes(+t.dataset.n)));
+      history.replaceState(null, '', '#visor-' + a);
+    }
+    function layout() {
+      single = stage.clientWidth < 760;
+      const pad = single ? 8 : 56, W = stage.clientWidth - pad * 2, H = stage.clientHeight - 16, r = PAGE_W / PAGE_H;
+      const pw = Math.max(120, Math.min(single ? W : W / 2, H * r));
+      book.style.setProperty('--pw', pw.toFixed(1) + 'px'); book.style.setProperty('--ph', (pw / r).toFixed(1) + 'px');
+      book.classList.toggle('single', single);
+      sp = spreadOf(sp[0]); paint(sp); ui();
+    }
+    function go(n, animate = true) {
+      if (busy) return;
+      const to = spreadOf(n); if (to[0] === sp[0]) return;
+      const dir = to[0] > sp[0] ? 1 : -1, from = sp; sp = to;
+      if (!animate || reduce) { paint(to); ui(); return; }
+      if (single) {
+        paint(to); const im = $('.pg.r', book); im.classList.add(dir > 0 ? 'in-r' : 'in-l'); ui(); return;
+      }
+      busy = true;
+      const [fl, fr] = slots(from), [tl, tr] = slots(to);
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf ' + (dir > 0 ? 'fwd' : 'back');
+      leaf.innerHTML = `<div class="face front">${pg(dir > 0 ? fr : fl)}</div><div class="face backf" hidden>${pg(dir > 0 ? tl : tr)}</div>`;
+      if (dir > 0) { $('.pg.r', book).innerHTML = pg(tr); } else { $('.pg.l', book).innerHTML = pg(tl); }
+      book.classList.toggle('cover', to[0] === 1);
+      book.appendChild(leaf);
+      // la hoja gira en dos mitades: al llegar al canto se muestra su reverso
+      const sg = dir > 0 ? -1 : 1, T = 360;
+      const done = () => { if (!leaf.isConnected) return; paint(to); busy = false; };
+      leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${90 * sg}deg)` }], { duration: T, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+        $('.front', leaf).hidden = true; $('.backf', leaf).hidden = false;
+        leaf.animate([{ transform: `rotateY(${90 * sg}deg)` }, { transform: `rotateY(${180 * sg}deg)` }], { duration: T, easing: 'ease-out', fill: 'forwards' }).onfinish = done;
+      };
+      setTimeout(done, T * 2 + 400);
+      ui();
+    }
+    const next = () => go(sp[sp.length - 1] + 1), prev = () => go(sp[0] === 2 || single ? sp[0] - 1 : sp[0] - 2);
+    $('#vNext').addEventListener('click', next); $('#vPrev').addEventListener('click', prev);
+    book.addEventListener('click', e => { const p = e.target.closest('.pg'); if (!p || single) return; p.classList.contains('r') ? next() : prev(); });
+    range_.addEventListener('input', () => go(+range_.value, false));
+    sel.addEventListener('change', () => go(+sel.value, false));
+    $('#vThumbs').addEventListener('click', e => { const box = $('#vThumbsBox'); box.hidden = !box.hidden; e.currentTarget.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+    $('#vThumbsBox').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.n, false); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    $('#vFull').addEventListener('click', () => { const v = $('#visor'); if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); });
+    $('#vZoom').addEventListener('click', () => {
+      const z = document.createElement('div'); z.className = 'v-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Enlarged page');
+      z.innerHTML = `<button type="button" aria-label="Close">×</button>${sp.map(pg).join('')}`;
+      const close = () => { z.remove(); document.removeEventListener('keydown', k); };
+      const k = ev => { if (ev.key === 'Escape') close(); };
+      z.addEventListener('click', ev => { if (ev.target === z || ev.target.tagName === 'BUTTON') close(); });
+      document.addEventListener('keydown', k); document.body.appendChild(z); $('button', z).focus();
+    });
+    let x0 = null;
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); });
+    const key = e => {
+      if (e.target.closest('input,textarea,select') || $('.v-zoom')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+      if (e.key === 'Home') go(1, false); if (e.key === 'End') go(N, false);
+    };
+    let t = null; const rs = () => { clearTimeout(t); t = setTimeout(layout, 120); };
+    document.addEventListener('keydown', key); window.addEventListener('resize', rs); document.addEventListener('fullscreenchange', rs);
+    onLeave(() => { document.removeEventListener('keydown', key); window.removeEventListener('resize', rs); document.removeEventListener('fullscreenchange', rs); if (document.fullscreenElement) document.exitFullscreen(); });
+    sp = [Math.min(Math.max(+n0 || 1, 1), N)];
+    layout();
+  }
+
+  V.notfound = () => `<section class="page"><div class="wrap narrow"><h1>Page not found</h1><p><a href="#inicio">Back to the home page</a></p></div></section>`;
+
+  // ---------------------------------------------------------------- router
+  // Rutas de los borradores anteriores redirigen a las nuevas.
+  const LEGACY = [
+    [/^(temas|leer)$/, () => 'pensar'], [/^tema-(.+)$/, m => 'capitulo-' + m[1]],
+    [/^(?:leer|pagina)-(\d+)$/, m => 'visor-' + m[1]],
+    [/^recursos$/, () => 'aprender'], [/^recursos\/imagenes$/, () => 'aprender/imagenes'],
+    [/^recursos\/lecturas(?:\/(.+))?$/, m => 'aprender' + (m[1] ? '/' + m[1] : '')], [/^recursos\/(.+)$/, m => 'aprender/' + m[1]]
+  ];
+  let leaving = [];
+  const onLeave = f => leaving.push(f);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if (!a) return;
+    const t = document.getElementById(a.dataset.go); if (!t) return;
+    e.preventDefault(); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  function route() {
+    let h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+    for (const [re, to] of LEGACY) { const m = h.match(re); if (m) { location.replace('#' + to(m)); return; } }
+    leaving.forEach(f => f()); leaving = [];
+    let html, nav = h.split(/[-/]/)[0], after = null, m;
+    if (h === 'inicio') { html = V.inicio(); after = mountInicio; }
+    else if (h === 'subsuelo') { html = V.subsuelo(); after = mountSubsuelo; nav = 'pensar'; }
+    else if (h === 'pensar') html = V.pensar();
+    else if ((m = h.match(/^capitulo-(.+)$/))) { html = V.capitulo(m[1]); nav = 'pensar'; }
+    else if (h === 'jugar') html = V.jugar();
+    else if ((m = h.match(/^juego-([^/]+)(?:\/(actividad|texto))?$/))) { html = V.juego(m[1], m[2]); nav = 'jugar'; if (BY.juego[m[1]]) after = () => mountJuego(BY.juego[m[1]], m[2]); }
+    else if (h === 'aprender/imagenes') html = V.imagenes();
+    else if ((m = h.match(/^aprender(?:\/(.+))?$/))) { html = V.aprender(m[1]); nav = 'aprender'; }
+    else if (h === 'libro') { html = V.libro(); after = () => $('#citeBtn').addEventListener('click', () => copy($('#cite').textContent)); }
+    else if ((m = h.match(/^visor-(\d+)$/)) || h === 'visor') { const n = m ? m[1] : 1; html = V.visor(); nav = 'libro'; after = () => mountVisor(n); }
+    else html = V.notfound();
+    main.innerHTML = html;
+    document.body.dataset.view = h.split(/[-/]/)[0];
+    $$('.modes a').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const t = $('h1', main); document.title = (t && h !== 'inicio' ? t.textContent + ' · ' : '') + 'Reclaiming Infrastructures';
+    window.scrollTo(0, 0);
+    if (after) after();
+  }
+
+  fetch('content.en.json').then(r => r.json()).then(data => {
+    C = data;
+    C.temas.forEach(t => BY.tema[t.id] = t);
+    C.juegos.forEach(j => BY.juego[j.id] = j);
+    C.images.forEach(i => BY.img[i.id] = i);
+    C.recursos.forEach(r => BY.rec[r.id] = r);
+    route(); window.addEventListener('hashchange', route);
+  }).catch(() => { main.innerHTML = '<div class="wrap" style="padding-block:4rem"><p>The content could not be loaded. If you opened the file directly, serve it with a web server (for example, <code>python3 -m http.server</code>).</p></div>'; });
+})();

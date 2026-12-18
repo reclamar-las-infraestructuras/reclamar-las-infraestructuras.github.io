@@ -55,6 +55,10 @@
     const next = dark ? 'light' : 'dark'; applyTheme(next); store.set('tema', next);
   });
 
+  // ---------------------------------------------------------------- idioma: el enlace ES/EN lleva a la misma sección en el otro idioma
+  const langBtn = $('#langBtn');
+  if (langBtn) langBtn.addEventListener('click', () => { langBtn.href = langBtn.getAttribute('href').split('#')[0] + location.hash; });
+
   // ---------------------------------------------------------------- visor de imágenes
   document.addEventListener('click', e => {
     const z = e.target.closest('[data-zoom]'); if (!z) return;
