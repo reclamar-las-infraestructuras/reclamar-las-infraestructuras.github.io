@@ -38,5 +38,14 @@
   </div>
 </footer>
 <script src="app.js"></script>
+<!-- GoatCounter: cuenta también cada sección (#pensar, #jugar…), porque la web navega por hash -->
+<script>
+  window.goatcounter = { path: function (p) { return p + location.hash; } };
+  window.addEventListener('hashchange', function () {
+    if (window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: location.pathname + location.search + location.hash });
+  });
+</script>
+<script data-goatcounter="https://acj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
