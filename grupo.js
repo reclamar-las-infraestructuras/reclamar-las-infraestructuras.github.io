@@ -119,8 +119,8 @@ window.RI_GRUPO = (h) => {
   };
 
   // ---------------------------------------------------------------- 1 en la calle. La puesta en común de las fotos
-  const comun = el => {
-    const c = T.luz.comun, S = store.get('comun', { v: {}, x: [] }), g = leer(), P = Array.from({ length: g.n }, (_, i) => nombre(g, i));
+  const comun = (el, P) => {
+    const c = T.luz.comun, S = store.get('comun', { v: {}, x: [] });
     const box = document.createElement('div'); box.className = 'comun'; el.append(box);
     const items = () => [...c.items, ...S.x], quien = k => (S.v[k] || []).filter(i => i < P.length);
     const draw = () => {

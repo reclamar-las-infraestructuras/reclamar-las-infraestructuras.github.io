@@ -760,8 +760,8 @@
         <div class="row no-print" style="margin-top:1.5rem">
           <button class="btn ghost" type="button" id="printBtn">Imprimir la ficha</button>
         </div>
-        ${tira('juego', j.id)}
         ${nextLink(`#juego-${j.id}/actividad`, 'Siguiente', 'Jugar aquí', j.part)}
+        ${tira('juego', j.id)}
       </div>
     </article>`;
   };
@@ -771,12 +771,14 @@
     <article class="game ${j.part}">
       ${gameHead(j, 'actividad')}
       <div class="wrap page-body">
-        ${pantalla(j)}
-        ${calle(j)}
+        ${salida(j)}
         <div class="narrow-head">
           <div class="row" style="margin-top:1.6rem"><button class="btn stamp" type="button" id="doneBtn" aria-pressed="${played()[j.id] ? 'true' : 'false'}">${doneLabel(played()[j.id])}</button><a class="ver-huella ui" id="verHuella" href="#inicio"${played()[j.id] ? '' : ' hidden'}>${T.ciudad.ver} →</a></div>
-          ${tira('juego', j.id)}
+        </div>
+        ${calentar(j)}
+        <div class="narrow-head">
           ${nextLink(`#juego-${j.id}/texto`, 'Siguiente', 'Leer el texto del libro', j.part)}
+          ${tira('juego', j.id)}
         </div>
       </div>
     </article>`;
@@ -797,8 +799,8 @@
           ${paras(j.after)}
           ${j.imgs.map(x => fig(x)).join('')}
         </div>
-        ${tira('juego', j.id)}
         ${next ? nextLink(`#juego-${next.id}`, `Juego ${next.num}`, esc(next.title), next.part) : nextLink('#aprender', 'Para terminar', 'Seguir aprendiendo', 'aprender')}
+        ${tira('juego', j.id)}
       </div>
     </article>`;
   };
@@ -811,7 +813,7 @@
         b.setAttribute('aria-pressed', String(v)); b.textContent = doneLabel(v); $('#verHuella').hidden = !v;
         if (v) toast(`Juego ${j.num} sellado en vuestro pasaporte`);
       };
-      mountPantalla(j, sellar); mountCalle(j);
+      mountSalida(j); mountCalentar(j);
       $('#doneBtn').addEventListener('click', () => sellar(!played()[j.id]));
     } else if (!sub) {
       $('#printBtn').addEventListener('click', () => window.print());
@@ -819,7 +821,7 @@
   }
 
   // ---------------------------------------------------------------- actividades
-  // Cada juego tiene dos partes: «En pantalla» (juegos.js) y «En la calle», las herramientas para jugar fuera (ACT).
+  // Cada juego es una salida a la calle (calle.js) con sus herramientas (ACT). Los juegos en pantalla (juegos.js y grupo.js) quedan para calentar.
   const JT = { 'sacar-a-la-luz': 'luz', hablar: 'hablar', complicidades: 'cancha', 'buscar-las-cosquillas': 'cosq', 'hacer-mapas': 'mapas', controversias: 'mesa', 'echar-a-volar': 'volar' };
   // Los juegos en pantalla se juegan en grupo (grupo.js); la versión en solitario queda para ensayar
   const modo = () => store.get('modo', 'grupo');
@@ -838,7 +840,7 @@
       <h2 id="jgT">${esc(t.t)}</h2><p class="jg-i">${esc(x.intro || t.intro)}</p>
       <div class="jg-como"><h3>${a.como}</h3><ol>${x.pasos.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`;
   }
-  function mountPantalla(j, sellar) {
+  function mountPantalla(j) {
     let clean = null;
     const box = $('#jgFin');
     const start = foco => {
@@ -847,13 +849,13 @@
       const og = $('#jgG'), eg = og.cloneNode(false); og.replaceWith(eg);
       const base = { $, $$, esc, store, T, reduce, copy }, h = {
         ...base,
-        refresh: () => { const d = $('.calle'); if (d && d.open) mountHerramienta(j); },
+        refresh: () => { if ($('#act')) mountHerramienta(j); },
         fin: (txt, quiet) => {
-          box.innerHTML = `<h3 class="hand">${T.act.pasado}</h3><p>${esc(txt)}</p><div class="row">${$('.calle') ? `<button class="btn small" type="button" data-calle>${T.act.grupo.aLaCalle}</button>` : ''}<button class="btn ghost small" type="button" data-otra>${T.act.otra}</button></div>`;
+          box.innerHTML = `<h3 class="hand">${T.act.pasado}</h3><p>${esc(txt)}</p><div class="row"><button class="btn small" type="button" data-calle>${T.act.grupo.aLaCalle}</button><button class="btn ghost small" type="button" data-otra>${T.act.otra}</button></div>`;
           box.hidden = false; $('[data-otra]', box).addEventListener('click', () => { start(); $('.jg').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
-          const c = $('[data-calle]', box); if (c) c.addEventListener('click', () => { const d = $('.calle'); d.open = true; d.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); $('summary', d).focus({ preventScroll: true }); });
+          $('[data-calle]', box).addEventListener('click', () => { const d = $('#saT'); d.tabIndex = -1; d.focus({ preventScroll: true }); $('.sa').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
           if (quiet) return;
-          sellar(true); setTimeout(() => { if (box.isConnected) box.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'nearest' }); }, reduce() ? 0 : 900);
+          setTimeout(() => { if (box.isConnected) box.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'nearest' }); }, reduce() ? 0 : 900);
         }
       };
       if (modo() === 'grupo') {
@@ -866,16 +868,27 @@
     $('#jgH').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== modo()) { store.set('modo', b.dataset.m); start(true); } });
     start();
   }
-  function calle(j) {
-    const c = T.act.calleT[j.id]; if (!c) return '';
-    return `<details class="calle ${j.part}"><summary><span class="jg-k ui"><b>${T.act.calle}</b></span><span class="calle-t">${esc(c[0])}</span><span class="calle-p">${esc(c[1])}</span></summary><div id="calleBox"></div></details>`;
+  const H = () => ({ $, $$, esc, store, T, reduce });
+  // La herramienta de cada juego va en el momento en que hace falta: durante el paseo o al ponerlo en común
+  const EN_CALLE = { 'sacar-a-la-luz': 1, complicidades: 1, 'buscar-las-cosquillas': 1 };
+  function salida(j) {
+    const c = T.act.calleT[j.id], caja = `<details class="calle ${j.part}"><summary><span class="calle-t">${esc(c[0])}</span><span class="calle-p">${esc(c[1])}</span></summary><div id="calleBox"></div></details>`;
+    if (j.id === 'echar-a-volar') return window.RI_CALLE(H()).html(j, { antes: caja });
+    return window.RI_CALLE(H()).html(j, EN_CALLE[j.id] ? { calle: caja, comun: j.id === 'sacar-a-la-luz' ? `<details class="calle ${j.part}"><summary><span class="calle-t">${T.luz.comun.t}</span><span class="calle-p">${esc(T.luz.comun.p)}</span></summary><div id="comunBox"></div></details>` : '' } : { comun: caja });
   }
+  const calentar = j => `<details class="calle caldo ${j.part}"><summary><span class="calle-t">${T.salida.ui.calentar}</span><span class="calle-p">${esc(put(T.salida.ui.calentarP, { t: T[JT[j.id]].t }))}</span></summary><div class="caldo-b"></div></details>`;
   function mountHerramienta(j) {
     const el = document.createElement('div'); el.className = 'activity'; el.id = 'act'; $('#calleBox').replaceChildren(el);
-    if (j.id === 'buscar-las-cosquillas') window.RI_JUEGOS({ $, $$, esc, store, T, reduce }).preguntas(el); else ACT[j.activity](el, j);
-    if (j.id === 'sacar-a-la-luz') window.RI_GRUPO({ $, $$, esc, store, T, reduce }).comun(el);
+    if (j.id === 'buscar-las-cosquillas') window.RI_JUEGOS(H()).preguntas(el); else ACT[j.activity](el, j);
   }
-  const mountCalle = j => { const d = $('.calle'); if (d) d.addEventListener('toggle', () => { if (d.open && !$('#act')) mountHerramienta(j); }); };
+  function mountSalida(j) {
+    const c = $('#comunBox');
+    window.RI_CALLE(H()).mount($('.sa'), j, P => { if (c) { c.replaceChildren(); window.RI_GRUPO(H()).comun(c, P); } });
+    const d = $('.sa .calle'); d.addEventListener('toggle', () => { if (d.open && !$('#act')) mountHerramienta(j); });
+  }
+  function mountCalentar(j) {
+    const d = $('.caldo'); d.addEventListener('toggle', () => { if (d.open && !$('.jg')) { $('.caldo-b').innerHTML = pantalla(j); mountPantalla(j); } });
+  }
   const ACT = {};
 
   // 1. Sacar a la luz: bingo de infraestructuras + etiquetar el grabado de Broadway
@@ -1168,6 +1181,41 @@
     });
     draw();
   };
+
+  // 7. Echar a volar: generador de «Cómo reclamar…»
+  ACT.volar = (el) => {
+    const INF = ['la red de bibliotecas públicas', 'los colegios', 'el polideportivo', 'el mercado de abastos', 'la plaza del barrio', 'el centro de salud', 'el río', 'la wifi pública', 'la parada del autobús', 'el solar abandonado', 'el centro de mayores', 'la red de agua', 'los patios escolares', 'la radio', 'el huerto urbano', 'los bancos de la calle'];
+    const CON = ['Salid a fotografiar todas las infraestructuras escondidas que sostienen {x}. ¿Cuáles nadie había visto?', '¿Bajo qué licencia están los planos, los horarios y los datos de {x}? ¿Se pueden consultar, copiar y modificar?', 'Inventad un lenguaje para hablar con {x}: ¿con fotos, con un mapa sonoro, con un fanzine?', '¿Qué apaños y cacharreos hacen ya las vecinas para que {x} funcione mejor? Documentad uno.'];
+    const DESDE = ['Pasad una tarde en {x} y anotad las complicidades: guiños, turnos y reglas no escritas que permiten compartirlo.', 'Buscadle las cosquillas a {x}: ¿qué dato, cruzado con otro, haría chirriar su funcionamiento?', 'Haced un mapa de {x} que hoy no existe: de sus usos, de sus ausencias, de sus alegrías.', '¿Quién cuida de {x} sin que nadie se lo pida? ¿Cómo se podría reconocer ese cuidado?'];
+    const COMO = ['¡Mutantes! ¿Y si el barrio entero fuera {x}?', 'Sentad a la mesa a {x} con {y}. ¿Qué podrían hacer juntos?', 'Mudad el problema de sitio: ¿qué pasaría si {x} saliera a la calle?', 'Diseñad una infraestructura para hacernos cargo de {x}: ¿quién se junta, dónde, con qué datos?'];
+    const S = store.get('volar', { x: INF[0], a: 0, b: 0, c: 0, y: INF[1] });
+    el.innerHTML = `
+      <h3>Cómo reclamar…</h3>
+      <p class="help">La guía termina con dos sugerencias, las bibliotecas y los colegios, y deja la tercera abierta. Elegid (o escribid) una infraestructura de vuestro barrio y tirad los dados: saldrá un reto para pensar <em>con</em>, otro para pensar <em>desde</em> y otro para pensar <em>como</em> ella.</p>
+      <div class="row"><label for="vx">Cómo reclamar</label><input type="text" id="vx" list="vlist" style="width:auto;flex:1;min-width:14rem"><datalist id="vlist">${INF.map(i => `<option value="${esc(i)}">`).join('')}</datalist><button class="btn" type="button" id="roll">🎲 Tirar los dados</button></div>
+      <div class="dice" id="dice"></div>
+      <div class="row" style="margin-top:1rem"><button class="btn ghost small" type="button" id="vprint">Imprimir estos retos</button><button class="btn ghost small" type="button" id="vcopy">Copiar</button></div>
+      <h3 style="margin-top:2rem">Para no olvidar</h3>
+      <ul>${C.juegos[6].sub[2].list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const fill = s => s.replace('{x}', S.x).replace('{y}', S.y);
+    const txt = () => `Cómo reclamar ${S.x}\n\nPensar con: ${fill(CON[S.a])}\nPensar desde: ${fill(DESDE[S.b])}\nPensar como: ${fill(COMO[S.c])}\n`;
+    const draw = () => {
+      $('#vx', el).value = S.x;
+      $('#dice', el).innerHTML = `<div><h4>I. Pensar con</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Pensar desde</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Pensar como</h4><p>${esc(fill(COMO[S.c]))}</p></div>`;
+      store.set('volar', S);
+    };
+    const rnd = n => Math.floor(Math.random() * n);
+    $('#roll', el).addEventListener('click', () => { S.a = rnd(CON.length); S.b = rnd(DESDE.length); S.c = rnd(COMO.length); do { S.y = INF[rnd(INF.length)]; } while (S.y === S.x); draw(); });
+    $('#vx', el).addEventListener('input', e => { S.x = e.target.value || '…'; $('#dice', el) && draw(); $('#vx', el).value = e.target.value; });
+    $('#vcopy', el).addEventListener('click', () => copy(txt()));
+    $('#vprint', el).addEventListener('click', () => {
+      const w = window.open('', '_blank'); if (!w) { toast('Permite las ventanas emergentes para imprimir'); return; }
+      w.document.write(`<!doctype html><meta charset="utf-8"><title>Cómo reclamar ${esc(S.x)}</title><body style="font-family:Georgia,serif;max-width:40rem;margin:2rem auto;line-height:1.5"><h1 style="font-family:Impact,sans-serif;text-transform:uppercase">Cómo reclamar ${esc(S.x)}</h1>${['I. Pensar con', 'II. Pensar desde', 'III. Pensar como'].map((h, k) => `<h2 style="font-family:Impact,sans-serif;color:#b5242a;text-transform:uppercase">${h}</h2><p>${esc(fill([CON[S.a], DESDE[S.b], COMO[S.c]][k]))}</p>${'<div style="border-bottom:1px solid #999;height:1cm"></div>'.repeat(4)}`).join('')}<p style="font-size:.8rem;color:#666">Reclamar las infraestructuras · La Aventura de Aprender</p></body>`);
+      w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+    });
+    draw();
+  };
+
 
   // ---------------------------------------------------------------- aprender: lecturas, referencias y recursos
   const KIND1 = { texto: 'Texto', visual: 'Imagen', herramienta: 'Herramienta', proyecto: 'Proyecto', guia: 'Guía', dato: 'Datos' };

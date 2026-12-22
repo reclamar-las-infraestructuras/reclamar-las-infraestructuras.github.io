@@ -43,8 +43,9 @@
     "cita": ["«", "»"],
     "pantalla": "En pantalla", "calle": "En la calle", "como": "Cómo se juega", "tiempo": "Unos {n} minutos", "pasado": "¿Qué ha pasado aquí?", "otra": "Jugar otra vez",
     "calleT": {
-      "sacar-a-la-luz": ["El bingo del barrio", "Un cartón para llevar en el móvil durante el paseo y un grabado para marcar a vuestro aire."],
-      "hablar": ["Escribid vuestra propia ficha abierta", "Rellenad el formulario con un apaño de vuestro barrio y saldrá un README listo para publicar, con la licencia que habéis elegido arriba."],
+      "echar-a-volar": ["Tres dados para salir", "Elegid un sitio de vuestro barrio y tirad: saldrá un reto para pensar con él, otro desde él y otro como él."],
+   "sacar-a-la-luz": ["El bingo del barrio", "Un cartón para tachar durante el paseo y un grabado de 1885 para entrenar la mirada."],
+      "hablar": ["Escribid vuestra propia ficha abierta", "Rellenad el formulario con un apaño de vuestro barrio y saldrá un README listo para publicar, con la licencia que elijáis."],
       "complicidades": ["El cronómetro de las ocho regiones", "La herramienta para ir de verdad a una cancha y medir cuánto tiempo pasa cada equipo en cada zona."],
       "buscar-las-cosquillas": ["Cuatro preguntas para vuestra ciudad", "Elegid una infraestructura real y averiguad cuánto se deja preguntar."],
       "hacer-mapas": ["El mapa de vuestro barrio", "Un mapa de verdad para marcar problemas, sueños y alegrías, y juntarlo con los del resto del grupo."],
@@ -73,11 +74,11 @@
         "toldo": "A la derecha, sobre los escaparates.",
         "sombrilla": "A la izquierda del centro, encima del ómnibus."
       },
-      "fin": "Nadie podía encontrarlas a solas: una persona sabía y la otra miraba. Lo mismo pasa en la calle, donde cada cual ve unas infraestructuras y se le escapan otras. Ahora dad una vuelta por el barrio por separado, haced fotos y juntadlas después: abajo tenéis el cartón y la puesta en común."
+      "fin": "Nadie podía encontrarlas a solas: una persona sabía y la otra miraba. Lo mismo pasa en la calle, donde cada cual ve unas infraestructuras y se le escapan otras. Ahora dad una vuelta por el barrio por separado, haced fotos y juntadlas después: más arriba tenéis la salida preparada, paso a paso."
     },
     "comun": {
-      "t": "La puesta en común",
-      "p": "Al volver del paseo, sentaos a ver las fotos de todo el grupo. Marcad quién ha fotografiado cada cosa.",
+      "t": "¿Quién ha visto qué?",
+      "p": "Una lista para marcar quién ha encontrado cada cosa y ver qué se le escapó a cada cual.",
       "items": [
         "Alcantarilla",
         "Farola",
@@ -266,7 +267,7 @@
       "otras": "El resto: ¿de qué lugar habla? Marcadlo en el plano.",
       "mal": "No es ahí. Pedid otra pista.",
       "tramo": "Ahora, una calle tranquila del colegio al parque. {p} pone el siguiente tramo.",
-      "fin": "Ahora os toca con vuestras propias quejas: abajo tenéis un mapa de verdad para juntarlas."
+      "fin": "Ahora os toca con vuestras propias quejas: más arriba tenéis la salida preparada y un mapa de verdad para juntarlas."
     },
     "t": "Siete quejas y un plano", "min": 5,
     "intro": "Siete vecinas y vecinos tienen, cada cual, su problema. Contados uno a uno parecen asuntos particulares. ¿Y si los ponemos en el mismo plano?",
@@ -564,5 +565,503 @@
       "cerrado": "DATOS CERRADOS",
       "que": "¿Qué hay aquí abajo?"
     }
+  },
+  "salida": {
+   "ui": {
+    "calle": "En la calle",
+    "llevad": "Llevad:",
+    "fases": {
+     "antes": "Antes de salir",
+     "calle": "En la calle",
+     "comun": "La puesta en común"
+    },
+    "tareas": "Quién hace qué",
+    "rotar": "Repartir de otra manera",
+    "faltan": "Si sois menos que tareas, que cada cual haga dos o dejad alguna para otro día.",
+    "cuaderno": "El cuaderno de campo",
+    "imprimir": "Imprimir la hoja",
+    "sinImpresora": "¿No tenéis impresora? Copiad la hoja a mano en un cuaderno. Funciona igual de bien.",
+    "hojaA": "Hoja del cuaderno de campo",
+    "hojaT": "Cuaderno de campo · Juego {n}",
+    "hojaQ": [
+     "Quién",
+     "Dónde",
+     "Cuándo"
+    ],
+    "permiso": "Si en una foto se reconoce a alguien, pedidle permiso antes de hacerla. Con menores, preguntad también a su familia o dibujad en vez de fotografiar.",
+    "hablad": "Para hablarlo en grupo",
+    "volver": "Preparar la salida",
+    "calentar": "Para calentar antes de salir, o si llueve",
+    "calentarP": "Un juego de mesa en la pantalla: «{t}». Es opcional.",
+    "mural": {
+     "t": "El mural del grupo",
+     "subir": "Añadir fotos y dibujos",
+     "pase": "Verlas juntas, una a una",
+     "vaciar": "Vaciar el mural",
+     "seguro": "¿Seguro? Pulsa otra vez para borrarlas",
+     "priv": "Las imágenes no se suben a ningún sitio: se quedan en este navegador. Para reunir las de varios móviles, enviadlas al dispositivo que vayáis a mirar en grupo y añadidlas desde ahí.",
+     "ver": "Imagen {n}",
+     "que": "¿Qué es?",
+     "quien": "¿De quién es?",
+     "quitar": "Quitar la imagen {n}",
+     "antes": "Anterior",
+     "sig": "Siguiente",
+     "cerrar": "Cerrar",
+     "cargando": "Preparando las imágenes…",
+     "mal": "No se han podido abrir {n} imágenes. Probad con JPG o PNG."
+    }
+   },
+   "sacar-a-la-luz": {
+    "t": "La vuelta al barrio",
+    "tiempo": "Una tarde",
+    "gente": "Cuantas más miradas, mejor",
+    "intro": "Salid cada cual por vuestra cuenta a fotografiar y dibujar las infraestructuras del barrio. Al volver, poned las fotos sobre la mesa y descubrid qué ha visto cada persona que a las demás se les escapó.",
+    "llevad": [
+     "Una cámara o un móvil",
+     "Un cuaderno",
+     "Un lápiz"
+    ],
+    "antes": [
+     "Acordad por qué zona vais a caminar, cuánto rato y dónde os volvéis a encontrar.",
+     "Repartíos las miradas: cada persona sale atenta a una cosa distinta."
+    ],
+    "tareas": [
+     [
+      "Mirar al suelo",
+      "Tapas, rejillas, bordillos, rampas, resaltos."
+     ],
+     [
+      "Mirar hacia arriba",
+      "Farolas, cables, antenas, canalones, toldos."
+     ],
+     [
+      "Lo de nadie y lo de cualquiera",
+      "Tendederos, terrazas, cubos, bancos, aparcamientos."
+     ],
+     [
+      "Los apaños",
+      "Lo que alguien ha arreglado con lo que tenía a mano."
+     ],
+     [
+      "Lo que falla",
+      "Lo roto, lo que gotea, lo que ya no está."
+     ],
+     [
+      "Lo que alguien cuida",
+      "Alcorques con plantas, sillas en la acera, notas en un portal."
+     ]
+    ],
+    "cuaderno": "Cuatro hallazgos dibujados a mano. Dibujar obliga a mirar más despacio que una foto.",
+    "hoja": [
+     "Dibújalo",
+     "Qué es:",
+     "Dónde está:",
+     "Quién lo cuida:"
+    ],
+    "calle": [
+     "Caminad por separado. Fotografiad todas las infraestructuras con las que os topéis, grandes o humildes.",
+     "Elegid cuatro y dibujadlas en el cuaderno, de pie, delante de ellas.",
+     "Quedaos cinco minutos junto a una y apuntad quién la usa y si alguien se da cuenta de que existe."
+    ],
+    "comun": [
+     "Sentaos en grupo y extended los dibujos sobre la mesa. Añadid las fotos al mural y pasadlas una a una.",
+     "Haced dos montones: lo que ha visto casi todo el grupo y lo que solo ha visto una persona.",
+     "Quien trae algo que nadie más vio cuenta dónde estaba y por qué se fijó."
+    ],
+    "mural": "Reunid las fotos del paseo y las de los dibujos del cuaderno.",
+    "preguntas": [
+     "¿Quién más ha visto esto?",
+     "¿Es público, es privado o ninguna de las dos cosas?",
+     "¿Qué pasaría mañana si no estuviera?",
+     "¿Quién lo cuida?"
+    ]
+   },
+   "hablar": {
+    "t": "Un apaño contado a muchas manos",
+    "tiempo": "Una tarde",
+    "gente": "De 3 personas en adelante",
+    "intro": "Buscad en la calle un apaño ingenioso y aprended a contarlo: uno lo dibuja, otra lo mide, alguien pregunta a quien lo hizo. Si otra persona puede volver a construirlo con vuestra explicación, lo habéis abierto.",
+    "llevad": [
+     "Un cuaderno",
+     "Un metro",
+     "Una cámara",
+     "Una grabadora o un móvil"
+    ],
+    "antes": [
+     "Pensad qué clase de apaño buscáis: una sombrilla apuntalada, un banco remendado, un cierre casero.",
+     "Repartíos los lenguajes. Cada persona va a contar el mismo objeto de una manera distinta."
+    ],
+    "tareas": [
+     [
+      "Quien dibuja",
+      "El objeto entero y cada pieza por separado, con flechas."
+     ],
+     [
+      "Quien mide",
+      "Tamaños, materiales, nudos, tornillos."
+     ],
+     [
+      "Quien fotografía",
+      "De lejos, de cerca y mientras se usa."
+     ],
+     [
+      "Quien pregunta",
+      "Quién lo hizo, cuándo y qué problema resolvía."
+     ],
+     [
+      "Quien escucha",
+      "Los sonidos: cómo cruje, golpea o encaja."
+     ]
+    ],
+    "cuaderno": "Una hoja para desmontar el apaño sobre el papel.",
+    "hoja": [
+     "Dibuja el apaño, con flechas que señalen cada pieza",
+     "De qué está hecho",
+     "Cómo funciona",
+     "Quién lo hizo y qué problema resolvía"
+    ],
+    "calle": [
+     "Dad una vuelta hasta encontrar un apaño que os sorprenda. Cuanto más modesto, mejor.",
+     "Hablad con quien lo hizo o lo usa y pedidle permiso para contarlo.",
+     "Trabajad a la vez y en silencio, cada persona en su lenguaje, sin mirar lo que hacen las demás."
+    ],
+    "comun": [
+     "Juntad dibujos, medidas, fotos y voces. ¿Qué cuenta cada lenguaje que los otros no cuentan?",
+     "Haced la prueba: dad la explicación a alguien que no haya visto el objeto y pedidle que lo dibuje o lo construya con cartón y cuerda.",
+     "Corregid lo que no se haya entendido, elegid una licencia libre y publicadlo."
+    ],
+    "mural": "Reunid las fotos, los dibujos y la maqueta de cartón.",
+    "preguntas": [
+     "¿Se entiende sin que lo expliquéis de viva voz?",
+     "¿Qué cuenta el dibujo que no cuenta la foto?",
+     "¿Quién más podría usar este apaño?",
+     "¿A quién hay que citar?"
+    ]
+   },
+   "complicidades": {
+    "t": "Siete minutos en la cancha",
+    "tiempo": "Una hora larga",
+    "gente": "Mejor siete personas o más",
+    "intro": "Id a la cancha de un parque cuando más gente haya jugando. ¿Cómo se las apañan varios equipos para compartir la misma pista a la vez? Vais a averiguarlo con lápiz, reloj y cámara.",
+    "llevad": [
+     "Un cuaderno por persona",
+     "Lápices de colores",
+     "Un cronómetro",
+     "Una cámara"
+    ],
+    "antes": [
+     "Buscad una cancha pública y averiguad a qué hora está más llena.",
+     "Repartíos las tareas. Cada persona observa una sola cosa durante siete minutos."
+    ],
+    "tareas": [
+     [
+      "Quien sigue a un jugador",
+      "Traza en el cuaderno su recorrido, sin levantar el lápiz."
+     ],
+     [
+      "Quien sigue a otra jugadora",
+      "Lo mismo, con otra persona del mismo equipo."
+     ],
+     [
+      "Quien sigue a un tercero",
+      "Lo mismo, con alguien más del mismo equipo."
+     ],
+     [
+      "Quien lleva el tiempo",
+      "Cuánto rato juega el equipo en cada una de las ocho regiones."
+     ],
+     [
+      "Quien mira los gestos",
+      "Fotos o dibujos de quien no tiene el balón: cómo avisa, cómo busca el hueco."
+     ],
+     [
+      "Quien mira los bordes",
+      "Quién espera, quién entra, cómo se pide sitio."
+     ],
+     [
+      "Quien da la salida",
+      "Avisa del comienzo y del final, y apunta lo que ocurre entre medias."
+     ]
+    ],
+    "cuaderno": "Dos canchas vacías: una para el recorrido y otra para contar el tiempo con rayitas.",
+    "hoja": [
+     "El recorrido de una sola persona, sin levantar el lápiz",
+     "El tiempo: cada diez segundos, una raya donde esté el equipo",
+     "Gestos y señales que he visto"
+    ],
+    "calle": [
+     "Sentaos en un lateral y elegid un equipo. Presentaos y contad lo que hacéis.",
+     "Primera sesión, siete minutos: cada persona a su tarea, sin hablar.",
+     "Repetid con otro equipo, hasta cuatro veces si tenéis tiempo. Usad un color distinto para cada uno."
+    ],
+    "nota": "En las canchas suele haber menores: no les hagáis fotos sin permiso suyo y de su familia. Dibujar los gestos funciona igual de bien.",
+    "comun": [
+     "Superponed los dibujos del recorrido contra el cristal de una ventana. Aparecerá la telaraña de cada equipo.",
+     "Comparad los tiempos: ¿qué regiones se llenan, cuáles quedan vacías y dónde se mezclan los equipos?",
+     "Imitad con el cuerpo los gestos que habéis recogido. El resto adivina qué querían decir."
+    ],
+    "mural": "Reunid las fotos de los dibujos superpuestos y las de los gestos.",
+    "preguntas": [
+     "¿Cómo se avisa de que hay un hueco?",
+     "¿Qué norma cumple todo el mundo sin que nadie la haya escrito?",
+     "¿Qué pasa cuando dos partidos se cruzan?",
+     "¿Dónde más habéis visto esta complicidad: un mercado, una rotonda, un andén?"
+    ]
+   },
+   "buscar-las-cosquillas": {
+    "t": "Puerta a puerta, como Carmen",
+    "tiempo": "Varios días",
+    "gente": "De 3 personas en adelante",
+    "intro": "Elegid algo que falla una y otra vez en vuestro barrio y que parece mala suerte. Preguntad a quien le pasa, buscad pistas en la calle y cruzad lo que encontréis hasta que el mapa hable.",
+    "llevad": [
+     "Un cuaderno",
+     "Un plano del barrio en papel",
+     "Papel vegetal o de cocina",
+     "Rotuladores"
+    ],
+    "antes": [
+     "Elegid un problema que se repita: inundaciones, apagones, malos olores, autobuses que no llegan.",
+     "Conseguid un plano grande del barrio y repartíos las pesquisas."
+    ],
+    "tareas": [
+     [
+      "Quien pregunta",
+      "Habla con vecinas, porteros y comercios: dónde, cuándo y cuántas veces."
+     ],
+     [
+      "Quien busca pistas",
+      "Tapas de registro, fechas, humedades, remiendos en el asfalto."
+     ],
+     [
+      "Quien va al archivo",
+      "Planos antiguos, prensa y fotos viejas en la biblioteca del barrio."
+     ],
+     [
+      "Quien pide datos",
+      "Escribe a la empresa o al ayuntamiento y apunta qué contestan."
+     ],
+     [
+      "Quien mira el cielo",
+      "Las fechas de lluvia, calor o viento que coinciden."
+     ]
+    ],
+    "cuaderno": "Una tabla para apuntar cada caso y un trozo de plano para situarlo.",
+    "hoja": [
+     "Dónde",
+     "Cuándo",
+     "Cuántas veces",
+     "Qué pasó",
+     "Pistas que he visto, dibujadas en el plano",
+     "¿Qué tienen en común?"
+    ],
+    "calle": [
+     "Preguntad puerta a puerta o en la plaza. Empezad por contar vuestro caso: es más fácil que os cuenten el suyo.",
+     "Recorred las calles afectadas y fotografiad o dibujad las pistas que haya a la vista.",
+     "Apuntad también las negativas: un dato que no os dan también es un dato."
+    ],
+    "nota": "No apuntéis nombres ni números de portal sin permiso. Para el mapa basta con la manzana.",
+    "comun": [
+     "Extended el plano y marcad en una hoja de papel vegetal los casos que os han contado.",
+     "Haced otra hoja para cada tipo de pista: tuberías viejas, cauces, obras, lluvia. Ponedlas unas encima de otras.",
+     "¿Dónde coinciden? Invitad a quienes os contaron su caso a ver el mapa y decidid a quién se lo vais a llevar."
+    ],
+    "mural": "Reunid las pistas fotografiadas y el plano con sus capas.",
+    "preguntas": [
+     "¿Qué coincide en los mismos sitios?",
+     "¿Qué dato nos falta y quién lo tiene?",
+     "¿A quién más le pasa y aún no lo sabe?",
+     "¿A quién le llevamos este mapa?"
+    ]
+   },
+   "hacer-mapas": {
+    "t": "El barrio dibujado de memoria",
+    "tiempo": "Una mañana",
+    "gente": "De 3 personas en adelante",
+    "intro": "Dibujad cada cual vuestro barrio sin mirar ningún mapa y salid después a comprobarlo. Con todos los dibujos haréis uno solo, enorme, en el que quepan los problemas y las alegrías de todo el grupo.",
+    "llevad": [
+     "Una hoja y un lápiz por persona",
+     "Rotuladores y pegatinas de colores",
+     "Lana o cuerda",
+     "Un pliego grande de papel"
+    ],
+    "antes": [
+     "Elegid qué queréis poner en el mapa: miedos, sombras, bancos, ruidos, sitios donde os sentís bien.",
+     "Dibujad en diez minutos, sin mirar el móvil, el barrio que recordáis. No tiene que parecerse a nada."
+    ],
+    "tareas": [
+     [
+      "Quien guía",
+      "Lleva al grupo por el recorrido de su dibujo."
+     ],
+     [
+      "Quien pregunta",
+      "Pide a la gente que señale en el dibujo su lugar favorito y el que evita."
+     ],
+     [
+      "Quien recoge",
+      "Una hoja, un folleto, un color, un sonido de cada sitio."
+     ],
+     [
+      "Quien dibuja",
+      "Añade al papel lo que no recordaba nadie."
+     ],
+     [
+      "Quien cuenta pasos",
+      "Mide distancias, tiempos de cruce, bancos entre un sitio y otro."
+     ]
+    ],
+    "cuaderno": "Vuestro barrio de memoria y una leyenda para inventar símbolos.",
+    "hoja": [
+     "Mi barrio, de memoria y sin mirar ningún mapa",
+     "Mis símbolos: dibújalos y di qué significan"
+    ],
+    "calle": [
+     "Intercambiad los dibujos e intentad orientaros con el de otra persona.",
+     "Marcad sobre la marcha lo que falta, lo que sobra y lo que ha cambiado de sitio.",
+     "Pedid a tres personas que pasen por allí que añadan algo al dibujo."
+    ],
+    "comun": [
+     "Extended el pliego en el suelo y pasad a él todos los dibujos. Si un sitio aparece en varios, dibujadlo más grande.",
+     "Pegad una pegatina por cada problema y otra de distinto color por cada alegría. Unid con lana lo que tenga que ver.",
+     "Mirad el conjunto desde lejos, subidos a una silla. Ponedle título y colgadlo donde lo vea más gente."
+    ],
+    "mural": "Fotografiad los dibujos de cada persona y el mapa grande.",
+    "preguntas": [
+     "¿Qué lugar aparece en todos los dibujos?",
+     "¿Qué hay entre dos sitios que nadie ha sabido dibujar?",
+     "¿Qué problemas parecían de una sola persona y son de muchas?",
+     "¿Quién debería añadir algo a este mapa?"
+    ]
+   },
+   "controversias": {
+    "t": "Una mesa en la plaza",
+    "tiempo": "Dos tardes",
+    "gente": "De 5 personas en adelante",
+    "intro": "Elegid una discusión que divida al barrio y salid a escuchar todas sus voces: las de las personas y también las de los aparatos, las normas y los lugares. Después, sentadlas a la misma mesa.",
+    "llevad": [
+     "Un cuaderno",
+     "Cartulinas",
+     "Un ovillo de lana",
+     "Una mesa, si puede ser al aire libre"
+    ],
+    "antes": [
+     "Elegid una controversia que se pueda visitar: una obra, un carril bici, el ruido de una terraza, el aire de una avenida.",
+     "Haced la lista de quién y qué interviene en ella, y repartíos a quién va a escuchar cada persona."
+    ],
+    "tareas": [
+     [
+      "Quien va con la gente a favor",
+      "Escucha sus razones sin discutirlas."
+     ],
+     [
+      "Quien va con la gente en contra",
+      "Escucha sus razones sin discutirlas."
+     ],
+     [
+      "Quien visita el aparato",
+      "El sensor, el semáforo, la máquina: qué mide y qué no."
+     ],
+     [
+      "Quien lee la norma",
+      "Qué dice, quién la escribió y a quién se le olvidó mencionar."
+     ],
+     [
+      "Quien se queda en el lugar",
+      "Una hora sentada allí, apuntando lo que ocurre."
+     ],
+     [
+      "Quien busca a quien falta",
+      "Las voces a las que nadie ha preguntado: criaturas, árboles, turnos de noche."
+     ]
+    ],
+    "cuaderno": "Un cartel de mesa que se dobla y se pone en pie, con sus argumentos por detrás.",
+    "hoja": [
+     "Se sienta a la mesa",
+     "doblar por aquí",
+     "Qué me importa",
+     "Qué dato traigo",
+     "Con quién choco"
+    ],
+    "calle": [
+     "Visitad a quien os ha tocado y escuchad más de lo que habláis. Apuntad una frase suya, tal cual.",
+     "Si es una cosa o una norma, buscad dónde se la puede ver y qué efectos tiene en la calle.",
+     "Traed una prueba: un dato, una foto, un ruido, un objeto."
+    ],
+    "comun": [
+     "Poned la mesa y colocad los carteles. Cada persona habla en nombre de quien ha visitado.",
+     "Al hablar, pasad el ovillo a quien os lleve la contraria o dependa de vosotros. No soltéis nunca la lana.",
+     "Que alguien se levante y suelte su hilo: ¿qué se afloja? Dibujad la telaraña antes de deshacerla."
+    ],
+    "mural": "Reunid las pruebas, los carteles y la telaraña vista desde arriba.",
+    "preguntas": [
+     "¿Quién ha recibido más hilos?",
+     "¿A quién nadie le ha pasado el ovillo?",
+     "¿Sobre qué discutíamos al empezar y sobre qué discutimos ahora?",
+     "¿Qué habría que inventar para que esta mesa siga puesta?"
+    ]
+   },
+   "echar-a-volar": {
+    "t": "Reclamar un sitio de verdad",
+    "tiempo": "Una tarde",
+    "gente": "De 2 personas en adelante",
+    "intro": "Id a una biblioteca, un colegio, un mercado o el sitio que queráis reclamar. Pasad un rato allí, dibujad lo que es y lo que podría ser, y colgad vuestra propuesta donde alguien pueda contestarla.",
+    "llevad": [
+     "Un cuaderno",
+     "Lápices de colores",
+     "Papel vegetal",
+     "Cinta adhesiva"
+    ],
+    "antes": [
+     "Elegid qué queréis reclamar. Si dudáis, los dados de aquí abajo os darán tres retos.",
+     "Repartíos las maneras de pensar: con, desde y como."
+    ],
+    "tareas": [
+     [
+      "Pensar con",
+      "Dibuja todo lo que sostiene el sitio y nadie mira."
+     ],
+     [
+      "Pensar desde",
+      "Habla con quien lo usa y con quien lo cuida: ¿qué reglas no están escritas?"
+     ],
+     [
+      "Pensar como",
+      "Imagina que el barrio entero fuera ese sitio. ¿Qué cambiaría?"
+     ],
+     [
+      "Quien dibuja",
+      "El sitio, tal como es hoy, desde un punto fijo."
+     ],
+     [
+      "Quien pregunta",
+      "«¿Qué le falta a este sitio?», a cinco personas que pasen."
+     ]
+    ],
+    "cuaderno": "El sitio hoy y el sitio que podría ser, uno al lado del otro.",
+    "hoja": [
+     "En vez de",
+     "Así es hoy",
+     "Así podría ser",
+     "Quién lo cuidaría y con qué",
+     "Qué dice la gente que pasa"
+    ],
+    "calle": [
+     "Quedaos al menos media hora. Dibujad el sitio desde un punto fijo.",
+     "Poned un papel vegetal encima del dibujo y añadid lo que falta. No os preocupéis por si es posible.",
+     "Enseñádselo a quien pase por allí y dejad que dibuje encima."
+    ],
+    "comun": [
+     "Superponed las propuestas de todo el grupo y quedaos con lo que se repite y con lo más disparatado.",
+     "Haced un cartel: «En vez de…, …». Colgadlo cerca del sitio, con permiso, y dejad un lápiz atado con una cuerda.",
+     "Volved una semana después a leer lo que os han contestado."
+    ],
+    "mural": "Reunid los dibujos, el cartel colgado y las respuestas de la gente.",
+    "preguntas": [
+     "¿Qué parte se podría hacer mañana mismo?",
+     "¿Quién tendría que juntarse para hacerla?",
+     "¿Qué ha añadido la gente que pasaba?",
+     "¿De quién es ahora la idea?"
+    ]
+   }
   }
 }

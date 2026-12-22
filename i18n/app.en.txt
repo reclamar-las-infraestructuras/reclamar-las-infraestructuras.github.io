@@ -995,3 +995,57 @@ Carmen's home floods every time it rains heavily. Follow the red arrow next to t
 label: 'Baja con Carmen a ver por qué se inunda su casa'
 ====
 label: 'Go down with Carmen to see why her home floods'
+@@@@
+const INF = ['la red de bibliotecas públicas', 'los colegios', 'el polideportivo', 'el mercado de abastos', 'la plaza del barrio', 'el centro de salud', 'el río', 'la wifi pública', 'la parada del autobús', 'el solar abandonado', 'el centro de mayores', 'la red de agua', 'los patios escolares', 'la radio', 'el huerto urbano', 'los bancos de la calle'];
+    const CON = ['Salid a fotografiar todas las infraestructuras escondidas que sostienen {x}. ¿Cuáles nadie había visto?', '¿Bajo qué licencia están los planos, los horarios y los datos de {x}? ¿Se pueden consultar, copiar y modificar?', 'Inventad un lenguaje para hablar con {x}: ¿con fotos, con un mapa sonoro, con un fanzine?', '¿Qué apaños y cacharreos hacen ya las vecinas para que {x} funcione mejor? Documentad uno.'];
+    const DESDE = ['Pasad una tarde en {x} y anotad las complicidades: guiños, turnos y reglas no escritas que permiten compartirlo.', 'Buscadle las cosquillas a {x}: ¿qué dato, cruzado con otro, haría chirriar su funcionamiento?', 'Haced un mapa de {x} que hoy no existe: de sus usos, de sus ausencias, de sus alegrías.', '¿Quién cuida de {x} sin que nadie se lo pida? ¿Cómo se podría reconocer ese cuidado?'];
+    const COMO = ['¡Mutantes! ¿Y si el barrio entero fuera {x}?', 'Sentad a la mesa a {x} con {y}. ¿Qué podrían hacer juntos?', 'Mudad el problema de sitio: ¿qué pasaría si {x} saliera a la calle?', 'Diseñad una infraestructura para hacernos cargo de {x}: ¿quién se junta, dónde, con qué datos?'];
+====
+const INF = ['the public library network', 'the schools', 'the sports centre', 'the food market', 'the neighbourhood square', 'the health centre', 'the river', 'the public wifi', 'the bus stop', 'the abandoned plot', 'the senior centre', 'the water network', 'the school playgrounds', 'the radio', 'the urban garden', 'the street benches'];
+    const CON = ['Go out and photograph all the hidden infrastructures that hold up {x}. Which ones had nobody seen?', 'Under what licence are the plans, timetables and data of {x}? Can they be consulted, copied and modified?', 'Invent a language for talking with {x}: with photos, a sound map, a fanzine?', 'What fixes and tinkerings do residents already make so that {x} works better? Document one.'];
+    const DESDE = ['Spend an afternoon at {x} and note down the complicities: the winks, turns and unwritten rules that make sharing it possible.', 'Find the ticklish spots of {x}: what piece of data, crossed with another, would make it grind?', 'Make a map of {x} that does not exist today: of its uses, its absences, its joys.', 'Who looks after {x} without anyone asking them to? How could that care be recognised?'];
+    const COMO = ['Mutants! What if the whole neighbourhood were {x}?', 'Seat {x} at the table with {y}. What could they do together?', 'Move the problem elsewhere: what would happen if {x} went out into the street?', 'Design an infrastructure for reckoning with {x}: who gets together, where, with what data?'];
+@@@@
+id="roll">🎲 Tirar los dados</button>
+====
+id="roll">🎲 Roll the dice</button>
+@@@@
+id="vprint">Imprimir estos retos</button><button class="btn ghost small" type="button" id="vcopy">Copiar</button>
+====
+id="vprint">Print these challenges</button><button class="btn ghost small" type="button" id="vcopy">Copy</button>
+@@@@
+<h3 style="margin-top:2rem">Para no olvidar</h3>
+====
+<h3 style="margin-top:2rem">Not to forget</h3>
+@@@@
+const txt = () => `Cómo reclamar ${S.x}\n\nPensar con: ${fill(CON[S.a])}\nPensar desde: ${fill(DESDE[S.b])}\nPensar como: ${fill(COMO[S.c])}\n`;
+====
+const txt = () => `How to reclaim ${S.x}\n\nThinking with: ${fill(CON[S.a])}\nThinking from: ${fill(DESDE[S.b])}\nThinking as: ${fill(COMO[S.c])}\n`;
+@@@@
+`<div><h4>I. Pensar con</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Pensar desde</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Pensar como</h4><p>${esc(fill(COMO[S.c]))}</p></div>`
+====
+`<div><h4>I. Thinking with</h4><p>${esc(fill(CON[S.a]))}</p></div><div><h4>II. Thinking from</h4><p>${esc(fill(DESDE[S.b]))}</p></div><div><h4>III. Thinking as</h4><p>${esc(fill(COMO[S.c]))}</p></div>`
+@@@@
+toast('Permite las ventanas emergentes para imprimir')
+====
+toast('Allow pop-up windows to print')
+@@@@
+w.document.write(`<!doctype html><meta charset="utf-8"><title>Cómo reclamar ${esc(S.x)}</title>
+====
+w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>How to reclaim ${esc(S.x)}</title>
+@@@@
+text-transform:uppercase">Cómo reclamar ${esc(S.x)}</h1>${['I. Pensar con', 'II. Pensar desde', 'III. Pensar como']
+====
+text-transform:uppercase">How to reclaim ${esc(S.x)}</h1>${['I. Thinking with', 'II. Thinking from', 'III. Thinking as']
+@@@@
+<p style="font-size:.8rem;color:#666">Reclamar las infraestructuras · La Aventura de Aprender</p>
+====
+<p style="font-size:.8rem;color:#666">Reclaiming Infrastructures · La Aventura de Aprender</p>
+@@@@
+<h3>Cómo reclamar…</h3>
+      <p class="help">La guía termina con dos sugerencias, las bibliotecas y los colegios, y deja la tercera abierta. Elegid (o escribid) una infraestructura de vuestro barrio y tirad los dados: saldrá un reto para pensar <em>con</em>, otro para pensar <em>desde</em> y otro para pensar <em>como</em> ella.</p>
+      <div class="row"><label for="vx">Cómo reclamar</label>
+====
+<h3>How to reclaim…</h3>
+      <p class="help">The guide ends with two suggestions, libraries and schools, and leaves the third one open. Choose (or write) an infrastructure in your neighbourhood and roll the dice: you will get one challenge for thinking <em>with</em> it, another for thinking <em>from</em> it and another for thinking <em>as</em> it.</p>
+      <div class="row"><label for="vx">How to reclaim</label>

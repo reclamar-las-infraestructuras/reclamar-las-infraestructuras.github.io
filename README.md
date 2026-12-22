@@ -22,7 +22,8 @@ Sitio estático sin compilación, pensado para GitHub Pages:
 
 - `index.html`, `style.css`, `app.js`: la aplicación (rutas con `#hash`).
 - `content.json`: todo el contenido (texto, juegos, recursos, imágenes y páginas).
-- `juegos.js`: los siete juegos en pantalla, en grupo o a solas. No contiene textos y sirve para los dos idiomas.
+- `calle.js`: la salida de cada juego (antes de salir, en la calle, puesta en común), la hoja del cuaderno de campo para imprimir y el mural de fotos, que se guardan solo en el navegador. Textos en `salida` (interfaz.json e interfaz.en.json).
+- `juegos.js`: los siete juegos en pantalla, que sirven para calentar antes de salir, en grupo o a solas. No contiene textos y sirve para los dos idiomas.
 - `grupo.js`: lo que hace falta para jugar en grupo (nombres, cartas secretas, observatorio de la cancha y puesta en común del paseo). No hay servidor: el reparto sale de una clave, y varios móviles con la misma clave y el mismo número de personas ven las mismas cartas.
 - `interfaz.json` e `interfaz.en.json`: los textos de los juegos y de «Conexiones», en español y en inglés.
 - `en.html`, `app.en.js`, `content.en.json`: la versión en inglés, generada (ver más abajo).
