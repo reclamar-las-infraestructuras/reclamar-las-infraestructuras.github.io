@@ -6,11 +6,13 @@ La web se publica con GitHub Pages en https://reclamar-las-infraestructuras.gith
 
 ## Cómo se recorre
 
-- **Portada** (`#inicio`): una ciudad ilustrada en sección (cielo, calle y subsuelo). Cada elemento abre un capítulo o un juego. Las palabras *con*, *desde* y *como* del texto de bienvenida cambian la mirada sobre la ciudad. `#subsuelo` baja a la red del Canal de Isabel II.
+- **Portada** (`#inicio`): una ciudad ilustrada en sección (cielo, calle y subsuelo). Cada elemento abre un capítulo o un juego. Las palabras *con*, *desde* y *como* del texto de bienvenida cambian la mirada sobre la ciudad. `#subsuelo` baja a la red del Canal de Isabel II. Cada juego terminado deja una huella visible en la calle.
 - **Pensar** (`#pensar`): los capítulos ordenados en tres recorridos. Cada capítulo está en `#capitulo-<id>`.
-- **Jugar** (`#jugar`): los siete juegos como una baraja, con un pasaporte de sellos. Cada juego tiene ficha imprimible (`#juego-<id>`), actividad en el navegador (`#juego-<id>/actividad`) y texto del libro (`#juego-<id>/texto`).
+- **Jugar** (`#jugar`): los siete juegos como una baraja, con un pasaporte de sellos. Cada juego tiene ficha imprimible (`#juego-<id>`), actividad (`#juego-<id>/actividad`: un juego en pantalla y, debajo, la herramienta para salir a la calle) y texto del libro (`#juego-<id>/texto`).
 - **Aprender** (`#aprender`): lecturas, proyectos y herramientas, con filtros (`#aprender/<capítulo o tipo>`), y el muro de imágenes del libro (`#aprender/imagenes`).
 - **El libro** (`#libro`): presentación, cita y licencia. El visor página a página está en `#visor-<n>`.
+
+**Conexiones**: un panel lateral, disponible en todas las páginas menos la portada, que muestra con qué capítulos, juegos, lecturas, imágenes y páginas del libro se enlaza cada pieza, y permite saltar de una a otra sin perder el punto de lectura. Las conexiones se deducen de `content.json`: un recurso nuevo queda conectado sin tocar nada más.
 
 Las direcciones de los borradores anteriores (`#leer`, `#recursos…`, `#pagina-<n>`) redirigen a las nuevas.
 
@@ -20,6 +22,8 @@ Sitio estático sin compilación, pensado para GitHub Pages:
 
 - `index.html`, `style.css`, `app.js`: la aplicación (rutas con `#hash`).
 - `content.json`: todo el contenido (texto, juegos, recursos, imágenes y páginas).
+- `juegos.js`: los siete juegos en pantalla. No contiene textos y sirve para los dos idiomas.
+- `interfaz.json` e `interfaz.en.json`: los textos de los juegos y de «Conexiones», en español y en inglés.
 - `en.html`, `app.en.js`, `content.en.json`: la versión en inglés, generada (ver más abajo).
 - `arte/`: imágenes del libro en WebP. `p/`: páginas del PDF. `descargas/`: el PDF.
 - `vendor/leaflet/`: Leaflet 1.9.4 (BSD-2), solo para el juego «Hacer mapas».
@@ -37,7 +41,9 @@ Los archivos ingleses (`en.html`, `app.en.js`, `content.en.json`) **se generan**
 - `i18n/textos.en.json`: diccionario {texto en español: traducción} para `content.json`.
 - `i18n/app.en.txt` y `i18n/index.en.txt`: pares de fragmentos para `app.js` e `index.html`.
 
-Tras cambiar `content.json`, `app.js` o `index.html`, ejecutad `python3 i18n/build_en.py`. El script lista los textos nuevos o cambiados que aún no tienen traducción (se quedan en español hasta que se añada) y se detiene si un fragmento traducido de `app.js` o `index.html` ya no existe.
+`interfaz.en.json` sí se escribe a mano, a la vez que `interfaz.json`; el script comprueba que los dos tienen las mismas claves.
+
+Tras cambiar `content.json`, `interfaz.json`, `app.js` o `index.html`, ejecutad `python3 i18n/build_en.py`. El script lista los textos nuevos o cambiados que aún no tienen traducción (se quedan en español hasta que se añada) y se detiene si un fragmento traducido de `app.js` o `index.html` ya no existe.
 
 ## Licencia
 
