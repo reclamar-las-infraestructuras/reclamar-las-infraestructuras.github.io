@@ -1,5 +1,7 @@
 {
   "cx": {
+    "ex": "Cada capítulo, juego, lectura e imagen de esta web está enlazado con otros. Pulsa el botón «Conexiones», abajo a la derecha en cualquier página, y verás con qué se relaciona lo que estás leyendo. Sirve para seguir tu propio hilo sin perder el sitio por el que ibas.",
+    "exB": "Probar con un ejemplo",
     "tab": "Conexiones", "cerrar": "Cerrar las conexiones", "volver": "Volver a", "de": "Conexiones de",
     "intro": "Tira del hilo: pulsa cualquier pieza para ver con qué se conecta, sin salir de esta página.",
     "caps": "Capítulos", "juegos": "Juegos", "lecturas": "Lecturas y recursos", "imgs": "Imágenes", "pags": "En el libro", "subsuelo": "Bajar al subsuelo",
@@ -13,6 +15,31 @@
     "ver": "Ver la huella en la ciudad", "jugado": "jugado", "miradas": "Cambiar la mirada"
   },
   "act": {
+    "grupo": {
+      "modo": "Cómo queréis jugar",
+      "grupo": "En grupo",
+      "solo": "Ensayar a solas",
+      "gente": "De 2 a 8 personas",
+      "sola": "Una persona",
+      "titulo": "Vuestro grupo",
+      "cuantas": "Cuántas personas sois",
+      "sois": "Sois {n}",
+      "menos": "Una persona menos",
+      "mas": "Una persona más",
+      "persona": "Persona {n}",
+      "nombre": "Nombre de la persona {n}",
+      "cartas": "Cartas secretas: que cada cual mire solo la suya",
+      "moviles": "¿Tenéis varios móviles?",
+      "movilesT": "Dejad esta pantalla a la vista de todo el grupo. En los demás móviles abrid este mismo juego, poned el mismo número de personas y esta clave: cada cual podrá consultar su carta en el suyo.",
+      "clave": "Clave del reparto",
+      "para": "Solo para {p}",
+      "pasa": "Pasad la pantalla a {p}",
+      "nadie": "El resto, a mirar hacia otro lado.",
+      "ver": "Ver mi carta",
+      "tapar": "Tapar la carta",
+      "cerrar": "Volver",
+      "aLaCalle": "Ahora, a la calle"
+    },
     "cita": ["«", "»"],
     "pantalla": "En pantalla", "calle": "En la calle", "como": "Cómo se juega", "tiempo": "Unos {n} minutos", "pasado": "¿Qué ha pasado aquí?", "otra": "Jugar otra vez",
     "calleT": {
@@ -25,6 +52,57 @@
     }
   },
   "luz": {
+    "g": {
+      "min": 8,
+      "intro": "Broadway, Nueva York, 1885. Es de noche y hay ocho infraestructuras escondidas en el grabado. Quien sabe dónde están no lleva la linterna, y quien lleva la linterna no sabe qué busca.",
+      "pasos": [
+        "Mirad vuestras cartas por turnos y en secreto: dicen qué infraestructuras guardáis cada cual y dónde están.",
+        "Una persona guía con la voz, sin decir el nombre: «más arriba, frío, caliente». Otra mueve la linterna y pulsa cuando cree haberla encontrado.",
+        "En cada hallazgo cambian los papeles. Cuando estén las ocho, salid a buscar las de vuestro barrio."
+      ],
+      "carta": "Guía a la linterna hasta cada una cuando te toque. No puedes decir su nombre.",
+      "turno": "{a} guía con la voz y {b} lleva la linterna.",
+      "tiene": "La carta la tiene {p}.",
+      "donde": {
+        "cables": "Arriba, en el centro: cruzan todo el cielo.",
+        "postes": "En el centro, a media altura, entre los edificios.",
+        "farola": "A la izquierda del centro, un poco por debajo de la mitad.",
+        "omnibus": "A la izquierda del centro, hacia abajo, en plena calzada.",
+        "adoquines": "Abajo del todo, en el suelo.",
+        "policia": "Abajo, a la derecha, de pie en la calle.",
+        "toldo": "A la derecha, sobre los escaparates.",
+        "sombrilla": "A la izquierda del centro, encima del ómnibus."
+      },
+      "fin": "Nadie podía encontrarlas a solas: una persona sabía y la otra miraba. Lo mismo pasa en la calle, donde cada cual ve unas infraestructuras y se le escapan otras. Ahora dad una vuelta por el barrio por separado, haced fotos y juntadlas después: abajo tenéis el cartón y la puesta en común."
+    },
+    "comun": {
+      "t": "La puesta en común",
+      "p": "Al volver del paseo, sentaos a ver las fotos de todo el grupo. Marcad quién ha fotografiado cada cosa.",
+      "items": [
+        "Alcantarilla",
+        "Farola",
+        "Boca de metro",
+        "Semáforo",
+        "Paso de cebra",
+        "Parque infantil",
+        "Aparcamiento",
+        "Terraza de bar",
+        "Cubos de basura en la acera",
+        "Rampa",
+        "Resalto",
+        "Tendedero colectivo",
+        "Apaño de antenas y cables",
+        "Alcorque convertido en jardín",
+        "Sombrilla apuntalada"
+      ],
+      "otra": "¿Algo que no está en la lista?",
+      "otraP": "Ej.: un banco hecho con palés",
+      "anadir": "Añadir",
+      "todas": "Lo ha visto todo el grupo",
+      "varias": "Lo han visto algunas personas",
+      "una": "Solo lo ha visto una persona",
+      "preg": "Lo que solo vio una persona, que lo cuente: ¿por qué se fijó? ¿Y por qué a las demás se les escapó?"
+    },
     "t": "La linterna", "min": 4,
     "intro": "Broadway, Nueva York, 1885. Es de noche y la calle está llena de infraestructuras que nadie mira. Hay ocho escondidas en el grabado.",
     "pasos": ["Mueve la linterna por el grabado con el ratón o con el dedo. Con el teclado, usa las flechas.", "Lee las pistas y pulsa (o Intro) cuando creas haber encontrado una.", "Cada hallazgo se queda encendido y cuenta qué sostenía."],
@@ -43,6 +121,29 @@
     "fin": "Las ocho estaban a la vista, pero hacía falta buscarlas. Eso es una infraestructura: algo que organiza la vida desde abajo y que solo vemos cuando falla o cuando alguien la saca a la luz. Ahora probad con vuestra calle, donde nadie os dará pistas."
   },
   "hablar": {
+    "g": {
+      "min": 12,
+      "intro": "El bar de la esquina sujeta su sombrilla con un apaño genial y queréis abrir su diseño. Pero cada cual representa en secreto a una visita que necesita algo distinto. Y una de ellas no viene con buenas intenciones.",
+      "pasos": [
+        "Mirad vuestra carta en secreto: dice a quién representáis y qué queréis conseguir.",
+        "Discutid las cinco decisiones y acordadlas entre todo el grupo. Defended vuestro interés sin decir quién sois.",
+        "Tenéis tres intentos para que la sombrilla hable con las cinco visitas. Al abrir la puerta se descubre quién es quién."
+      ],
+      "carta": "Defiende este interés en la discusión, pero no digas a quién representas.",
+      "quien": "¿Quién será? Aún no se sabe.",
+      "era": "Era {p}.",
+      "queda": "Intentos que quedan: {n}. Volved a discutirlo.",
+      "fuera": "No quedan intentos.",
+      "rol": {
+        "vecina": "Quieres copiar el apaño esta misma tarde. Necesitas encontrarlo en Internet y que se entienda cómo se ata.",
+        "ciega": "Usas un lector de pantalla. Necesitas encontrarlo y que la explicación sea texto, no una imagen ni un archivo raro.",
+        "lima": "Quieres adaptarla para atrapar niebla y publicar tu versión. Necesitas permiso para modificarla y dibujos que se puedan editar.",
+        "coop": "Quieres imprimir el manual y venderlo en ferias. Necesitas que se permita ganar dinero con él.",
+        "empresa": "Quieres quedarte la versión nueva para ti. Convence al grupo de que no hace falta que las versiones nuevas lleven la misma licencia. ¡Que no se te note!"
+      },
+      "finA": "Lo habéis conseguido hablando. ¿Habíais descubierto a la gran empresa?",
+      "finB": "Se acabaron los intentos y la sombrilla sigue sin hablar con todo el mundo. Mirad ahora quién era quién: ¿qué necesidad no supisteis escuchar, y a quién le hicisteis demasiado caso? Hablar el lenguaje de la apertura es fácil. Hacerse entender, no tanto. Probad otra vez con las cartas cambiadas."
+    },
     "t": "La sombrilla que no hablaba", "min": 5,
     "intro": "El bar de la esquina sujeta su sombrilla con un apaño genial. Lo habéis documentado, pero de momento está cerrado: nadie puede preguntarle nada. Cinco visitas están a punto de llamar a la puerta.",
     "pasos": ["Tomad las cinco decisiones: cada una abre o cierra la sombrilla un poco más.", "Pulsad «Abrir la puerta» y ved qué puede hacer cada visita con vuestro diseño.", "Cambiad lo que haga falta hasta que la sombrilla hable con todas… y nadie pueda volver a cerrarla."],
@@ -66,6 +167,42 @@
     "fin": "Una licencia libre es imprescindible, pero no basta: el diseño también tiene que poder encontrarse y entenderse. Licencias, libertades y legibilidad son la gramática para hablar con las infraestructuras. La combinación que habéis encontrado, CC BY-SA, es la de este mismo libro."
   },
   "cancha": {
+    "g": {
+      "min": 5,
+      "intro": "Tres equipos juegan a la vez en una sola pista. Nadie puede verlo todo. Repartíos la mirada, como en la guía: cada persona observa una sola cosa durante cuarenta segundos.",
+      "pasos": [
+        "Poned la pantalla donde la veáis todo el grupo. Cada persona tiene una tarea y solo mira eso.",
+        "Contad en silencio mientras dure el juego. No vale ayudar a las demás personas.",
+        "Apuntad lo que ha visto cada cual y juntad las miradas: aparecerá la telaraña."
+      ],
+      "tareas": {
+        "rojo": "Cuenta los pases del equipo rojo.",
+        "azul": "Cuenta los pases del equipo azul.",
+        "amarillo": "Cuenta los pases del equipo amarillo.",
+        "senal": "Cuenta las veces que alguien de blanco avisa: «¡ahí!».",
+        "vacia": "Mira las ocho regiones: ¿cuál se queda más vacía?"
+      },
+      "cortas": {
+        "rojo": "Pases del rojo",
+        "azul": "Pases del azul",
+        "amarillo": "Pases del amarillo",
+        "senal": "Avisos del blanco",
+        "vacia": "Región más vacía (1 a 8)"
+      },
+      "area": "Cancha vista desde arriba, dividida en ocho regiones, con tres equipos jugando a la vez.",
+      "empezar": "¡A mirar!",
+      "antes": "¿Tiene cada cual su tarea? Pues empezad.",
+      "quedan": "Quedan {n} segundos",
+      "callad": "¡Tiempo! Que nadie diga nada todavía: primero, apuntad.",
+      "apuntad": "¿Qué ha visto cada cual?",
+      "juntar": "Juntar las miradas",
+      "era": "Eran {n}",
+      "eraR": "Era la {n}",
+      "res": "Habéis acertado {n} de 5 observaciones.",
+      "finA": "Entre todo el grupo habéis visto lo que nadie podía ver a solas.",
+      "finB": "¡No es fácil! Cambiad de tarea y volved a mirar.",
+      "fin": "Las líneas son los recorridos de cada jugador y lo oscuro, las zonas con más juego. Eso es la complicidad: un acuerdo que nadie ha escrito y que permite que tres partidos quepan en una cancha. Ahora id a una de verdad, con cronómetro, cuaderno y cámara."
+    },
     "t": "La cancha compartida", "min": 3,
     "intro": "Tres partidos a la vez en una sola pista, sin árbitro y sin turnos. Sois la jugadora de blanco. Hay que recibir el balón sin chocar con quienes juegan a otra cosa.",
     "pasos": ["Mueve a tu jugadora con el ratón, el dedo o las flechas del teclado.", "Primera parte, sin complicidad: el balón sale sin avisar. Llega a donde caiga antes que él.", "Segunda parte, con complicidad: tus compañeras te señalan el hueco antes de pasar. Compara."],
@@ -75,6 +212,32 @@
     "fin": "Los hilos que veis sobre la pista son las señales que os han hecho. Eso es la complicidad: una infraestructura de miradas, gestos y anticipaciones que no se toca ni se ve, y que permite que tres partidos quepan en una cancha. Buscadla en una de verdad."
   },
   "cosq": {
+    "g": {
+      "min": 10,
+      "intro": "El bajo de Carmen se ha vuelto a inundar y la empresa dice que es mala suerte. Esta vez los datos los tenéis repartidos: planos viejos, archivos y testimonios. A solas no dicen nada.",
+      "pasos": [
+        "Mirad en secreto vuestros datos. No se pueden enseñar: hay que contarlos.",
+        "Preguntaos por las manzanas (A3, C2…) y cruzad lo que sabe cada cual. ¿Dónde coinciden las cosas?",
+        "Elegid entre todo el grupo las seis manzanas que se van a inundar, y que llueva."
+      ],
+      "edad": [
+        "Archivo municipal",
+        "Año de la tubería de cada manzana. Las más oscuras son las más viejas."
+      ],
+      "arroyo": [
+        "Plano antiguo",
+        "Por estas manzanas pasaba un arroyo que hoy está enterrado."
+      ],
+      "casas": [
+        "Testimonios",
+        "Has llamado a estas puertas: veces que se han inundado."
+      ],
+      "cuenta": "Cuéntalo con palabras. No enseñes la pantalla.",
+      "inicio": "¿Qué seis manzanas se inundarán mañana? Habladlo y marcadlas.",
+      "poco": "¿Habéis cruzado los tres tipos de datos? Volved a preguntaros.",
+      "otra": "Volver a hablarlo",
+      "fin": "¡El mapa habla! Se inundan las manzanas donde coinciden una tubería vieja y el arroyo enterrado. Cada cual tenía un trozo y nadie podía saberlo por su cuenta. Es lo que hizo Carmen: juntar a la gente con el mismo problema y cruzar lo que cada persona sabía. A eso lo llamamos buscar las cosquillas."
+    },
     "t": "El caso de Carmen", "min": 5,
     "intro": "El bajo de Carmen se ha vuelto a inundar. La empresa dice que es mala suerte. En este barrio de 24 manzanas alguien más tiene el mismo problema, y mañana llueve.",
     "ficticio": "Datos inventados para jugar",
@@ -89,6 +252,22 @@
     "cual": "Nuestra infraestructura", "cualP": "Ej.: el alumbrado de nuestra calle", "si": "Sí", "no": "No", "pend": "Cosquillas pendientes: {n}. Cada «no» es algo que reclamar.", "cero": "Ninguna cosquilla pendiente: ¡a cruzar datos!", "fuentes": "Fuentes de datos abiertos"
   },
   "mapas": {
+    "g": {
+      "min": 10,
+      "intro": "Cada persona del grupo es una vecina o un vecino con su queja. Contadas una a una parecen asuntos particulares. ¿Y si las ponéis en el mismo plano?",
+      "pasos": [
+        "Mirad vuestras quejas en secreto. Por turnos, contadlas con vuestras palabras y con un poco de teatro, sin nombrar el lugar.",
+        "El resto del grupo adivina de qué lugar se habla y lo marca en el plano.",
+        "Con las siete puestas, trazad entre todo el grupo una calle tranquila del colegio al parque. Cada persona añade un tramo."
+      ],
+      "carta": "Cuando te toque, cuenta tu queja con tus palabras. No puedes nombrar el lugar.",
+      "lugar": "Lugar secreto:",
+      "habla": "{p} cuenta su queja sin nombrar el lugar.",
+      "otras": "El resto: ¿de qué lugar habla? Marcadlo en el plano.",
+      "mal": "No es ahí. Pedid otra pista.",
+      "tramo": "Ahora, una calle tranquila del colegio al parque. {p} pone el siguiente tramo.",
+      "fin": "Ahora os toca con vuestras propias quejas: abajo tenéis un mapa de verdad para juntarlas."
+    },
     "t": "Siete quejas y un plano", "min": 5,
     "intro": "Siete vecinas y vecinos tienen, cada cual, su problema. Contados uno a uno parecen asuntos particulares. ¿Y si los ponemos en el mismo plano?",
     "pasos": ["Leed cada queja y pulsad en el plano el lugar del que habla.", "Con las siete puestas, mirad el conjunto: ¿qué tienen en común?", "Trazad una calle tranquila del colegio al parque, de esquina en esquina, sin pisar los problemas."],
@@ -100,6 +279,23 @@
     "fin": "Esa calle tranquila siempre ha estado ahí, pero hasta que no la habéis dibujado nadie podía usarla como tal. El mapa ha hecho dos cosas: ha juntado problemas sueltos en uno común y ha creado una infraestructura nueva. Por eso el mapa es la primera infraestructura de nuestro problema."
   },
   "mesa": {
+    "g": {
+      "min": 20,
+      "intro": "¿Es respirable el aire de Madrid? Repartíos a quienes componen el problema: personas, pero también sensores, normas y hasta el viento. Hablad por ellos y veréis cómo la pregunta se muda de sitio.",
+      "pasos": [
+        "Mirad en secreto a quiénes representáis. Vais a hablar por ellos en primera persona.",
+        "Por turnos, sentad a la mesa a alguien de vuestras cartas y presentadlo en voz alta. Si crees que choca con una de las tuyas, di «¡protesto!» y siéntala en tu turno.",
+        "Cuando salte una controversia, un minuto para cada parte. Después el grupo decide hacia dónde se ha mudado la pregunta."
+      ],
+      "carta": "Hablas por todos estos. Imagina qué más dirían.",
+      "turno": "Le toca a {p}: sienta a alguien de tus cartas y habla en su nombre.",
+      "dice": "{p}, como «{a}»:",
+      "debate": "{a} habla por «{x}» y {b} habla por «{y}». Un minuto para cada parte.",
+      "reloj": "Poner el reloj",
+      "tiempo": "¡Tiempo!",
+      "tras": "El resto del grupo: ¿quién falta en la mesa para entender esto?",
+      "fin": "¿Con cuál de las seis preguntas os quedáis? Ahora poned vuestra propia mesa con un problema del barrio."
+    },
     "t": "La mesa del aire", "min": 6,
     "intro": "¿Es respirable el aire de Madrid? Parece una pregunta con respuesta. Sentad a la mesa a personas, aparatos, datos y normas, y veréis cómo la pregunta se muda de sitio.",
     "pasos": ["Pulsad a quien queráis invitar. Al sentarse dirá lo suyo.", "Cuando coinciden quienes tienen algo que discutir, salta una controversia y cambia la pregunta de la mesa.", "Encontrad las seis controversias. Aquí nadie sobra: podéis sentar a todo el mundo."],
@@ -115,6 +311,29 @@
     "fin": "Empezasteis preguntando si el aire es respirable y habéis acabado hablando de quién mide, dónde y para quién, y de quién es la calle. Nadie ha resuelto el problema, pero ya no es el mismo: se ha mudado y tiene más gente alrededor. Eso es una cartografía de controversias."
   },
   "volar": {
+    "g": {
+      "min": 12,
+      "intro": "En vez de la biblioteca del barrio, el barrio como biblioteca. Vais a mudar una infraestructura de sitio entre todo el grupo y a ciegas: nadie sabe qué escriben las demás personas hasta el final.",
+      "pasos": [
+        "Tres personas escriben en secreto una pieza cada una: qué se reclama, con quién y dónde.",
+        "Se descubre la mezcla. Leedla en voz alta y, por disparatada que sea, tomáosla en serio.",
+        "Contestad por turnos a las tres preguntas, hablándolo antes con el grupo. Cada respuesta sube la cometa y al final sale vuestro cartel firmado."
+      ],
+      "escribe": "Escribe {p}",
+      "cambia": "{p} puede cambiarla",
+      "abrir": "Escribir mi parte",
+      "pide": [
+        "Una infraestructura que reclamar",
+        "Alguien, o algo, que se junta con ella",
+        "Un sitio adonde mudarla"
+      ],
+      "articulo": "Empieza por «el», «la», «un», «una»…",
+      "idea": "Dame una idea",
+      "falta": "Escribid las tres piezas a ciegas para descubrir la mezcla.",
+      "contesta": "Contesta {p}",
+      "firma": "Una idea de {p}",
+      "fin": "Y no es de nadie en particular: salió de juntar piezas que cada cual puso sin saber de las demás. Ahora cread otra cometa con una infraestructura de vuestro barrio."
+    },
     "t": "El taller de cometas", "min": 6,
     "intro": "En vez de la biblioteca del barrio, el barrio como biblioteca. Mudar una infraestructura de sitio hace que se le ocurran cosas nuevas. Cuantas más ideas le atéis, más alto volará vuestra cometa.",
     "pasos": ["Tirad los dados hasta que salga una mezcla que os haga gracia. Podéis fijar la pieza que os guste.", "Contestad a las tres preguntas con una frase. Cada respuesta ata un lazo y la cometa sube.", "Con los tres lazos sale vuestro cartel, listo para imprimir o copiar."],

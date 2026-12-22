@@ -1,6 +1,6 @@
 /* Reclamar las infraestructuras · libro-web
    Sitio estático sin dependencias externas (Leaflet va en vendor/ y se carga solo en el juego de los mapas).
-   El contenido vive en content.json; los textos de «Conexiones» y de los juegos, en interfaz.json; los juegos, en juegos.js. */
+   El contenido vive en content.json; los textos de «Conexiones» y de los juegos, en interfaz.json; los juegos, en juegos.js y grupo.js. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -626,6 +626,9 @@
       <g class="rm-kite"><path d="M362 118 C380 90 368 60 392 30" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M392 2 L410 24 L392 52 L374 24 Z" fill="#f2b233" stroke="#fff" stroke-width="2"/><path d="M374 24 L410 24 M392 2 L392 52" stroke="#fff" stroke-width="1"/></g>
     </svg>`;
   };
+  // Qué es el panel «Conexiones», explicado en la portada de Pensar
+  const cxExplica = () => `<aside class="cx-ex"><div><h2>${ICO} ${T.cx.tab}</h2><p>${T.cx.ex}</p></div>
+      <button type="button" class="btn" ${nudo('tema', 'derecho')}>${T.cx.exB}</button></aside>`;
   V.pensar = () => `
     <section class="band pensar"><div class="wrap band-grid deco">
       <div>
@@ -634,6 +637,7 @@
         <ol class="aventura">${RECO.map(r => `<li><a href="#pensar" data-go="reco-${r.n}" class="${r.c}"><span class="av-n">${r.n}</span><span class="av-t">${esc(r.p)}</span></a></li>`).join('')}</ol>
       </div>
       ${rutaMap()}
+      ${cxExplica()}
     </div></section>
     <div class="wrap recos">
       ${RECO.map(recoBlock).join('')}
@@ -816,31 +820,49 @@
   // ---------------------------------------------------------------- actividades
   // Cada juego tiene dos partes: «En pantalla» (juegos.js) y «En la calle», las herramientas para jugar fuera (ACT).
   const JT = { 'sacar-a-la-luz': 'luz', hablar: 'hablar', complicidades: 'cancha', 'buscar-las-cosquillas': 'cosq', 'hacer-mapas': 'mapas', controversias: 'mesa', 'echar-a-volar': 'volar' };
+  // Los juegos en pantalla se juegan en grupo (grupo.js); la versión en solitario queda para ensayar
+  const modo = () => store.get('modo', 'grupo');
   function pantalla(j) {
-    const t = T[JT[j.id]], a = T.act;
     return `<section class="activity jg ${j.part}" aria-labelledby="jgT">
-      <header class="jg-h"><p class="jg-k ui"><b>${a.pantalla}</b> ${put(a.tiempo, { n: t.min })}</p><h2 id="jgT">${esc(t.t)}</h2><p class="jg-i">${esc(t.intro)}</p>
-        <div class="jg-como"><h3>${a.como}</h3><ol>${t.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div></header>
+      <header class="jg-h" id="jgH"></header>
+      <div id="jgG"></div>
       <div id="jg"></div>
       <div class="jg-fin" id="jgFin" hidden></div>
     </section>`;
   }
+  function cabecera(j) {
+    const a = T.act, m = modo(), t = T[JT[j.id]], x = m === 'grupo' ? t.g : t;
+    $('#jgH').innerHTML = `<p class="jg-k ui"><b>${a.pantalla}</b> ${m === 'grupo' ? a.grupo.gente : a.grupo.sola} · ${put(a.tiempo, { n: x.min || t.min })}</p>
+      <div class="jg-modo" role="group" aria-label="${esc(a.grupo.modo)}">${['grupo', 'solo'].map(k => `<button type="button" data-m="${k}" aria-pressed="${k === m}">${a.grupo[k]}</button>`).join('')}</div>
+      <h2 id="jgT">${esc(t.t)}</h2><p class="jg-i">${esc(x.intro || t.intro)}</p>
+      <div class="jg-como"><h3>${a.como}</h3><ol>${x.pasos.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`;
+  }
   function mountPantalla(j, sellar) {
     let clean = null;
     const box = $('#jgFin');
-    const start = () => {
+    const start = foco => {
+      if (clean) clean(); clean = null; cabecera(j);
       const old = $('#jg'), el = old.cloneNode(false); old.replaceWith(el); box.hidden = true; // caja nueva: sin oyentes de la partida anterior
-      clean = window.RI_JUEGOS({
-        $, $$, esc, store, T, reduce, copy,
+      const og = $('#jgG'), eg = og.cloneNode(false); og.replaceWith(eg);
+      const base = { $, $$, esc, store, T, reduce, copy }, h = {
+        ...base,
         refresh: () => { const d = $('.calle'); if (d && d.open) mountHerramienta(j); },
         fin: (txt, quiet) => {
-          box.innerHTML = `<h3 class="hand">${T.act.pasado}</h3><p>${esc(txt)}</p><button class="btn ghost small" type="button">${T.act.otra}</button>`;
-          box.hidden = false; $('button', box).addEventListener('click', () => { if (clean) clean(); start(); $('.jg').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
+          box.innerHTML = `<h3 class="hand">${T.act.pasado}</h3><p>${esc(txt)}</p><div class="row">${$('.calle') ? `<button class="btn small" type="button" data-calle>${T.act.grupo.aLaCalle}</button>` : ''}<button class="btn ghost small" type="button" data-otra>${T.act.otra}</button></div>`;
+          box.hidden = false; $('[data-otra]', box).addEventListener('click', () => { start(); $('.jg').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
+          const c = $('[data-calle]', box); if (c) c.addEventListener('click', () => { const d = $('.calle'); d.open = true; d.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); $('summary', d).focus({ preventScroll: true }); });
           if (quiet) return;
           sellar(true); setTimeout(() => { if (box.isConnected) box.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'nearest' }); }, reduce() ? 0 : 900);
         }
-      })[j.id](el);
+      };
+      if (modo() === 'grupo') {
+        const R = window.RI_GRUPO({ ...base, fin: h.fin }); h.observatorio = R.observatorio;
+        h.grupo = R.panel(eg, j.id, (sel, abre) => { start(); const d = $('.gr-m'); if (abre && d) d.open = true; const f = $(`#jgG ${sel}`); if (f) f.focus({ preventScroll: true }); });
+      }
+      clean = window.RI_JUEGOS(h)[j.id](el);
+      if (foco) $(`[data-m="${modo()}"]`).focus({ preventScroll: true });
     };
+    $('#jgH').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== modo()) { store.set('modo', b.dataset.m); start(true); } });
     start();
   }
   function calle(j) {
@@ -850,6 +872,7 @@
   function mountHerramienta(j) {
     const el = document.createElement('div'); el.className = 'activity'; el.id = 'act'; $('#calleBox').replaceChildren(el);
     if (j.id === 'buscar-las-cosquillas') window.RI_JUEGOS({ $, $$, esc, store, T, reduce }).preguntas(el); else ACT[j.activity](el, j);
+    if (j.id === 'sacar-a-la-luz') window.RI_GRUPO({ $, $$, esc, store, T, reduce }).comun(el);
   }
   const mountCalle = j => { const d = $('.calle'); if (d) d.addEventListener('toggle', () => { if (d.open && !$('#act')) mountHerramienta(j); }); };
   const ACT = {};
