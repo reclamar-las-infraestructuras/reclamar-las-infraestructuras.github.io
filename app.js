@@ -1,12 +1,12 @@
 /* Reclamar las infraestructuras · libro-web
    Sitio estático sin dependencias externas (Leaflet va en vendor/ y se carga solo en el juego de los mapas).
-   Todo el contenido vive en content.json. */
+   El contenido vive en content.json; los textos de «Conexiones» y de los juegos, en interfaz.json; los juegos, en juegos.js y grupo.js. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const main = $('#main');
-  let C = null;
+  let C = null, T = null; // C: contenido (content.json); T: textos de la interfaz nueva (interfaz.json)
   const BY = { tema: {}, juego: {}, img: {}, rec: {} };
   const PAGE_W = 910, PAGE_H = 1287;
 
@@ -26,6 +26,8 @@
     const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
     document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
   }
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const put = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
   const store = {
     get(k, d) { try { const v = localStorage.getItem('ri:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('ri:' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
@@ -65,9 +67,10 @@
     const i = BY.img[z.dataset.zoom]; if (!i) return;
     const lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', i.title);
     lb.innerHTML = `<img src="${i.img}" alt="${esc(i.alt)}"><p>${credit(i)}</p><button type="button" aria-label="Cerrar">×</button>`;
+    const li = document.createElement('div'); li.className = 'lb-cx'; li.innerHTML = lazo('img', i.id); lb.insertBefore(li, lb.lastElementChild);
     const close = () => { lb.remove(); document.removeEventListener('keydown', k); z.focus && z.focus(); };
     const k = ev => { if (ev.key === 'Escape') close(); };
-    lb.addEventListener('click', ev => { if (ev.target === lb || ev.target.tagName === 'BUTTON' || ev.target.tagName === 'IMG') close(); });
+    lb.addEventListener('click', ev => { if (ev.target === lb || ev.target.tagName === 'BUTTON' || ev.target.tagName === 'IMG' || ev.target.closest('a')) close(); });
     document.addEventListener('keydown', k);
     document.body.appendChild(lb); $('button', lb).focus();
   });
@@ -223,8 +226,8 @@
       s += path('M66 614 V690', { stroke: '#3b6f9c', 'stroke-width': 4 }) + person(96, G, { c: '#7d3c4a', skirt: true, hat: false });
       return s + `<text class="tag-hidden" x="65" y="540">alcantarilla que se desborda</text>`;
     } },
-    { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Bajar al subsuelo', draw: () => `
-      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
+    { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Baja con Carmen a ver por qué se inunda su casa', draw: () => `
+      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/><g class="cartel"><rect x="-16" y="${G - 98}" width="92" height="42" rx="5" fill="#fffaf0" stroke="${BRICK}" stroke-width="2.5"/>${T.sub.cartel.map((t, i) => `<text x="30" y="${G - 81 + i * 16}" text-anchor="middle" fill="#2b2118" style="font:800 14px Overpass,Arial,sans-serif">${esc(t)}</text>`).join('')}</g>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
     { id: 'hacerse-cargo', kind: 'tema', w: 150, top: 470, label: 'Una cúpula autoconstruida', draw: () => {
       let s = path(`M5 ${G} A70 70 0 0 1 145 ${G}`, { fill: 'rgb(239 227 198 / .6)', 'stroke-width': 2.2 });
       for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; s += line(75 - 70 * Math.cos(a), G - 70 * Math.sin(a), 75, G, { 'stroke-width': .9 }); }
@@ -256,14 +259,24 @@
     } }
   ];
 
-  function sectionSvg() {
+  // Huellas: lo que cada juego sellado deja en la calle (solo en la portada)
+  const HUELLA = {
+    'sacar-a-la-luz': () => [[33, 348], [79, 348], [125, 402], [33, 454], [171, 454], [79, 500]].map(([x, y]) => rect(x - 13, y - 2, 22, 30, { fill: '#ffd95e' })).join('') + `<g class="h-glow">${circ(100, 420, 118, { fill: '#ffe9a0', stroke: 'none', opacity: .22 })}</g>`,
+    hablar: () => path('M-30 470 Q18 430 66 470 M66 470 Q110 452 152 470', { 'stroke-width': 1 }) + [[-20, 463], [2, 453], [24, 450], [46, 457], [86, 463], [110, 460], [134, 463]].map(([x, y], k) => circ(x, y, 4.5, { fill: ['#f2b233', '#c73a27', '#4f9e6b', '#2f6fa6'][k % 4] })).join('') + `<g class="h-pop">${path('M-44 398 h52 v26 h-30 l-9 11 v-11 h-13 Z', { fill: '#fffaf0' })}${[-32, -18, -4].map(x => circ(x, 411, 3, { fill: INK, stroke: 'none' })).join('')}</g>`,
+    complicidades: () => path('M12 452 Q120 486 228 452', { 'stroke-width': 1 }) + Array.from({ length: 11 }, (_, k) => { const x = 24 + k * 19, y = 452 + 17 * (1 - ((x - 120) / 108) ** 2); return path(`M${x - 7} ${y} h14 l-7 15 Z`, { fill: ['#c73a27', '#f2b233', '#2f6fa6', '#4f9e6b'][k % 4], 'stroke-width': .8 }); }).join(''),
+    'buscar-las-cosquillas': () => [[14, 374], [62, 374], [100, 374], [30, 420], [88, 420], [14, 466], [70, 466], [108, 466]].map(([x, y], k) => rect(x, y, 13, 7, { fill: '#b4553f', 'stroke-width': .8 }) + [2, 6.5, 11].map((d, i) => circ(x + d, y - 3 - (i % 2) * 3, 3.4, { fill: ['#c73a27', '#f2b233', '#e58ab0'][(k + i) % 3], 'stroke-width': .6 })).join('')).join('') + `<g class="h-pop">${path('M66 582 l9 9 l17 -19', { stroke: '#8fe0a8', 'stroke-width': 5 })}</g>`,
+    'hacer-mapas': () => [[-26, 500, '#c73a27'], [2, 418, '#f2b233'], [66, 446, '#2f6fa6'], [84, 510, '#4f9e6b']].map(([x, y, c]) => `<g class="h-pop">${path(`M${x} ${y + 22} C${x - 16} ${y + 2} ${x - 11} ${y - 13} ${x} ${y - 13} C${x + 11} ${y - 13} ${x + 16} ${y + 2} ${x} ${y + 22} Z`, { fill: c })}${circ(x, y - 1, 4, { fill: '#fffaf0', 'stroke-width': .8 })}</g>`).join(''),
+    controversias: () => [[-14, 462, 38, '#f2b233'], [38, 436, 44, '#fffaf0'], [92, 466, 36, '#d6f0e3']].map(([x, y, w, c]) => `<g class="h-pop">${path(`M${x} ${y} h${w} v22 h${-w / 2} l-6 9 v-9 h${-w / 2 + 6} Z`, { fill: c })}${line(x + 7, y + 8, x + w - 7, y + 8)}${line(x + 7, y + 14, x + w - 14, y + 14)}</g>`).join(''),
+    'echar-a-volar': () => [[30, 262, '#c73a27', '#f2b233'], [112, 214, '#2f6fa6', '#fffaf0'], [186, 268, '#4f9e6b', '#f2b233']].map(([x, y, a, b]) => `<g class="h-fly">${path(`M${x} ${y + 34} Q${x + 14} ${y + 60} ${x - 2} ${y + 80}`, { 'stroke-width': 1 })}${path(`M${x} ${y - 26} L${x + 19} ${y - 4} L${x} ${y + 34} L${x - 19} ${y - 4} Z`, { fill: a })}${path(`M${x} ${y - 26} L${x + 19} ${y - 4} L${x} ${y + 34} Z`, { fill: b })}</g>`).join('')
+  };
+  function sectionSvg(vivas = {}) {
     let out = '';
     const gap = (SX.W - EL.reduce((a, e) => a + e.w, 0)) / (EL.length + 1);
     let x = gap;
     EL.forEach(e => {
       e.x = Math.round(x);
       const attrs = e.kind === 'link' ? `data-href="${e.href}"` : `data-${e.kind}="${e.id}"`;
-      out += `<g class="hs" id="hs-${e.id}" ${attrs} transform="translate(${e.x} 0)" tabindex="0" role="button" aria-label="${esc(e.label)}"><rect class="hit" x="-8" y="${e.top}" width="${e.w + 16}" height="${G - e.top + (e.id === 'buscar-las-cosquillas' ? 56 : 6)}"/>${e.draw()}</g>`;
+      out += `<g class="hs" id="hs-${e.id}" ${attrs} transform="translate(${e.x} 0)" tabindex="0" role="button" aria-label="${esc(e.label)}${vivas[e.id] ? ', ' + T.ciudad.jugado : ''}"><rect class="hit" x="-8" y="${e.top}" width="${e.w + 16}" height="${G - e.top + (e.id === 'buscar-las-cosquillas' ? 56 : 6)}"/>${e.draw()}${vivas[e.id] && HUELLA[e.id] ? `<g class="huella${vivas[e.id] === 2 ? ' nueva' : ''}">${HUELLA[e.id]()}</g>` : ''}</g>`;
       x += e.w + gap;
     });
     const ex = id => EL.find(e => e.id === id).x, cx = id => { const e = EL.find(q => q.id === id); return e.x + e.w / 2; };
@@ -330,7 +343,7 @@
         <radialGradient id="lampG"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
         <mask id="lamp"><rect x="0" y="${SX.T}" width="${SX.W}" height="${SX.H - SX.T}" fill="#fff"/><circle id="lampC" cx="-400" cy="-400" r="170" fill="url(#lampG)"/></mask>
       </defs>
-      <rect x="0" y="${SX.T}" width="${SX.W}" height="${G - SX.T}" fill="url(#skyG)"/>
+      <rect class="sky-r" x="0" y="${SX.T}" width="${SX.W}" height="${G - SX.T}" fill="url(#skyG)"/>
       ${clouds}
       <g opacity=".45">${far}</g>
       ${fog}
@@ -352,6 +365,9 @@
       ${[[150, 70, 90], [1260, 52, 110], [760, 360, 70], [1380, 330, 60]].map(([x, y, r]) => `<g class="cl"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .3}"/><ellipse cx="${x + r * .35}" cy="${y - r * .16}" rx="${r * .55}" ry="${r * .28}"/><ellipse cx="${x - r * .3}" cy="${y - r * .08}" rx="${r * .4}" ry="${r * .22}"/></g>`).join('')}
       <g class="birds">${[[600, 34, 1], [636, 52, .8], [668, 28, .7]].map(([x, y, k]) => `<path class="bird" d="M${x} ${y} q${7 * k} ${-8 * k} ${14 * k} 0 q${7 * k} ${-8 * k} ${14 * k} 0"/>`).join('')}</g>
     </svg>`;
+  let nueva = null; // último juego sellado: su huella aparece al volver a la portada
+  const vivas = () => { const p = played(), o = {}; Object.keys(p).forEach(k => { if (p[k]) o[k] = k === nueva ? 2 : 1; }); return o; };
+  const huellas = () => { const n = Object.values(vivas()).length, c = T.ciudad; return `<p class="urbe-huella ui">${n === 0 ? c.cero : n === 7 ? c.todas : put(c.una, { n })} <a href="#jugar">${c.pasaporte}</a></p>`; };
   V.inicio = () => `
     <section class="urbe" data-lens="">
       <div class="urbe-head">
@@ -368,9 +384,10 @@
       </div>
       <div class="sx-zone">
         <div class="lens-note" id="lensNote" aria-live="polite" hidden></div>
-        <div class="sx-wrap" id="sxWrap">${sectionSvg()}<div class="sx-tip" id="sxTip" hidden></div></div>
+        <div class="sx-wrap" id="sxWrap">${sectionSvg(vivas())}<div class="sx-tip" id="sxTip" hidden></div></div>
       </div>
-      <p class="urbe-hint">La flecha roja junto a la alcantarilla te lleva <a href="#subsuelo">bajo tierra</a>. <span class="only-touch">Desliza para recorrer la calle.</span></p>
+      <p class="urbe-hint">La casa de Carmen se inunda cada vez que llueve fuerte. Sigue la flecha roja junto a la alcantarilla y <a href="#subsuelo">baja con ella a averiguar por qué</a>. <span class="only-touch">Desliza para recorrer la calle.</span></p>
+      ${huellas()}
       <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
     </section>`;
 
@@ -403,7 +420,7 @@
         <p class="frag">${esc(FRAG[id] || o.lead || o.goal)}</p>
         <div class="drawer-go">${isT
           ? `<a class="btn" href="#capitulo-${o.id}">Leer el capítulo</a>${o.juegos[0] ? `<a class="btn ghost" href="#juego-${o.juegos[0]}">Jugar</a>` : ''}`
-          : `<a class="btn" href="#juego-${o.id}/actividad">Jugar aquí</a><a class="btn ghost" href="#juego-${o.id}">Ficha</a><a class="btn ghost" href="#juego-${o.id}/texto">Leer</a>`}</div>`;
+          : `<a class="btn" href="#juego-${o.id}/actividad">Jugar aquí</a><a class="btn ghost" href="#juego-${o.id}">Ficha</a><a class="btn ghost" href="#juego-${o.id}/texto">Leer</a>`}</div>${lazo(isT ? 'tema' : 'juego', id, true)}`;
       drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('show'));
       $('.drawer-x', drawer).addEventListener('click', close);
     };
@@ -418,85 +435,93 @@
       $$('.hs', svg).forEach(g => g.classList.toggle('lit', !!k && LENS[k].ids.includes(g.dataset.juego)));
       if (!k) { note.hidden = true; note.innerHTML = ''; return; }
       const l = LENS[k], t = BY.tema[l.tema];
-      note.innerHTML = `<div class="ln-card" data-l="${k}"><button type="button" class="ln-x" aria-label="Quitar esta mirada">×</button><b>${esc(t.title)}</b><p>${esc(l.p)}</p><p class="ln-go"><a href="#capitulo-${t.id}">Leer el capítulo</a>${l.ids.map(id => `<a href="#juego-${id}">${esc(BY.juego[id].title)}</a>`).join('')}</p></div>`;
+      note.innerHTML = `<div class="ln-card" data-l="${k}"><div class="ln-tabs" role="group" aria-label="${T.ciudad.miradas}">${Object.keys(LENS).map(q => `<button type="button" data-q="${q}" aria-pressed="${q === k}">${esc($(`.lw[data-lens="${q}"]`).textContent)}</button>`).join('')}</div><button type="button" class="ln-x" aria-label="Quitar esta mirada">×</button><b>${esc(t.title)}</b><p>${esc(l.p)}</p><p class="ln-go"><a href="#capitulo-${t.id}">Leer el capítulo</a>${l.ids.map(id => `<a href="#juego-${id}">${esc(BY.juego[id].title)}</a>`).join('')}</p></div>`;
       note.hidden = false;
-      $('.ln-x', note).addEventListener('click', () => setLens(''));
+      $('.ln-x', note).addEventListener('click', () => { setLens(''); const b = $(`.lw[data-lens="${k}"]`); window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); });
+      $$('.ln-tabs button', note).forEach(b => b.addEventListener('click', () => setLens(b.dataset.q)));
+      const act = $(`.ln-tabs [data-q="${k}"]`, note); requestAnimationFrame(() => act.focus({ preventScroll: true }));
       if (k === 'con' && !matchMedia('(hover: hover)').matches) { lampC.setAttribute('cx', 960); lampC.setAttribute('cy', 380); }
       if (go) { // llevar la ciudad a la vista para que se vea el cambio
         const top = $('.sx-zone').getBoundingClientRect().top, hh = $('.top').offsetHeight;
-        if (top > hh + 12) window.scrollTo({ top: scrollY + top - hh - 6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        if (top > hh + 12 || top < hh - 12) window.scrollTo({ top: scrollY + top - hh - 6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
     };
     $$('.lw').forEach(b => b.addEventListener('click', () => setLens(city.dataset.lens === b.dataset.lens ? '' : b.dataset.lens, true)));
     // En pantallas estrechas la calle se desliza: empezar centrados en la cometa
-    requestAnimationFrame(() => { wrap.scrollLeft = Math.max(0, (wrap.scrollWidth - wrap.clientWidth) / 2); });
+    requestAnimationFrame(() => {
+      const hn = $('.huella.nueva', svg), r = hn && hn.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+      wrap.scrollLeft = r ? wrap.scrollLeft + r.left - w.left - w.width / 2 + r.width / 2 : Math.max(0, (wrap.scrollWidth - wrap.clientWidth) / 2);
+      if (hn) $('.sx-zone').scrollIntoView({ block: 'end' });
+      nueva = null;
+    });
   }
 
   // ---------------------------------------------------------------- bajar al subsuelo: el Canal de Isabel II
-  // El texto del juego 4, troceado. Al avanzar, el plano se dibuja, llueve, se inunda el bajo de Carmen,
-  // se cruzan capas de datos… y al final los sensores se apagan: sus datos no son abiertos.
-  const CANAL = [
-    { k: 'Buscar las cosquillas', h: 'Bajar al subsuelo', t: 'Las grandes infraestructuras imponen. Su complejidad y su tamaño le quitan el aliento a cualquiera. Pero eso no significa que lo tengan todo resuelto. Bajemos a ver una.' },
-    { k: 'El Canal de Isabel II', n: 'ciclo', t: 'En Madrid, la empresa pública que gestiona el ciclo integral del agua, desde su captura hasta su saneamiento, es el Canal de Isabel II.' },
-    { k: 'Red de distribución', n: 17434, u: 'km', t: 'Una red de distribución de 17.434 km lleva el agua bajo las calles hasta cada casa.' },
-    { k: 'Red de saneamiento', n: 14018, u: 'km', t: 'Otra red, de 14.018 km, se la lleva de vuelta. Además: 14 potabilizadoras, 157 depuradoras, 384 depósitos y 23 plantas de reutilización.' },
-    { k: 'Telecontrol', n: 19000, u: 'sensores', t: 'Para dar cuenta de todo ello, un sistema de telecontrol con 19.000 sensores en 1.664 ubicaciones informa del funcionamiento de la red o alerta de fallos.' },
-    { k: 'Carmen', h: 'Llueve', t: 'Imaginemos a Carmen, que vive feliz en un bonito bajo. Un día, tras una lluvia torrencial, descubre que el bajo se ha inundado por el desbordamiento del alcantarillado cercano.' },
-    { k: 'Carmen', h: 'Vuelve a ocurrir', t: 'Llama al Canal. Los técnicos le aseguran que no volverá a ocurrir. Pero vuelve a ocurrir, no una, ni dos, sino varias veces más.' },
-    { k: 'Carmen investiga', h: 'Cruzar datos', t: 'Carmen consulta los planos de la red de su barrio y el histórico del telecontrol en temporada de lluvias, y lo contrasta con los datos de la Agencia Estatal de Meteorología. Abre un blog e invita a otras personas con el mismo problema.' },
-    { k: 'Se suman personas', h: 'El mapa habla', t: 'Los fallos se concentran en los barrios con dotaciones más antiguas, construidas sobre el curso de ríos subterráneos. Cruzan unos datos con otros y el mapa «habla»: a dotaciones más antiguas, mayor pérdida de derechos.' },
-    { k: 'Ahora dejemos de imaginar', h: 'Datos cerrados', t: 'En el mundo real Carmen no habría podido hacerlo: los datos de los 19.000 sensores del Canal no son abiertos. Son de uso exclusivo de la empresa, aunque sea pública. Con ellos no se puede jugar: no hay manera de buscarles las cosquillas.' }
-  ];
+  // La historia de Carmen (juego 4), contada con dos dibujos: la calle en corte y el barrio visto desde arriba.
+  // Cada paso enciende unas clases en la figura; los textos están en interfaz.json (sub).
+  const SUB = ['corte tapa', 'corte tapa lluvia inunda', 'corte tapa lluvia inunda veces', 'corte dist', 'corte dist san lluvia inunda', 'corte dist san sens', 'plano l1', 'plano l1 l2', 'plano l1 l2 l3', 'corte dist san sens cerrado'];
   function canalSvg() {
-    // Plano de barrio: casco antiguo irregular a la izquierda, ensanche en cuadrícula a la derecha, un arroyo enterrado.
-    let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
-    const W = 800, H = 600, streets = [], nodes = [];
-    for (let i = 0; i <= 8; i++) { const y = 40 + i * 65; streets.push(`M20 ${y + (r() - .5) * 18} L${W - 20} ${y + (r() - .5) * 8}`); }
-    for (let i = 0; i <= 11; i++) { const x = 30 + i * 68; streets.push(`M${x + (r() - .5) * 20} 30 L${x + (r() - .5) * 6} ${H - 30}`); }
-    for (let i = 0; i <= 11; i++) for (let j = 0; j <= 8; j++) nodes.push([30 + i * 68 + (r() - .5) * 10, 40 + j * 65 + (r() - .5) * 10]);
-    const river = 'M20 120 C160 160 220 300 330 330 S520 420 560 560';
-    const nearRiver = nodes.filter(([x, y]) => { const ty = x < 330 ? 120 + (x - 20) * .68 : 330 + (x - 330) * 1.0; return Math.abs(y - ty) < 50 && x < 600; });
-    const sensors = nodes.filter((_, k) => k % 3 === 0);
-    const carmen = nearRiver[Math.floor(nearRiver.length / 2)] || [300, 330];
-    return `<svg class="canal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano de un barrio con sus redes de agua, sensores y un arroyo enterrado">
-      <rect class="c-bg" width="${W}" height="${H}"/>
-      <g class="c-streets">${streets.map(d => `<path d="${d}"/>`).join('')}</g>
-      <path class="c-river" d="${river}"/>
-      <g class="c-dist">${streets.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g>
-      <g class="c-san">${streets.filter((_, k) => k % 2 === 0).map(d => `<path pathLength="1" d="${d}" transform="translate(5 5)"/>`).join('')}</g>
-      <g class="c-sens">${sensors.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="4" style="--d:${(k % 17) * .12}s"/>`).join('')}</g>
-      <g class="c-rain">${Array.from({ length: 70 }, () => { const x = r() * W, y = r() * H; return `<line x1="${x}" y1="${y}" x2="${x - 8}" y2="${y + 22}" style="--d:${(r() * 1.2).toFixed(2)}s"/>`; }).join('')}</g>
-      <g class="c-floods">${nearRiver.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="13" style="--d:${k * .12}s"/>`).join('')}</g>
-      <g class="c-aemet">${[[120, 90], [420, 260], [650, 140], [260, 480]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="34"/><text y="5">mm</text></g>`).join('')}</g>
-      <g class="c-carmen" transform="translate(${carmen[0]} ${carmen[1]})"><circle class="c-home" r="11"/><text y="-18">Carmen</text><circle class="c-ring" r="11"/></g>
-      <g class="c-old">${nodes.filter(([x]) => x < 330).map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6"/>`).join('')}</g>
-      <text class="c-lbl c-lbl-river" x="70" y="170">arroyo enterrado</text>
-      <text class="c-lbl c-lbl-old" x="40" y="590">dotaciones antiguas</text>
-      <g class="c-lock"><rect x="${W / 2 - 120}" y="${H / 2 - 34}" width="240" height="68" rx="6"/><text x="${W / 2}" y="${H / 2 + 8}">DATOS CERRADOS</text></g>
+    const l = T.sub.l, INK2 = '#2b2118';
+    const casa = (x, w, y, c) => `<rect x="${x}" y="${y}" width="${w}" height="${250 - y}" fill="${c}" stroke="${INK2}" stroke-width="2"/>${Array.from({ length: Math.floor((250 - y) / 58) }, (_, j) => Array.from({ length: Math.floor(w / 46) }, (_, i) => `<rect x="${x + 14 + i * 44}" y="${y + 16 + j * 56}" width="22" height="32" fill="#f6ead0" stroke="${INK2}" stroke-width="1.5"/>`).join('')).join('')}`;
+    const gota = (x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -22C10 -6 16 2 16 10A16 16 0 0 1 -16 10C-16 2 -10 -6 0 -22Z" fill="#2f6fa6" stroke="#fffaf0" stroke-width="2.5"/>`;
+    const sens = [[90, 340], [250, 340], [430, 340], [700, 340], [60, 446], [300, 446], [560, 446], [740, 446]];
+    const nube = (x, k) => `<g transform="translate(${x} 58) scale(1.3)"><path d="M-40 14a17 17 0 0 1 6 -33a25 25 0 0 1 45 -5a20 20 0 0 1 24 38z" fill="#3f4c58" stroke="${INK2}" stroke-width="2"/><text y="5" fill="#fff">${esc(l.vez[k])}</text></g>`;
+    // barrio de 6 × 4: se inundan las manzanas donde coinciden tubería vieja y arroyo
+    const VIEJA = [1, 2, 6, 7, 8, 12, 13, 14, 15, 19], FL = { 7: 3, 8: 5, 14: 6, 15: 4 }, cx = k => 94 + (k % 6) * 122, cy = k => 92 + Math.floor(k / 6) * 116;
+    return `<svg class="canal" viewBox="0 0 800 600" role="img" aria-label="${esc(T.sub.area)}">
+      <g class="c-corte">
+        <rect width="800" height="250" fill="#b7dbe4"/><rect class="c-gris" width="800" height="250" fill="#62788a"/>
+        <g class="c-sol"><circle cx="218" cy="62" r="30" fill="#f2b233" stroke="${INK2}" stroke-width="2"/></g>
+        ${casa(20, 150, 90, '#d9b273')}${casa(600, 180, 60, '#cfd9c0')}${casa(270, 280, 20, '#b4553f')}
+        <rect x="270" y="140" width="280" height="110" fill="#fbeecb" stroke="${INK2}" stroke-width="3"/>
+        <g stroke="${INK2}" stroke-width="2"><rect x="290" y="158" width="44" height="42" fill="#cfe6e6"/><path d="M312 158V200M290 179H334" /><path d="M470 140v14m-14 14l6 -14h16l6 14z" fill="#f2b233"/><path d="M356 214h74v28h-74zM350 206h10v38h-10zM426 206h10v38h-10z" fill="#2f6fa6"/><path d="M512 208h28v42h-28z" fill="#fffaf0"/><path d="M526 208v-10h-12" fill="none" stroke-width="4"/></g>
+        <g class="c-carmen"><path d="M463 250v-34q0 -12 14 -12t14 12v34z" fill="#c73a27" stroke="${INK2}" stroke-width="2"/><circle cx="477" cy="191" r="11" fill="#e8b48c" stroke="${INK2}" stroke-width="2"/><path d="M465 191q0 -15 12 -15t12 15q-4 -8 -12 -8t-12 8z" fill="${INK2}"/></g>
+        <g class="c-agua-casa"><rect x="272" y="212" width="276" height="37" fill="#3f86b8" opacity=".82"/><path d="M272 212q12 -7 23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0" fill="none" stroke="#e6f3f8" stroke-width="3"/></g>
+        <g class="c-eti"><rect x="345" y="92" width="150" height="42" rx="13" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="420" y="122">${esc(l.carmen)}</text></g>
+        <g class="c-rain">${Array.from({ length: 60 }, (_, k) => { const x = (k * 137) % 800, y = (k * 71) % 235; return `<line x1="${x}" y1="${y}" x2="${x - 7}" y2="${y + 20}" style="--d:${(k % 9) * .1}s"/>`; }).join('')}</g>
+        <g class="c-veces">${[66, 192, 720].map(nube).join('')}<g><path d="M512 104h272a12 12 0 0 1 12 12v34a12 12 0 0 1 -12 12h-190l-24 22l4 -22h-62a12 12 0 0 1 -12 -12v-34a12 12 0 0 1 12 -12z" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="648" y="141">${esc(l.tecnico)}</text></g></g>
+        <rect y="250" width="800" height="350" fill="#7a5238"/><rect y="250" width="800" height="16" fill="#8f8577" stroke="${INK2}" stroke-width="2"/>
+        <g fill="#5e3d29">${Array.from({ length: 46 }, (_, k) => `<ellipse cx="${(k * 173) % 790 + 5}" cy="${285 + (k * 97) % 305}" rx="${3 + k % 4}" ry="${2 + k % 3}"/>`).join('')}</g>
+        <g class="c-dist"><path class="t" d="M0 340H800M526 340V244"/><path class="a" d="M0 340H800M526 340V244"/><g class="c-eti"><rect x="556" y="277" width="226" height="44" rx="14" fill="#fffaf0" stroke="#2f6fa6" stroke-width="3"/><text x="669" y="308">${esc(l.limpia)}</text></g></g>
+        <g class="c-san"><path d="M0 430H800V510H0Z" fill="#4a3a30" stroke="#a59a8a" stroke-width="9"/><path d="M320 250V432M140 266V432" stroke="#a59a8a" stroke-width="30"/><path d="M320 250V438M140 266V438" stroke="#4a3a30" stroke-width="18"/><rect class="c-sucia" y="446" width="800" height="60" fill="#6f8f5c"/><path class="b" d="M0 476H800"/><path class="sube" d="M320 480V262"/><g class="c-eti"><rect x="556" y="532" width="226" height="44" rx="14" fill="#fffaf0" stroke="#6f8f5c" stroke-width="3"/><text x="669" y="563">${esc(l.sucia)}</text></g></g>
+        <g class="c-sens">${sens.map(([x, y], k) => `<g transform="translate(${x} ${y})" style="--d:${k * .17}s"><circle class="o" r="12"/><circle class="p" r="9"/></g>`).join('')}</g>
+        <g class="c-tapa"><rect y="267" width="800" height="333" fill="#3d291d"/><text x="400" y="440">${esc(l.que)}</text></g>
+        <g class="c-lock"><rect x="230" y="345" width="340" height="150" rx="14" fill="#2b2118" stroke="#c73a27" stroke-width="5"/><path d="M382 400v-14a18 18 0 0 1 36 0v14" fill="none" stroke="#f2b233" stroke-width="7"/><rect x="373" y="400" width="54" height="40" rx="6" fill="#f2b233"/><text x="400" y="475">${esc(l.cerrado)}</text></g>
+      </g>
+      <g class="c-plano">
+        <rect width="800" height="600" fill="#a59a8a"/>
+        ${Array.from({ length: 24 }, (_, k) => `<g transform="translate(${cx(k)} ${cy(k)})"><rect x="-52" y="-49" width="104" height="98" rx="7" fill="#efe3c6" stroke="${INK2}" stroke-width="2"/>${VIEJA.includes(k) ? '<rect class="v" x="-51" y="-48" width="102" height="96" rx="6" fill="#c4563f"/>' : ''}<g class="tejado" fill="none" stroke="${INK2}" stroke-width="1.5" opacity=".4"><path d="M-38 -34h30v26h-30zM8 -34h30v26h-30zM-38 10h30v26h-30zM8 10h30v26h-30z"/></g></g>`).join('')}
+        <path class="rio" d="M-10 60C120 70 130 210 220 208S330 230 336 320S440 330 466 330S480 420 580 448S700 470 810 440"/>
+        ${Object.entries(FL).map(([k, n]) => `<rect class="cruce" x="${cx(k) - 56}" y="${cy(k) - 53}" width="112" height="106" rx="9"/>`).join('')}
+        <g class="gotas">${Object.entries(FL).map(([k, n]) => `${gota(cx(k), cy(k) + 2, 1.25)}<text x="${cx(k)}" y="${cy(k) + 21}" fill="#fff">${n}</text>`).join('')}
+          <g class="c-eti"><rect x="${cx(14) - 58}" y="${cy(14) + 32}" width="116" height="36" rx="18" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="${cx(14)}" y="${cy(14) + 58}">${esc(l.carmen)}</text></g></g>
+        <g class="ley"><rect y="514" width="800" height="86" fill="#fffaf0"/><path d="M0 514H800" stroke="${INK2}" stroke-width="3"/>
+          <g class="g1">${gota(32, 560, .9)}<text x="56" y="566">${esc(l.casas)}</text></g><g class="g2"><rect x="266" y="542" width="34" height="32" rx="5" fill="#c4563f" stroke="${INK2}" stroke-width="2"/><text x="308" y="566">${esc(l.viejas)}</text></g><g class="g3"><path d="M512 558q10 -14 20 0t20 0" fill="none" stroke="#3b8ed0" stroke-width="10" stroke-linecap="round"/><text x="564" y="566">${esc(l.arroyo)}</text></g></g>
+      </g>
     </svg>`;
   }
-  V.subsuelo = () => `
+  V.subsuelo = () => { const t = T.sub, last = t.pasos.length - 1; return `
     <section class="canal-page">
-      <div class="canal-stage"><div class="canal-fig">${canalSvg()}<div class="canal-count" id="canalCount" aria-hidden="true"></div></div></div>
+      <div class="canal-stage"><div class="canal-fig ${SUB[0]}"><p class="canal-cap ui" id="canalCap">${t.corte}</p>${canalSvg()}</div></div>
       <div class="canal-steps">
-        ${CANAL.map((s, i) => `<div class="cstep" data-i="${i}"><div class="cstep-in">
-          <p class="kicker">${esc(s.k)}</p>${s.h ? `<h${i ? 2 : 1}>${esc(s.h)}</h${i ? 2 : 1}>` : ''}
-          ${s.n && typeof s.n === 'number' ? `<p class="big-n">${s.n.toLocaleString('es-ES')} <small>${s.u}</small></p>` : ''}
+        ${t.pasos.map((s, i) => `<div class="cstep" data-i="${i}"><div class="cstep-in">
+          <p class="kicker">${esc(s.k)}</p><h${i ? 2 : 1}>${esc(s.h)}</h${i ? 2 : 1}>
           <p>${esc(s.t)}</p>
-          ${i === CANAL.length - 1 ? `<div class="row" style="margin-top:1rem"><a class="btn" href="#juego-buscar-las-cosquillas/actividad">Jugar a buscar las cosquillas</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">Leer el texto completo</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">¿Datos que sí son abiertos? <a href="#aprender/dato">AEMET OpenData, datos de calidad del aire de Madrid…</a></p>` : ''}
+          ${s.n ? `<p class="big-n">${s.n.toLocaleString(t.loc)} <small>${esc(s.u)}</small></p><p class="big-c hand">${esc(s.c)}</p>` : ''}
+          ${i ? '' : `<p class="canal-ve hand">${t.seguir} <span aria-hidden="true">↓</span></p>`}
+          ${i === last ? `<div class="row" style="margin-top:1rem"><a class="btn" href="#juego-buscar-las-cosquillas/actividad">${t.jugar}</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">${t.leer}</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">${t.abiertos} <a href="#aprender/dato">${t.abiertosA}</a></p>` : ''}
         </div></div>`).join('')}
       </div>
-      <a class="back-city ui" href="#inicio">↑ Volver a la calle</a>
-    </section>`;
+      <a class="back-city ui" href="#inicio">↑ ${t.volver}</a>
+    </section>`; };
   function mountSubsuelo() {
     const fig = $('.canal-fig');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
-      const i = +e.target.dataset.i; fig.dataset.step = i;
+      const i = +e.target.dataset.i; fig.className = `canal-fig ${SUB[i]}`; $('#canalCap').textContent = SUB[i].startsWith('plano') ? T.sub.plano : T.sub.corte;
       $$('.cstep').forEach(s => s.classList.toggle('on', s === e.target));
-    }), { rootMargin: '-45% 0px -45% 0px' });
+    }), { rootMargin: matchMedia('(max-width: 820px)').matches ? '-72% 0px -22% 0px' : '-45% 0px -45% 0px' });
     $$('.cstep').forEach(s => io.observe(s));
-    fig.dataset.step = 0;
   }
 
   // ---------------------------------------------------------------- láminas: recortes de la ciudad
@@ -602,6 +627,9 @@
       <g class="rm-kite"><path d="M362 118 C380 90 368 60 392 30" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M392 2 L410 24 L392 52 L374 24 Z" fill="#f2b233" stroke="#fff" stroke-width="2"/><path d="M374 24 L410 24 M392 2 L392 52" stroke="#fff" stroke-width="1"/></g>
     </svg>`;
   };
+  // Qué es el panel «Conexiones», explicado en la portada de Pensar
+  const cxExplica = () => `<aside class="cx-ex"><h2>${ICO} ${T.cx.tab}</h2><p>${T.cx.ex}</p>
+      <button type="button" class="ui" ${nudo('tema', 'derecho')}>${T.cx.exB}</button></aside>`;
   V.pensar = () => `
     <section class="band pensar"><div class="wrap band-grid deco">
       <div>
@@ -609,7 +637,7 @@
         <p class="lead">Las infraestructuras son derechos, no cosas. Pensar el <em>derecho a las infraestructuras</em> exige, sin embargo, de una modesta aventura:</p>
         <ol class="aventura">${RECO.map(r => `<li><a href="#pensar" data-go="reco-${r.n}" class="${r.c}"><span class="av-n">${r.n}</span><span class="av-t">${esc(r.p)}</span></a></li>`).join('')}</ol>
       </div>
-      ${rutaMap()}
+      <div class="pensar-lado">${rutaMap()}${cxExplica()}</div>
     </div></section>
     <div class="wrap recos">
       ${RECO.map(recoBlock).join('')}
@@ -630,7 +658,6 @@
     if (pk) games = `<div class="end-block"><h2>Los juegos para pensar ${esc(PARTS[pk].t.split(' ')[1])}</h2><ol class="baraja mini">${js.map(naipe).join('')}</ol></div>`;
     else if (id === 'jugar-con') games = `<div class="end-block"><h2>Siete juegos para salir a la calle</h2><p class="cc-games big">${C.juegos.map(gchip).join('')}</p></div>`;
     else if (js.length) games = `<div class="end-block"><h2>Para practicarlo</h2><p class="cc-games big">${js.map(gchip).join('')}</p></div>`;
-    const nr = C.recursos.filter(r => !r.id.startsWith('img-') && r.temas.includes(t.id)).length;
     const nrr = next && recoOf(next.id);
     const nx = next ? nextLink(`#capitulo-${next.id}`, `Capítulo ${next.num}${nrr !== r ? ` · Recorrido ${nrr.n}` : ''}`, esc(next.title), 'pensar') : nextLink('#jugar', 'Y ahora', 'A jugar con las infraestructuras', 'jugar');
     return `
@@ -647,7 +674,7 @@
       <div class="wrap narrow page-body">
         <div class="prose with-notes">${body}${fig(t.hero)}</div>
         ${games}
-        <p class="pills">${nr ? `<a href="#aprender/${t.id}">${nr} lectura${nr > 1 ? 's' : ''} y recursos de este capítulo</a>` : ''}<a href="#visor-${t.pages[0]}">Verlo en el libro (${range(t.pages)})</a></p>
+        ${tira('tema', t.id)}
         ${nx}
       </div>
     </article>`;
@@ -733,6 +760,7 @@
           <button class="btn ghost" type="button" id="printBtn">Imprimir la ficha</button>
         </div>
         ${nextLink(`#juego-${j.id}/actividad`, 'Siguiente', 'Jugar aquí', j.part)}
+        ${tira('juego', j.id)}
       </div>
     </article>`;
   };
@@ -742,10 +770,14 @@
     <article class="game ${j.part}">
       ${gameHead(j, 'actividad')}
       <div class="wrap page-body">
-        <div class="activity ${j.part}" id="act"></div>
+        ${salida(j)}
         <div class="narrow-head">
-          <div class="row" style="margin-top:1.6rem"><button class="btn stamp" type="button" id="doneBtn" aria-pressed="${played()[j.id] ? 'true' : 'false'}">${doneLabel(played()[j.id])}</button></div>
+          <div class="row" style="margin-top:1.6rem"><button class="btn stamp" type="button" id="doneBtn" aria-pressed="${played()[j.id] ? 'true' : 'false'}">${doneLabel(played()[j.id])}</button><a class="ver-huella ui" id="verHuella" href="#inicio"${played()[j.id] ? '' : ' hidden'}>${T.ciudad.ver} →</a></div>
+        </div>
+        ${calentar(j)}
+        <div class="narrow-head">
           ${nextLink(`#juego-${j.id}/texto`, 'Siguiente', 'Leer el texto del libro', j.part)}
+          ${tira('juego', j.id)}
         </div>
       </div>
     </article>`;
@@ -754,7 +786,6 @@
     const i = C.juegos.indexOf(j), next = C.juegos[i + 1];
     const steps = j.steps ? `<ol class="steps">${j.steps.map(s => Array.isArray(s) ? `<li><h3>${esc(s[0])}</h3><p>${md(s[1])}</p></li>` : `<li><p>${md(s)}</p></li>`).join('')}</ol>` : '';
     const sub = (j.sub || []).map(b => `<h2>${esc(b.h)}</h2>${b.list ? `<ol class="four">${b.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : paras(b.paras)}`).join('');
-    const rs = j.recursos.map(r => BY.rec[r]).filter(Boolean);
     return `
     <article class="game ${j.part}">
       ${gameHead(j, 'texto')}
@@ -767,27 +798,96 @@
           ${paras(j.after)}
           ${j.imgs.map(x => fig(x)).join('')}
         </div>
-        ${rs.length ? `<div class="end-block"><h2>Para seguir jugando</h2><ul class="plain-list">${rs.map(r => `<li>${ext(r.url, esc(r.title))}${r.by ? ` <span class="muted">· ${esc(r.by)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
-        <p class="pills"><a href="#capitulo-${j.tema}">Capítulo: ${esc(BY.tema[j.tema].title)}</a><a href="#visor-${j.pages[0]}">Verlo en el libro (${range(j.pages)})</a></p>
         ${next ? nextLink(`#juego-${next.id}`, `Juego ${next.num}`, esc(next.title), next.part) : nextLink('#aprender', 'Para terminar', 'Seguir aprendiendo', 'aprender')}
+        ${tira('juego', j.id)}
       </div>
     </article>`;
   };
 
   function mountJuego(j, sub) {
     if (sub === 'actividad') {
-      ACT[j.activity]($('#act'), j);
-      $('#doneBtn').addEventListener('click', e => {
-        const p = played(); p[j.id] = !p[j.id]; store.set('jugados', p);
-        e.currentTarget.setAttribute('aria-pressed', String(!!p[j.id])); e.currentTarget.textContent = doneLabel(p[j.id]);
-        if (p[j.id]) toast(`Juego ${j.num} sellado en vuestro pasaporte`);
-      });
+      const sellar = v => {
+        const p = played(), b = $('#doneBtn'); if (!!p[j.id] === v) return;
+        p[j.id] = v; store.set('jugados', p); nueva = v ? j.id : null;
+        b.setAttribute('aria-pressed', String(v)); b.textContent = doneLabel(v); $('#verHuella').hidden = !v;
+        if (v) toast(`Juego ${j.num} sellado en vuestro pasaporte`);
+      };
+      mountSalida(j); mountCalentar(j);
+      $('#doneBtn').addEventListener('click', () => sellar(!played()[j.id]));
     } else if (!sub) {
       $('#printBtn').addEventListener('click', () => window.print());
     }
   }
 
   // ---------------------------------------------------------------- actividades
+  // Cada juego es una salida a la calle (calle.js) con sus herramientas (ACT). Los juegos en pantalla (juegos.js y grupo.js) quedan para calentar.
+  const JT = { 'sacar-a-la-luz': 'luz', hablar: 'hablar', complicidades: 'cancha', 'buscar-las-cosquillas': 'cosq', 'hacer-mapas': 'mapas', controversias: 'mesa', 'echar-a-volar': 'volar' };
+  // Los juegos en pantalla se juegan en grupo (grupo.js); la versión en solitario queda para ensayar
+  const modo = () => store.get('modo', 'grupo');
+  function pantalla(j) {
+    return `<section class="activity jg ${j.part}" aria-labelledby="jgT">
+      <header class="jg-h" id="jgH"></header>
+      <div id="jgG"></div>
+      <div id="jg"></div>
+      <div class="jg-fin" id="jgFin" hidden></div>
+    </section>`;
+  }
+  function cabecera(j) {
+    const a = T.act, m = modo(), t = T[JT[j.id]], x = m === 'grupo' ? t.g : t;
+    $('#jgH').innerHTML = `<p class="jg-k ui"><b>${a.pantalla}</b> ${m === 'grupo' ? a.grupo.gente : a.grupo.sola} · ${put(a.tiempo, { n: x.min || t.min })}</p>
+      <div class="jg-modo" role="group" aria-label="${esc(a.grupo.modo)}">${['grupo', 'solo'].map(k => `<button type="button" data-m="${k}" aria-pressed="${k === m}">${a.grupo[k]}</button>`).join('')}</div>
+      <h2 id="jgT">${esc(t.t)}</h2><p class="jg-i">${esc(x.intro || t.intro)}</p>
+      <div class="jg-como"><h3>${a.como}</h3><ol>${x.pasos.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`;
+  }
+  function mountPantalla(j) {
+    let clean = null;
+    const box = $('#jgFin');
+    const start = foco => {
+      if (clean) clean(); clean = null; cabecera(j);
+      const old = $('#jg'), el = old.cloneNode(false); old.replaceWith(el); box.hidden = true; // caja nueva: sin oyentes de la partida anterior
+      const og = $('#jgG'), eg = og.cloneNode(false); og.replaceWith(eg);
+      const base = { $, $$, esc, store, T, reduce, copy }, h = {
+        ...base,
+        refresh: () => { if ($('#act')) mountHerramienta(j); },
+        fin: (txt, quiet) => {
+          box.innerHTML = `<h3 class="hand">${T.act.pasado}</h3><p>${esc(txt)}</p><div class="row"><button class="btn small" type="button" data-calle>${T.act.grupo.aLaCalle}</button><button class="btn ghost small" type="button" data-otra>${T.act.otra}</button></div>`;
+          box.hidden = false; $('[data-otra]', box).addEventListener('click', () => { start(); $('.jg').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
+          $('[data-calle]', box).addEventListener('click', () => { const d = $('#saT'); d.tabIndex = -1; d.focus({ preventScroll: true }); $('.sa').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); });
+          if (quiet) return;
+          setTimeout(() => { if (box.isConnected) box.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'nearest' }); }, reduce() ? 0 : 900);
+        }
+      };
+      if (modo() === 'grupo') {
+        const R = window.RI_GRUPO({ ...base, fin: h.fin }); h.observatorio = R.observatorio;
+        h.grupo = R.panel(eg, j.id, (sel, abre) => { start(); const d = $('.gr-m'); if (abre && d) d.open = true; const f = $(`#jgG ${sel}`); if (f) f.focus({ preventScroll: true }); });
+      }
+      clean = window.RI_JUEGOS(h)[j.id](el);
+      if (foco) $(`[data-m="${modo()}"]`).focus({ preventScroll: true });
+    };
+    $('#jgH').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== modo()) { store.set('modo', b.dataset.m); start(true); } });
+    start();
+  }
+  const H = () => ({ $, $$, esc, store, T, reduce });
+  // La herramienta de cada juego va en el momento en que hace falta: durante el paseo o al ponerlo en común
+  const EN_CALLE = { 'sacar-a-la-luz': 1, complicidades: 1, 'buscar-las-cosquillas': 1 };
+  function salida(j) {
+    const c = T.act.calleT[j.id], caja = `<details class="calle ${j.part}"><summary><span class="calle-t">${esc(c[0])}</span><span class="calle-p">${esc(c[1])}</span></summary><div id="calleBox"></div></details>`;
+    if (j.id === 'echar-a-volar') return window.RI_CALLE(H()).html(j, { antes: caja });
+    return window.RI_CALLE(H()).html(j, EN_CALLE[j.id] ? { calle: caja, comun: j.id === 'sacar-a-la-luz' ? `<details class="calle ${j.part}"><summary><span class="calle-t">${T.luz.comun.t}</span><span class="calle-p">${esc(T.luz.comun.p)}</span></summary><div id="comunBox"></div></details>` : '' } : { comun: caja });
+  }
+  const calentar = j => `<details class="calle caldo ${j.part}"><summary><span class="calle-t">${T.salida.ui.calentar}</span><span class="calle-p">${esc(put(T.salida.ui.calentarP, { t: T[JT[j.id]].t }))}</span></summary><div class="caldo-b"></div></details>`;
+  function mountHerramienta(j) {
+    const el = document.createElement('div'); el.className = 'activity'; el.id = 'act'; $('#calleBox').replaceChildren(el);
+    if (j.id === 'buscar-las-cosquillas') window.RI_JUEGOS(H()).preguntas(el); else ACT[j.activity](el, j);
+  }
+  function mountSalida(j) {
+    const c = $('#comunBox');
+    window.RI_CALLE(H()).mount($('.sa'), j, P => { if (c) { c.replaceChildren(); window.RI_GRUPO(H()).comun(c, P); } });
+    const d = $('.sa .calle'); d.addEventListener('toggle', () => { if (d.open && !$('#act')) mountHerramienta(j); });
+  }
+  function mountCalentar(j) {
+    const d = $('.caldo'); d.addEventListener('toggle', () => { if (d.open && !$('.jg')) { $('.caldo-b').innerHTML = pantalla(j); mountPantalla(j); } });
+  }
   const ACT = {};
 
   // 1. Sacar a la luz: bingo de infraestructuras + etiquetar el grabado de Broadway
@@ -970,59 +1070,6 @@
     window.addEventListener('hashchange', () => { if (running) { tick(); stop(); } }, { once: true });
   };
 
-  // 4. Buscar las cosquillas: cruzar capas de datos (inventados) hasta que el mapa hable
-  ACT.cosquillas = (el) => {
-    // Barrio imaginario de 6×4 manzanas. Los datos son ficticios y sirven para practicar el cruce.
-    const year = [1912, 1925, 1931, 1958, 1972, 1990, 1908, 1919, 1949, 1966, 1985, 2004, 1915, 1928, 1954, 1979, 1998, 2011, 1960, 1971, 1983, 1995, 2006, 2015];
-    const river = [0, 1, 6, 7, 12, 13, 14];
-    const floods = year.map((y, k) => Math.max(0, Math.round((2020 - y) / 14 + (river.includes(k) ? 3 : 0) - 2 + ((k * 7) % 3) - 1)));
-    const ON = store.get('capas', { floods: true, age: false, river: false });
-    el.innerHTML = `
-      <h3>Cruzar los datos, como Carmen</h3>
-      <p class="help">Un barrio imaginario de 24 manzanas. <span class="ficticio">Datos inventados para jugar</span> Activad y desactivad las capas. Con una sola capa, cada inundación parece un problema de cada vecina. ¿Qué pasa cuando las cruzáis?</p>
-      <div class="layers">
-        <label><input type="checkbox" data-l="floods"> 💧 Partes por inundación (2010-2020)</label>
-        <label><input type="checkbox" data-l="age"> 🕰️ Antigüedad de la red de saneamiento</label>
-        <label><input type="checkbox" data-l="river"> 〰️ Antiguo curso de un arroyo subterráneo</label>
-      </div>
-      <div class="city" id="city"></div>
-      <div class="result" id="speak" aria-live="polite"></div>
-      <h3 style="margin-top:2rem">Y ahora, dejemos de imaginar</h3>
-      <p class="help">Elegid una infraestructura de vuestra ciudad y averiguad, una por una, estas preguntas. Cada «no» es una cosquilla pendiente.</p>
-      <ol class="steps" style="margin-top:.5rem">
-        <li><p>¿Se pueden consultar los planos de la red en vuestro barrio?</p></li>
-        <li><p>¿Publica la empresa o la administración responsable sus datos de funcionamiento como <a href="#aprender/dato">datos abiertos</a> (descargables, con licencia libre, en formatos que se puedan abrir)?</p></li>
-        <li><p>¿Con qué otros datos se pueden cruzar? Lluvias (AEMET OpenData), padrón, renta, fechas de construcción, quejas vecinales…</p></li>
-        <li><p>¿Quién más tiene el mismo problema? ¿Dónde os vais a juntar para ponerlo en común?</p></li>
-      </ol>`;
-    const city = $('#city', el);
-    const draw = () => {
-      $$('.layers input', el).forEach(i => { i.checked = !!ON[i.dataset.l]; });
-      city.innerHTML = year.map((y, k) => {
-        const old = (2020 - y) / 112;
-        const bg = ON.age ? `rgb(${Math.round(240 - 70 * old)} ${Math.round(236 - 170 * old)} ${Math.round(226 - 170 * old)})` : '';
-        return `<div class="${ON.river && river.includes(k) ? 'river' : ''}" style="${bg ? 'background:' + bg + ';color:' + (old > .6 ? '#fff' : '#222') : ''}" title="Manzana ${k + 1}${ON.age ? ' · red de ' + y : ''}${ON.floods ? ' · ' + floods[k] + ' partes' : ''}">${ON.age ? y : ''}<span class="drops">${ON.floods ? '💧'.repeat(Math.min(floods[k], 6)) : ''}</span></div>`;
-      }).join('');
-      const n = Object.values(ON).filter(Boolean).length;
-      let msg;
-      if (!n) msg = 'Activa alguna capa.';
-      else if (n === 1 && ON.floods) msg = '<b>Una capa:</b> hay inundaciones aquí y allá. Visto así, cada parte es un problema individual que el técnico «soluciona» y vuelve a pasar.';
-      else if (n === 1) msg = '<b>Una capa:</b> sola, esta información no dice gran cosa. Probad a cruzarla con los partes por inundación.';
-      else if (ON.floods && (ON.age || ON.river)) {
-        const xs = year.map(y => 2020 - y), m = a => a.reduce((x, y) => x + y, 0) / a.length;
-        const mx = m(xs), my = m(floods); let sxy = 0, sx = 0, sy = 0;
-        xs.forEach((x, k) => { sxy += (x - mx) * (floods[k] - my); sx += (x - mx) ** 2; sy += (floods[k] - my) ** 2; });
-        const rr = sxy / Math.sqrt(sx * sy);
-        const rv = m(river.map(k => floods[k])), nr = m(floods.filter((_, k) => !river.includes(k)));
-        msg = `<b>¡El mapa habla!</b> ${ON.age ? `A red más antigua, más inundaciones (correlación ${rr.toFixed(2)}). ` : ''}${ON.river ? `Sobre el antiguo arroyo hay ${rv.toFixed(1)} partes por manzana, frente a ${nr.toFixed(1)} en el resto. ` : ''}No era un problema de tuberías sueltas: «a dotaciones más antiguas, mayor la pérdida de derechos». Habéis dado con las cosquillas de la infraestructura.`;
-      } else msg = 'Dos capas, pero falta la que recoge el problema: añadid los partes por inundación.';
-      $('#speak', el).innerHTML = msg;
-      store.set('capas', ON);
-    };
-    $$('.layers input', el).forEach(i => i.addEventListener('change', () => { ON[i.dataset.l] = i.checked; draw(); }));
-    draw();
-  };
-
   // 5. Hacer mapas: mapa colectivo con Leaflet + OpenStreetMap, exportable a GeoJSON
   ACT.mapa = (el) => {
     const K = { problema: ['Problema', '#b5242a'], sueno: ['Sueño o aspiración', '#2f6fbf'], recurso: ['Recurso o infraestructura escondida', '#1f7a55'], injusticia: ['Injusticia', '#1b1b1b'], alegria: ['Alegría', '#e0a019'] };
@@ -1092,7 +1139,7 @@
         ['Protocolo por alta contaminación', 'norma'], ['Directiva europea de calidad del aire', 'norma'], ['Zonas de bajas emisiones', 'norma']] },
       libre: { t: 'Nuestra controversia', pool: [] }
     };
-    const S = store.get('mesa', { sc: 'aire', sel: {}, voz: {}, custom: [], titulo: '' });
+    const S = store.get('mesa', { sc: 'libre', sel: {}, voz: {}, custom: [], titulo: '' });
     const KN = { humano: 'Personas y colectivos', cosa: 'Cosas, artilugios e instrumentos', dato: 'Datos y mediciones', norma: 'Leyes, normas y protocolos' };
     el.innerHTML = `
       <h3>¿Quién se sienta a la mesa?</h3>
@@ -1142,7 +1189,7 @@
     const COMO = ['¡Mutantes! ¿Y si el barrio entero fuera {x}?', 'Sentad a la mesa a {x} con {y}. ¿Qué podrían hacer juntos?', 'Mudad el problema de sitio: ¿qué pasaría si {x} saliera a la calle?', 'Diseñad una infraestructura para hacernos cargo de {x}: ¿quién se junta, dónde, con qué datos?'];
     const S = store.get('volar', { x: INF[0], a: 0, b: 0, c: 0, y: INF[1] });
     el.innerHTML = `
-      <h3>C. Cómo reclamar…</h3>
+      <h3>Cómo reclamar…</h3>
       <p class="help">La guía termina con dos sugerencias, las bibliotecas y los colegios, y deja la tercera abierta. Elegid (o escribid) una infraestructura de vuestro barrio y tirad los dados: saldrá un reto para pensar <em>con</em>, otro para pensar <em>desde</em> y otro para pensar <em>como</em> ella.</p>
       <div class="row"><label for="vx">Cómo reclamar</label><input type="text" id="vx" list="vlist" style="width:auto;flex:1;min-width:14rem"><datalist id="vlist">${INF.map(i => `<option value="${esc(i)}">`).join('')}</datalist><button class="btn" type="button" id="roll">🎲 Tirar los dados</button></div>
       <div class="dice" id="dice"></div>
@@ -1189,10 +1236,11 @@
       <nav class="estante" aria-label="Recursos por tipo">${Object.entries(KIND).map(([k, t], i) => `<a href="#aprender/${k}" class="lomo k-${k}" style="--h:${[92, 78, 86, 70, 96, 82][i]}%;--t:${[0, -3, 2, 0, -2, 4][i]}deg"><span>${t}</span><b>${n(k)}</b></a>`).join('')}</nav>
     </div></section>`;
   }
+  let aprF = null;
   V.aprender = arg => {
     const f = { origin: 'todos', kind: 'todos', q: '', tema: null };
     if (arg && BY.tema[arg]) f.tema = arg; else if (arg && KIND[arg]) f.kind = arg; else if (arg === 'nuevo' || arg === 'libro') f.origin = arg;
-    setTimeout(() => mountAprender(f), 0);
+    Object.assign(f, (history.state || {}).apr); aprF = f; // al volver atrás se recuperan los filtros de esa visita
     return `
     ${aprBand('recursos')}
     <div class="wrap apr">
@@ -1200,7 +1248,7 @@
       <div class="filtros ui">
         <div class="seg kinds" data-f="kind" role="group" aria-label="Tipo de recurso"><button type="button" data-v="todos">Todo</button>${Object.entries(KIND).map(([k, n]) => `<button type="button" data-v="${k}" class="k-${k}">${n}</button>`).join('')}</div>
         <div class="seg" data-f="origin" role="group" aria-label="Procedencia"><button type="button" data-v="todos">Todos</button><button type="button" data-v="libro">Los del libro</button><button type="button" data-v="nuevo">Nuevos</button></div>
-        <input type="search" id="fq" placeholder="Buscar por título, autoría o descripción" aria-label="Buscar recursos">
+        <input type="search" id="fq" placeholder="Buscar por título, autoría o descripción" aria-label="Buscar recursos" value="${esc(f.q)}">
       </div>
       <p class="count ui" id="rcount" aria-live="polite"></p>
       <div id="rlist"></div>
@@ -1209,7 +1257,8 @@
   function mountAprender(f) {
     const box = $('#rlist'); if (!box) return;
     const all = lecturas();
-    const sync = () => {
+    const sync = first => {
+      if (!first) try { history.replaceState({ ...(history.state || {}), apr: { ...f } }, ''); } catch (e) { /* demasiados cambios seguidos */ }
       $$('.filtros [data-f]').forEach(row => $$('button', row).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === f[row.dataset.f]))));
       const q = plain(f.q);
       const items = all.filter(r => (f.origin === 'todos' || r.origin === f.origin) && (f.kind === 'todos' || r.kind === f.kind) && (!f.tema || r.temas.includes(f.tema)) && (!q || plain(`${r.title} ${r.by} ${r.desc}`).includes(q)));
@@ -1224,7 +1273,7 @@
     };
     $$('.filtros [data-f]').forEach(row => row.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f[row.dataset.f] = b.dataset.v; sync(); }));
     $('#fq').addEventListener('input', e => { f.q = e.target.value; sync(); });
-    sync();
+    sync(true);
   }
   function rcard(r) {
     return `<li class="rc k-${r.kind}">
@@ -1233,6 +1282,7 @@
       ${r.by || r.year ? `<p class="rc-by ui">${esc(r.by || '')}${r.by && r.year ? ' · ' : ''}${r.year || ''}</p>` : ''}
       <p class="rc-desc">${esc(r.desc)}</p>
       ${(r.alt || []).length ? `<p class="rc-alt ui">${r.alt.map(a => ext(a[1], esc(a[0]))).join(' · ')}</p>` : ''}
+      ${lazo('rec', r.id)}
     </li>`;
   }
   V.imagenes = () => `
@@ -1321,6 +1371,7 @@
       $('#vLink').innerHTML = sec ? (sec[0] === 'tema' ? `<a href="#capitulo-${sec[1]}">Leer en la web: ${esc(BY.tema[sec[1]].title)} →</a>` : `<a href="#juego-${sec[1]}">Ir al juego: ${esc(BY.juego[sec[1]].title)} →</a>`) : '';
       $('#vPrev').disabled = a <= 1; $('#vNext').disabled = b >= N;
       $$('#vThumbsBox button').forEach(t => t.toggleAttribute('aria-current', sp.includes(+t.dataset.n)));
+      cxSet(...(sec || ['todo', '']));
       history.replaceState(null, '', '#visor-' + a);
     }
     function layout() {
@@ -1389,6 +1440,141 @@
     layout();
   }
 
+  // ---------------------------------------------------------------- conexiones: qué enlaza con qué
+  // Un nodo es ['tema'|'juego'|'rec'|'img'|'todo', id]. Las relaciones se deducen de content.json y de las notas al margen,
+  // así que un recurso, una imagen o un juego nuevos quedan conectados sin tocar nada aquí.
+  const uniq = a => [...new Set(a)];
+  const deNotas = id => Object.values(NOTAS[id] || {}).flatMap(n => n.r || []);
+  const lectsOf = (k, id) => k === 'juego' ? uniq([...BY.juego[id].recursos, ...deNotas(id)]) : uniq([...lecturas().filter(r => r.temas.includes(id)).map(r => r.id), ...deNotas(id)]);
+  // De un juego a otro: los que continúan la misma pregunta
+  const VECINOS = { 'sacar-a-la-luz': ['hablar', 'hacer-mapas'], hablar: ['buscar-las-cosquillas', 'sacar-a-la-luz'], complicidades: ['hacer-mapas', 'sacar-a-la-luz'], 'buscar-las-cosquillas': ['hacer-mapas', 'controversias', 'hablar'], 'hacer-mapas': ['buscar-las-cosquillas', 'controversias'], controversias: ['echar-a-volar', 'hacer-mapas', 'buscar-las-cosquillas'], 'echar-a-volar': ['hablar', 'controversias'] };
+  // El epígrafe de cada conexión: para qué ir de una pieza (de) a otra (k, id). Si no hay uno propio del par, vale el de la pieza de destino
+  const hilo = (de, k, id) => { const H = T.hilos; return (de && H.par[`${de}>${id}`]) || (k !== 'todo' && H[k][id]) || ''; };
+  function enlaces(k, id) {
+    const E = { caps: [], juegos: [], lecturas: [], imgs: [], pags: null, sub: false };
+    if (k === 'tema') {
+      const t = BY.tema[id];
+      Object.assign(E, { juegos: t.juegos, lecturas: lectsOf(k, id), imgs: C.images.filter(i => t.pages.includes(i.page) || i.id === t.hero).map(i => i.id), pags: t.pages, sub: id === 'que-es' || id === 'pensar-como' });
+      E.caps = recoOf(id).temas.filter(x => x !== id);
+    } else if (k === 'juego') {
+      const j = BY.juego[id];
+      Object.assign(E, { caps: uniq([j.tema, ...C.temas.filter(t => t.id !== 'jugar-con' && t.juegos.includes(id)).map(t => t.id)]), juegos: VECINOS[id] || C.juegos.filter(x => x.part === j.part && x.id !== id).map(x => x.id), lecturas: lectsOf(k, id), imgs: j.imgs, pags: j.pages, sub: id === 'buscar-las-cosquillas' });
+    } else if (k === 'rec') {
+      const r = BY.rec[id];
+      Object.assign(E, { caps: uniq([...r.temas, ...C.temas.filter(t => deNotas(t.id).includes(id)).map(t => t.id)]), juegos: C.juegos.filter(j => lectsOf('juego', j.id).includes(id)).map(j => j.id), imgs: BY.img[id] ? [id] : [], pags: r.page ? [r.page] : null });
+    } else if (k === 'img') {
+      const i = BY.img[id];
+      Object.assign(E, { caps: C.temas.filter(t => t.pages.includes(i.page)).map(t => t.id), juegos: C.juegos.filter(j => j.imgs.includes(id)).map(j => j.id), lecturas: BY.rec[id] ? [id] : [], pags: [i.page] });
+    } else Object.assign(E, { caps: C.temas.map(t => t.id), juegos: C.juegos.map(j => j.id), imgs: C.images.map(i => i.id), pags: [1, C.pages.length], sub: true });
+    E.lecturas = E.lecturas.filter(x => BY.rec[x]);
+    return E;
+  }
+  const nudo = (k, id, extra = '') => `data-nk="${k}" data-ni="${id}"${extra}`;
+  const titulo = (k, id) => k === 'todo' ? T.cx.todo : (k === 'tema' ? BY.tema : k === 'juego' ? BY.juego : k === 'rec' ? BY.rec : BY.img)[id].title;
+  const colorOf = (k, id) => k === 'tema' ? 'pensar' : k === 'juego' ? BY.juego[id].part : k === 'rec' ? 'aprender' : 'libro';
+  const pieza = (k, id) => k === 'tema' ? `${T.cx.cap} ${BY.tema[id].num} · ${esc(titulo(k, id))}` : k === 'juego' ? `${T.cx.juego} ${BY.juego[id].num} · ${esc(titulo(k, id))}` : k === 'rec' ? `${esc(titulo(k, id))}${BY.rec[id].by ? `, ${esc(BY.rec[id].by)}` : ''}` : esc(titulo(k, id));
+  const cuantas = E => E.caps.length + E.juegos.length + E.lecturas.length + E.imgs.length + (E.pags ? 1 : 0) + (E.sub ? 1 : 0);
+
+  // Chips de conexión para fichas de recurso, imágenes ampliadas y el cajón de la portada: cada una abre el panel
+  function lazo(k, id, solo) {
+    const E = enlaces(k, id);
+    if (solo) return `<button type="button" class="lazo-b" ${nudo(k, id)}>${ICO} ${T.cx.tab} <b>${cuantas(E)}</b></button>`;
+    const L = [...E.caps.map(x => ['tema', x]), ...E.juegos.map(x => ['juego', x])]; if (!L.length) return '';
+    return `<p class="lazo ui"><span>${k === 'rec' ? (E.juegos.length ? T.cx.sirve : T.cx.aparece) : T.cx.aparece}</span>${(k === 'rec' && E.juegos.length ? L.filter(x => x[0] === 'juego') : L).map(([a, b]) => `<button type="button" class="c-${colorOf(a, b)}" ${nudo(a, b)}>${esc(titulo(a, b))}</button>`).join('')}</p>`;
+  }
+  const ICO = '<svg class="cx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v7a5 5 0 0 0 5 5h5M6 10h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="5" r="3"/><circle cx="18" cy="10" r="3"/><circle cx="18" cy="18" r="3"/></svg>';
+  // Al final de cada página: tres hilos con su epígrafe y la puerta al resto
+  function tira(k, id) {
+    const E = enlaces(k, id), c = T.cx, H = T.hilos;
+    const L = [E.juegos.length && ['juego', E.juegos[0]], E.caps.length && ['tema', E.caps.find(x => T.hilos.par[`${id}>${x}`]) || E.caps[0]], E.lecturas.length && ['rec', E.lecturas[0]]].filter(Boolean);
+    return `<nav class="tira no-print" aria-label="${c.tira}"><p class="hand">${c.tira}</p><div>${L.map(([a, b]) => { const dentro = `<b>${esc(hilo(id, a, b))}</b><small>${pieza(a, b)}</small>`, cl = `class="c-${colorOf(a, b)}"`; return a === 'rec' ? `<button type="button" ${cl} ${nudo(a, b)}>${dentro}</button>` : `<a ${cl} href="#${a === 'tema' ? 'capitulo' : 'juego'}-${b}${a === 'juego' ? '/actividad' : ''}">${dentro}</a>`; }).join('')}</div>
+      <button type="button" class="tira-m ui" ${nudo(k, id)}>${ICO} ${H.todas} (${cuantas(E)})</button></nav>`;
+  }
+
+  let cxBox = null, cxTab = null, cxHere = null, cxTrail = [], cxFrom = null, cxRet = null, cxLeave = null;
+  function cxBuild() {
+    cxTab = document.createElement('button'); cxTab.type = 'button'; cxTab.className = 'cx-tab ui no-print'; cxTab.setAttribute('aria-expanded', 'false'); cxTab.setAttribute('aria-controls', 'cx');
+    cxTab.addEventListener('click', () => cxBox.classList.contains('show') ? cxClose() : cxOpen(...cxHere));
+    cxBox = document.createElement('aside'); cxBox.id = 'cx'; cxBox.className = 'cx no-print'; cxBox.hidden = true; cxBox.setAttribute('role', 'dialog'); cxBox.setAttribute('aria-label', T.cx.tab);
+    document.body.append(cxTab, cxBox);
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-nk]'); if (!b) return; e.preventDefault();
+      const lb = b.closest('.lightbox'); if (lb) $(':scope > button', lb).click();
+      if (b.closest('#cx')) { cxTrail.push([b.dataset.nk, b.dataset.ni]); cxPaint(true); } else cxOpen(b.dataset.nk, b.dataset.ni, b.dataset.ng, b);
+    });
+    cxBox.addEventListener('click', e => {
+      if (e.target.closest('.cx-x')) { cxClose(); return; }
+      if (e.target.closest('.cx-back')) { cxTrail.pop(); cxPaint(true); return; }
+      const a = e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') !== location.hash) cxLeave = { h: location.hash || '#inicio', y: window.scrollY, t: document.title.split(' · ')[0] };
+      if (a) cxClose(true);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && cxBox.classList.contains('show') && !$('.lightbox') && !$('.v-zoom')) cxClose(); });
+  }
+  function cxOpen(k, id, g, from) {
+    cxFrom = from || document.activeElement; cxTrail = [[k, id]]; cxBox.hidden = false; cxPaint(true);
+    requestAnimationFrame(() => cxBox.classList.add('show')); cxTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('cx-on');
+    if (g) { const s = $(`[data-g="${g}"]`, cxBox); if (s) s.scrollIntoView({ block: 'start' }); }
+  }
+  function cxClose(quiet) {
+    if (!cxBox || cxBox.hidden) return;
+    cxBox.classList.remove('show'); cxTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('cx-on');
+    setTimeout(() => { if (!cxBox.classList.contains('show')) cxBox.hidden = true; }, 260);
+    if (!quiet) { if (cxFrom && cxFrom.isConnected && cxFrom !== document.body) cxFrom.focus({ preventScroll: true }); else cxTab.focus({ preventScroll: true }); }
+  }
+  function cxPaint(focus) {
+    const [k, id] = cxTrail[cxTrail.length - 1], c = T.cx, E = enlaces(k, id), prev = cxTrail[cxTrail.length - 2];
+    const o = k === 'tema' ? BY.tema[id] : k === 'juego' ? BY.juego[id] : k === 'rec' ? BY.rec[id] : k === 'img' ? BY.img[id] : null;
+    const here = cxHere && cxHere[0] === k && cxHere[1] === id && k !== 'todo';
+    const kick = k === 'tema' ? `${c.cap} ${o.num}` : k === 'juego' ? `${c.juego} ${o.num}` : k === 'rec' ? KIND1[o.kind] : k === 'img' ? c.img : '';
+    const text = k === 'tema' ? o.lead : k === 'juego' ? o.goal : k === 'rec' ? o.desc : k === 'img' ? [o.by, o.lic].filter(Boolean).join(', ') : c.todoT;
+    const acts = k === 'tema' ? here && /^#cap/.test(location.hash) ? [] : [[`#capitulo-${id}`, c.leer]] : k === 'juego' ? [[`#juego-${id}/actividad`, c.jugar], [`#juego-${id}`, c.ficha], [`#juego-${id}/texto`, c.texto]] : [];
+    const art = k === 'tema' || k === 'juego' ? plate(id, '', 2) : k === 'img' ? `<img class="cx-img" src="${o.img}" alt="${esc(o.alt)}" data-zoom="${id}">` : '';
+    const row = (a, b, n) => { const h = hilo(id, a, b); return `<li><button type="button" class="cx-r c-${colorOf(a, b)}" ${nudo(a, b)}>${a === 'img' ? `<img src="${BY.img[b].img}" alt="" loading="lazy">` : `<span class="cx-n">${n || ''}</span>`}<span>${h ? `${esc(h)}<small>${pieza(a, b)}</small>` : pieza(a, b)}</span></button></li>`; };
+    const grp = (g, body) => body ? `<section class="cx-g g-${g}" data-g="${g}"><h3>${T.hilos.grupos[g]}</h3>${body}</section>` : '';
+    const rl = E.lecturas.map(x => row('rec', x));
+    cxBox.innerHTML = `
+      <div class="cx-top">${prev ? `<button type="button" class="cx-back ui">← ${c.volver} <b>${esc(titulo(...prev))}</b></button>` : `<span class="cx-lab ui">${ICO} ${c.tab}</span>`}<button type="button" class="cx-x" aria-label="${c.cerrar}">×</button></div>
+      <header class="cx-h c-${k === 'todo' ? 'libro' : colorOf(k, id)}">${art}<p class="ui">${kick}${here ? ` · ${c.aqui}` : ''}</p><h2 tabindex="-1">${esc(titulo(k, id))}</h2>${prev && prev[0] !== 'todo' && hilo(prev[1], k, id) ? `<p class="cx-por">${esc(hilo(prev[1], k, id))}</p>` : ''}<p>${esc(text || '')}</p>
+        ${acts.length || (o && o.url) ? `<div class="cx-a">${acts.map(([h, t], i) => `<a class="btn small${i ? ' ghost' : ''}" href="${h}">${t}</a>`).join('')}${k === 'rec' && o.url ? `<a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">${c.abrir} ↗</a>` : ''}</div>` : ''}</header>
+      ${cxTrail.length === 1 ? `<p class="cx-i hand">${c.intro}</p>` : ''}
+      <div class="cx-net">
+        ${grp('caps', E.caps.length && `<ul>${E.caps.map(x => row('tema', x, BY.tema[x].num)).join('')}</ul>`)}
+        ${grp('juegos', E.juegos.length && `<ul>${E.juegos.map(x => row('juego', x, BY.juego[x].num)).join('')}</ul>`)}
+        ${grp('lecturas', k === 'todo' ? `<p class="ui"><a href="#aprender">${c.todasLect} (${lecturas().length})</a></p>` : rl.length && `<ul>${rl.slice(0, 4).join('')}</ul>${rl.length > 4 ? `<details><summary class="ui">${c.mas} ${rl.length - 4}</summary><ul>${rl.slice(4).join('')}</ul></details>` : ''}`)}
+        ${grp('imgs', E.imgs.length && (k === 'todo' ? `<div class="cx-ims">${E.imgs.map(x => `<button type="button" ${nudo('img', x)} aria-label="${esc(BY.img[x].title)}" title="${esc(BY.img[x].title)}"><img src="${BY.img[x].img}" alt="" loading="lazy"></button>`).join('')}</div>` : `<ul>${E.imgs.map(x => row('img', x)).join('')}</ul>`))}
+        ${grp('pags', E.pags && `<a class="cx-pg" href="#visor-${E.pags[0]}"><img src="${pageSrc(E.pags[0])}" alt="" loading="lazy"><span class="ui"><b>${range(E.pags)}</b>${c.visor} →</span></a>`)}
+        ${E.sub ? `<section class="cx-g g-sub"><p class="ui"><a href="#subsuelo">${c.subsuelo} ↓</a></p></section>` : ''}
+      </div>`;
+    cxBox.scrollTop = 0;
+    if (focus) $('h2', cxBox).focus({ preventScroll: true });
+  }
+  // La página (o la doble página del visor) en la que se está
+  function cxSet(k, id) {
+    const same = cxHere && cxHere[0] === k && cxHere[1] === id; cxHere = [k, id];
+    cxTab.innerHTML = `${ICO} <span>${T.cx.tab}</span>${k === 'todo' ? '' : ` <b>${cuantas(enlaces(k, id))}</b>`}`;
+    if (!same && cxBox.classList.contains('show') && cxTrail.length === 1) { cxTrail = [cxHere]; cxPaint(); }
+  }
+  function cxRoute(h) {
+    if (!cxBox) cxBuild();
+    ensureSx(); cxClose(true);
+    const m = h.match(/^(capitulo|juego)-([^/]+)/);
+    if (m && m[1] === 'capitulo' && BY.tema[m[2]]) cxSet('tema', m[2]);
+    else if (m && m[1] === 'juego' && BY.juego[m[2]]) cxSet('juego', m[2]);
+    else if (h === 'subsuelo') cxSet('juego', 'buscar-las-cosquillas');
+    else cxSet('todo', '');
+    // Si se llegó desde el panel, ofrecer la vuelta al punto de lectura
+    if (cxRet) { cxRet.remove(); cxRet = null; }
+    const L = cxLeave; cxLeave = null;
+    if (L && L.h !== '#' + h) {
+      cxRet = document.createElement('p'); cxRet.className = 'cx-ret ui no-print';
+      cxRet.innerHTML = `<a href="${esc(L.h)}">← ${T.cx.regreso} <b>${esc(L.t)}</b></a><button type="button" aria-label="${T.cx.quitar}">×</button>`;
+      $('a', cxRet).addEventListener('click', e => { e.preventDefault(); location.hash = L.h; window.addEventListener('hashchange', () => setTimeout(() => window.scrollTo(0, L.y), 60), { once: true }); });
+      $('button', cxRet).addEventListener('click', () => { cxRet.remove(); cxRet = null; });
+      document.body.append(cxRet);
+    }
+  }
+
   V.notfound = () => `<section class="page"><div class="wrap narrow"><h1>Página no encontrada</h1><p><a href="#inicio">Volver al inicio</a></p></div></section>`;
 
   // ---------------------------------------------------------------- router
@@ -1418,7 +1604,7 @@
     else if (h === 'jugar') html = V.jugar();
     else if ((m = h.match(/^juego-([^/]+)(?:\/(actividad|texto))?$/))) { html = V.juego(m[1], m[2]); nav = 'jugar'; if (BY.juego[m[1]]) after = () => mountJuego(BY.juego[m[1]], m[2]); }
     else if (h === 'aprender/imagenes') html = V.imagenes();
-    else if ((m = h.match(/^aprender(?:\/(.+))?$/))) { html = V.aprender(m[1]); nav = 'aprender'; }
+    else if ((m = h.match(/^aprender(?:\/(.+))?$/))) { html = V.aprender(m[1]); nav = 'aprender'; after = () => mountAprender(aprF); }
     else if (h === 'libro') { html = V.libro(); after = () => $('#citeBtn').addEventListener('click', () => copy($('#cite').textContent)); }
     else if ((m = h.match(/^visor-(\d+)$/)) || h === 'visor') { const n = m ? m[1] : 1; html = V.visor(); nav = 'libro'; after = () => mountVisor(n); }
     else html = V.notfound();
@@ -1427,11 +1613,12 @@
     $$('.modes a').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const t = $('h1', main); document.title = (t && h !== 'inicio' ? t.textContent + ' · ' : '') + 'Reclamar las infraestructuras';
     window.scrollTo(0, 0);
+    cxRoute(h);
     if (after) after();
   }
 
-  fetch('content.json').then(r => r.json()).then(data => {
-    C = data;
+  Promise.all(['content.json', 'interfaz.json'].map(f => fetch(f).then(r => r.json()))).then(([data, textos]) => {
+    C = data; T = textos;
     C.temas.forEach(t => BY.tema[t.id] = t);
     C.juegos.forEach(j => BY.juego[j.id] = j);
     C.images.forEach(i => BY.img[i.id] = i);

@@ -1,0 +1,1067 @@
+{
+  "cx": {
+    "ex": "Everything on this website is linked. Press the “Connections” button, at the bottom right, and pull whichever thread appeals to you: a game, a text, a chapter.",
+    "exB": "Try an example",
+    "tab": "Connections", "cerrar": "Close the connections", "volver": "Back to", "de": "Connections of",
+    "intro": "Each thread tells you what is at the other end. Pull whichever appeals to you most.",
+    "caps": "Chapters", "juegos": "Games", "lecturas": "Readings and resources", "imgs": "Images", "pags": "In the book", "subsuelo": "Go down with Carmen to see why her home floods",
+    "cap": "Chapter", "juego": "Game", "img": "Image", "mas": "See the other", "todo": "The whole book", "todoT": "Three routes, seven games and a library. Tap a piece and follow its connections.",
+    "leer": "Read the chapter", "jugar": "Play", "ficha": "Game card", "texto": "Text from the book", "abrir": "Open the resource", "ampliar": "Enlarge", "visor": "See it in the viewer", "todasLect": "See the whole library",
+    "aqui": "You are here", "regreso": "Pick up where you left off:", "quitar": "Dismiss this notice", "tira": "Keep pulling the thread", "sirve": "Useful for playing", "aparece": "Appears in"
+  },
+  "ciudad": {
+    "cero": "Every game you finish will leave its trace on this street.",
+    "una": "Your trace is already on the street: {n} of 7 games.", "todas": "All seven games! The whole city bears your trace.", "pasaporte": "See the passport",
+    "ver": "See your trace in the city", "jugado": "played", "miradas": "Change how you look"
+  },
+  "act": {
+    "grupo": {
+      "modo": "How you want to play",
+      "grupo": "As a group",
+      "solo": "Practise alone",
+      "gente": "2 to 8 people",
+      "sola": "One person",
+      "titulo": "Your group",
+      "cuantas": "How many of you there are",
+      "sois": "{n} of you",
+      "menos": "One person fewer",
+      "mas": "One person more",
+      "persona": "Person {n}",
+      "nombre": "Name of person {n}",
+      "cartas": "Secret cards: each of you looks only at your own",
+      "moviles": "Do you have several phones?",
+      "movilesT": "Leave this screen where the whole group can see it. On the other phones open this same game, set the same number of people and this code: each of you can then check your card on your own phone.",
+      "clave": "Deal code",
+      "para": "For {p} only",
+      "pasa": "Pass the screen to {p}",
+      "nadie": "Everyone else, look away.",
+      "ver": "See my card",
+      "tapar": "Cover the card",
+      "cerrar": "Back",
+      "aLaCalle": "Now, out into the street"
+    },
+    "cita": ["“", "”"],
+    "pantalla": "On screen", "calle": "Out in the street", "como": "How to play", "tiempo": "About {n} minutes", "pasado": "What happened here?", "otra": "Play again",
+    "calleT": {
+      "echar-a-volar": ["Three dice for going out", "Choose a place in your neighbourhood and roll: you will get a challenge for thinking with it, another from it and another as it."],
+   "sacar-a-la-luz": ["Neighbourhood bingo", "A card to carry on your phone during the walk, and an engraving to mark up as you please."],
+      "hablar": ["Write your own open card", "Fill in the form with a makeshift fix from your neighbourhood and you will get a README ready to publish, with the licence you choose."],
+      "complicidades": ["The eight-region stopwatch", "The tool for going to a real court and timing how long each team spends in each zone."],
+      "buscar-las-cosquillas": ["Four questions for your city", "Choose a real infrastructure and find out how far it lets itself be questioned."],
+      "hacer-mapas": ["The map of your neighbourhood", "A real map for marking problems, dreams and joys, and for joining it with those of the rest of the group."],
+      "controversias": ["Set your own table", "Choose a controversy from your neighbourhood, invite whoever is needed and give each of them a voice."]
+    }
+  },
+  "luz": {
+    "g": {
+      "min": 8,
+      "intro": "Broadway, New York, 1885. It is night and eight infrastructures are hidden in the engraving. Whoever knows where they are does not hold the torch, and whoever holds the torch does not know what to look for.",
+      "pasos": [
+        "Take turns to look at your cards in secret: they say which infrastructures each of you keeps and where they are.",
+        "One person guides by voice, without saying the name: “higher, cold, warmer”. Another moves the torch and taps when they think they have found it.",
+        "Swap roles after each find. Once you have all eight, go out and look for those in your own neighbourhood."
+      ],
+      "carta": "Guide the torch to each of these when it is your turn. You cannot say its name.",
+      "turno": "{a} guides by voice and {b} holds the torch.",
+      "tiene": "{p} has the card.",
+      "donde": {
+        "cables": "At the top, in the centre: they cross the whole sky.",
+        "postes": "In the centre, halfway up, between the buildings.",
+        "farola": "Left of centre, a little below the middle.",
+        "omnibus": "Left of centre, towards the bottom, out on the roadway.",
+        "adoquines": "Right at the bottom, on the ground.",
+        "policia": "At the bottom right, standing in the street.",
+        "toldo": "On the right, above the shop windows.",
+        "sombrilla": "Left of centre, on top of the omnibus."
+      },
+      "fin": "Nobody could have found them alone: one person knew and another looked. The same happens in the street, where each of us sees some infrastructures and misses others. Now walk around the neighbourhood separately, take photos and bring them together afterwards: the outing is laid out step by step further up the page."
+    },
+    "comun": {
+      "t": "Who saw what?",
+      "p": "A list for ticking who found each thing and seeing what each person missed.",
+      "items": [
+        "Drain cover",
+        "Street lamp",
+        "Metro entrance",
+        "Traffic light",
+        "Zebra crossing",
+        "Playground",
+        "Car park",
+        "Café terrace",
+        "Bins on the pavement",
+        "Ramp",
+        "Speed bump",
+        "Shared washing line",
+        "Makeshift aerials and cables",
+        "Tree pit turned garden",
+        "Propped-up umbrella"
+      ],
+      "otra": "Something not on the list?",
+      "otraP": "E.g. a bench made of pallets",
+      "anadir": "Add",
+      "todas": "The whole group saw it",
+      "varias": "Some people saw it",
+      "una": "Only one person saw it",
+      "preg": "If only one person saw something, let them tell the story: why did they notice it? And why did the others miss it?"
+    },
+    "t": "The torch", "min": 4,
+    "intro": "Broadway, New York, 1885. It is night and the street is full of infrastructures nobody looks at. Eight of them are hidden in the engraving.",
+    "pasos": ["Move the torch over the engraving with your mouse or finger. On a keyboard, use the arrow keys.", "Read the clues and click (or press Enter) when you think you have found one.", "Each find stays lit and tells you what it was holding up."],
+    "pista": "Give me a clue", "cuenta": "{n} of 8 brought to light", "fallo": "There seems to be nothing here. Keep looking.", "cerca": "Warm, warmer… you are very close.", "ya": "You had already found that one.", "area": "Engraving in the dark. Use the arrow keys to move the torch and Enter to point.",
+    "tipos": { "p": "City network", "m": "Between public and private", "h": "Humble and inconspicuous" },
+    "obj": {
+      "cables": ["I am up in the sky and look like a cobweb.", "The tangle of wires", "Every telegraph and telephone company strung up its own. Nobody saw the whole, yet it blotted out the sky."],
+      "postes": ["Without me, the cobweb would come down.", "The poles", "They hold up the conversations of an entire city. Hardly anyone remembers the infrastructure that supports another."],
+      "farola": ["By day I do nothing. By night I bring you home.", "The street lamp", "It lengthens the day and makes the street at night possible. We only miss it when it goes out."],
+      "omnibus": ["People who do not know each other share me.", "The horse-drawn omnibus", "Shared transport, with a route and stops, pulled by animals. An infrastructure can also be alive."],
+      "adoquines": ["Everybody treads on me.", "The cobblestones", "What supports “from below” in the most literal sense. Without them, the rest of the scene sinks into the mud."],
+      "policia": ["I am not a thing: I direct the crossing with my hands.", "The person directing the traffic", "Before traffic lights there was a body, some gestures and an agreement. People are infrastructure too."],
+      "toldo": ["I belong to the shop, but I shade the passers-by.", "The awning", "Is it public or is it private? Neither one nor the other: a private property that shelters anyone."],
+      "sombrilla": ["A humble fix: I protect the driver and carry advertising too.", "The coachman's umbrella", "Somebody solved a problem with what they had to hand. The city is made of fixes like this."]
+    },
+    "fin": "All eight were in plain sight, but you had to look for them. That is what an infrastructure is: something that organises life from below and that we only see when it fails or when somebody brings it to light. Now try your own street, where nobody will give you clues."
+  },
+  "hablar": {
+    "g": {
+      "min": 12,
+      "intro": "The bar on the corner holds up its umbrella with a brilliant makeshift fix and you want to open its design. But each of you secretly represents a visitor who needs something different. And one of them does not come with good intentions.",
+      "pasos": [
+        "Look at your card in secret: it says whom you represent and what you want to achieve.",
+        "Discuss the five decisions and agree on them as a group. Defend your interest without saying who you are.",
+        "You have three attempts to make the umbrella speak to all five visitors. Opening the door reveals who is who."
+      ],
+      "carta": "Defend this interest in the discussion, but do not say whom you represent.",
+      "quien": "Who could it be? Nobody knows yet.",
+      "era": "It was {p}.",
+      "queda": "Attempts left: {n}. Talk it over again.",
+      "fuera": "No attempts left.",
+      "rol": {
+        "vecina": "You want to copy the fix this very afternoon. You need to find it online and to understand how it is tied.",
+        "ciega": "You use a screen reader. You need to find it, and you need the explanation to be text, not an image or an odd file.",
+        "lima": "You want to adapt it to catch fog and publish your version. You need permission to modify it and drawings that can be edited.",
+        "coop": "You want to print the manual and sell it at fairs. You need it to be allowed to make money.",
+        "empresa": "You want to keep the new version to yourself. Convince the group that new versions need not carry the same licence. Don't let it show!"
+      },
+      "finA": "You did it by talking. Had you spotted the large company?",
+      "finB": "You are out of attempts and the umbrella still does not speak to everyone. Look now at who was who: which need did you fail to hear, and whom did you listen to too much? Speaking the language of openness is easy. Making yourself understood, not so much. Try again with the cards reshuffled."
+    },
+    "t": "The umbrella that did not speak", "min": 5,
+    "intro": "The bar on the corner holds up its umbrella with a brilliant makeshift fix. You have documented it, but for now it is closed: nobody can ask it anything. Five visitors are about to knock at the door.",
+    "pasos": ["Take the five decisions: each one opens or closes the umbrella a little more.", "Press “Open the door” and see what each visitor can do with your design.", "Change whatever is needed until the umbrella speaks to everyone… and nobody can close it again."],
+    "dec": {
+      "deriv": ["Can it be modified?", { "si": "Yes, let them improve it", "no": "No, only copied" }],
+      "sa": ["Do new versions carry the same licence?", { "si": "Yes, always open", "no": "No need" }],
+      "com": ["Can it be used to make money?", { "si": "Yes", "no": "No" }],
+      "formato": ["How is it explained?", { "foto": "A blurry photo", "cerrado": "A file from expensive software", "abierto": "Editable text and drawings" }],
+      "sitio": ["Where can it be found?", { "cajon": "In a drawer at the bar", "chat": "In our group chat", "repo": "In an open repository" }]
+    },
+    "eles": { "deriv": "Licence", "sa": "Licence", "com": "Licence", "formato": "Legibility", "sitio": "Liberty of access" },
+    "abrir": "Open the door", "lic": "Your licence", "habla": "The umbrella speaks to {n} of 5 visitors", "falta": "Choose an answer to every question.",
+    "globo": ["…", "Mmm…", "Hello?", "I'm making sense!", "Nearly, nearly!", "Ask me anything!"],
+    "vis": {
+      "vecina": ["Rosa, from the bar next door", "Wants to copy the fix this afternoon.", { "ok": "She finds it, understands it and her umbrella no longer blows away.", "sitio": "She cannot find it. The design exists, but only for you.", "formato": "She finds it, but nobody could work out how it is tied." }],
+      "ciega": ["Nuria, who reads with a screen reader", "Wants to know how it works.", { "ok": "The text reads aloud without a hitch. She asks about the knot.", "sitio": "She never comes across it.", "formato": "Her screen reader cannot read that file. Free, but illegible." }],
+      "lima": ["A group from Lima", "Wants to adapt it to catch fog and publish their version.", { "ok": "The fog-catching umbrella now exists! And they credit you.", "sitio": "In Lima nobody knows it exists.", "formato": "They cannot edit the drawings: they would have to start from scratch.", "deriv": "They can copy it, but not publish a different version. End of the game." }],
+      "coop": ["A printing cooperative", "Wants to print the manual and sell it at fairs.", { "ok": "The manual reaches a hundred bars, with your names inside.", "sitio": "They cannot find it.", "formato": "That image cannot be printed properly.", "com": "The licence does not allow commercial uses, not even a cooperative's." }],
+      "empresa": ["A large company", "Wants to improve it and keep the new version all to itself.", { "ok": "It can improve it, but it will have to share its version under the same licence. Nobody is left out.", "cierra": "It has improved it and closed its version. The new umbrella no longer speaks to anyone.", "nada": "It cannot keep it for itself. But look who else you have left out.", "lejos": "It does not even know it exists. It cannot close it, but nobody can open it either." }]
+    },
+    "fin": "A free licence is essential, but not enough: people must also be able to find the design and understand it. Licences, liberties and legibility are the grammar for speaking with infrastructures. The combination you have found, CC BY-SA, is the one this very book uses."
+  },
+  "cancha": {
+    "g": {
+      "min": 5,
+      "intro": "Three teams are playing at once on a single court. Nobody can see everything. Share out the looking, as the book suggests: each person watches just one thing for forty seconds.",
+      "pasos": [
+        "Put the screen where the whole group can see it. Each person has one task and looks only at that.",
+        "Count in silence while the game lasts. No helping one another.",
+        "Write down what each of you saw and bring your views together: the web will appear."
+      ],
+      "tareas": {
+        "rojo": "Count the red team's passes.",
+        "azul": "Count the blue team's passes.",
+        "amarillo": "Count the yellow team's passes.",
+        "senal": "Count how many times someone in white calls out “there!”.",
+        "vacia": "Watch the eight regions: which one stays emptiest?"
+      },
+      "cortas": {
+        "rojo": "Red passes",
+        "azul": "Blue passes",
+        "amarillo": "Yellow passes",
+        "senal": "Calls by white",
+        "vacia": "Emptiest region (1 to 8)"
+      },
+      "area": "Court seen from above, divided into eight regions, with three teams playing at once.",
+      "empezar": "Start watching!",
+      "antes": "Does everyone have a task? Then off you go.",
+      "quedan": "{n} seconds left",
+      "callad": "Time! Nobody say anything yet: write it down first.",
+      "apuntad": "What did each of you see?",
+      "juntar": "Bring the views together",
+      "era": "It was {n}",
+      "eraR": "It was number {n}",
+      "res": "You got {n} of 5 observations right.",
+      "finA": "As a group you saw what nobody could see alone.",
+      "finB": "It isn't easy! Swap tasks and watch again.",
+      "fin": "The lines are the paths of each player, and the dark areas are where most of the play was. That is complicity: an agreement nobody has written down that lets three matches fit on one court. Now go to a real one, with a stopwatch, a notebook and a camera."
+    },
+    "t": "The shared court", "min": 3,
+    "intro": "Three matches at once on a single court, with no referee and no turns. You are the player in white. You have to receive the ball without bumping into people who are playing something else.",
+    "pasos": ["Move your player with the mouse, your finger or the arrow keys.", "First half, without complicity: the ball sets off without warning. Get to where it lands before it does.", "Second half, with complicity: your teammates point out the gap before they pass. Compare."],
+    "ini1": "Start the first half", "ini2": "Start the second half", "p1": "Without complicity", "p2": "With complicity", "pases": "passes received", "choques": "bumps", "area": "Court seen from above. Move the player in white with the arrow keys.",
+    "ahi": "there!", "medio": "Hard, isn't it? Nobody was telling you where the gap was. Now your teammates are going to look at you.", "res": "Result",
+    "finA": "Same court, same legs, but this time there were signals.", "finB": "This time the signals did not get you more passes, but look at what they have left drawn.",
+    "fin": "The threads you can see across the court are the signals they gave you. That is complicity: an infrastructure of glances, gestures and anticipations that can be neither touched nor seen, and that lets three matches fit on one court. Go and look for it on a real one."
+  },
+  "cosq": {
+    "g": {
+      "min": 10,
+      "intro": "Carmen's ground-floor flat has flooded again and the company says it is bad luck. This time the data are shared out among you: old plans, archives and testimonies. On their own they say nothing.",
+      "pasos": [
+        "Look at your data in secret. You cannot show them: you have to tell them.",
+        "Ask one another about the blocks (A3, C2…) and cross what each of you knows. Where do things coincide?",
+        "Choose as a group the six blocks that are going to flood, and let it rain."
+      ],
+      "edad": [
+        "Municipal archive",
+        "Year of each block's pipe. The darkest are the oldest."
+      ],
+      "arroyo": [
+        "Old map",
+        "A stream, now buried, used to run through these blocks."
+      ],
+      "casas": [
+        "Testimonies",
+        "You have knocked on these doors: number of times they have flooded."
+      ],
+      "cuenta": "Tell it in words. Do not show the screen.",
+      "inicio": "Which six blocks will flood tomorrow? Talk it over and mark them.",
+      "poco": "Have you crossed all three kinds of data? Ask one another again.",
+      "otra": "Talk it over again",
+      "fin": "The map speaks! The blocks that flood are those where an old pipe and the buried stream coincide. Each of you had a piece and nobody could have known alone. That is what Carmen did: bring together people with the same problem and cross what each of them knew. We call that finding the ticklish spots."
+    },
+    "t": "The case of Carmen", "min": 5,
+    "intro": "Carmen's ground-floor flat has flooded again. The company says it is bad luck. In this neighbourhood of 24 blocks somebody else has the same problem, and tomorrow it will rain.",
+    "ficticio": "Data invented for the game",
+    "pasos": ["Knock on six doors to ask how many times they have flooded.", "Request data and cross them: you will get some layers and not others.", "Warn the six blocks you think will flood, and let it rain."],
+    "puertas": "Doors left: {n}", "sinpuertas": "No doors left. Try the data.", "vocesA": ["“Three times this winter. I no longer bother with a rug.”", "“They came, said it was fixed, and it happened again.”", "“I thought it was only me.”"], "vocesM": ["“Once, years ago. Gave us a fright.”", "“The odd leak when it really pours.”"], "vocesN": ["“Floods? Never here.”", "“No, but give me Carmen's phone number.”"],
+    "capas": "Request data", "edad": "Age of the network", "arroyo": "Old map: the buried stream", "sensores": "Network sensors",
+    "edadR": "Obtained from the municipal archive. The darker, the older the pipe.", "arroyoR": "Found in the local library, on a map from a century ago.", "sensoresR": "Denied: the sensor data are for the company's exclusive use. You will have to manage without them.", "cerrado": "Closed data",
+    "cruce": "Look at the blocks where an old network and the stream coincide.", "avisar": "Warn the neighbours", "elige": "Choose six blocks: {n} of 6", "llueve": "Let it rain!", "seguir": "Keep investigating", "manzana": "Block", "red": "network from", "partes": "floods", "avisada": "warned", "inundada": "flooded",
+    "res": "You warned {n} of the 6 blocks that flooded.", "poco": "Seen door by door, it looks like bad luck. Request more data, cross them and try again.", "medio": "You are getting closer. Have you crossed the two layers?",
+    "fin": "The map speaks! Neither the age nor the stream is enough on its own: the floods recur where the two coincide. It was not each neighbour's bad luck but a common problem. You have found the infrastructure's ticklish spots, and without the sensor data, which are not open in real life either.",
+    "preg": ["Can the network plans be consulted in your neighbourhood?", "Does the body responsible publish its operating data as open data, downloadable and under a free licence?", "Are there other data to cross them with: rainfall, census, income, construction dates, neighbours' complaints?", "Do you know other people with the same problem, and do you have somewhere to meet?"],
+    "cual": "Our infrastructure", "cualP": "E.g. the lighting on our street", "si": "Yes", "no": "No", "pend": "Ticklish spots pending: {n}. Every “no” is something to reclaim.", "cero": "No ticklish spots pending: go and cross some data!", "fuentes": "Sources of open data"
+  },
+  "mapas": {
+    "g": {
+      "min": 10,
+      "intro": "Each person in the group is a neighbour with a complaint. Told one by one, they sound like private matters. What if you put them on the same map?",
+      "pasos": [
+        "Look at your complaints in secret. Take turns to tell them in your own words and with a little drama, without naming the place.",
+        "The rest of the group guesses which place it is and marks it on the map.",
+        "With all seven in place, trace a quiet street from the school to the park together. Each person adds a stretch."
+      ],
+      "carta": "When it is your turn, tell your complaint in your own words. You cannot name the place.",
+      "lugar": "Secret place:",
+      "habla": "{p} tells their complaint without naming the place.",
+      "otras": "Everyone else: which place is it? Mark it on the map.",
+      "mal": "Not there. Ask for another clue.",
+      "tramo": "Now, a quiet street from the school to the park. {p} adds the next stretch.",
+      "fin": "Now it is time for your own complaints: further up the page you will find the outing and a real map to bring them together."
+    },
+    "t": "Seven complaints and a map", "min": 5,
+    "intro": "Seven neighbours each have a problem of their own. Told one by one, they sound like private matters. What if we put them on the same map?",
+    "pasos": ["Read each complaint and tap the place it talks about on the map.", "With all seven in place, look at the whole: what do they have in common?", "Trace a quiet street from the school to the park, corner by corner, without treading on the problems."],
+    "queja": "Complaint {n} of 7", "mal": "Not there. Read the complaint again.", "plano": "Neighbourhood map",
+    "lug": { "mercado": "Market", "farmacia": "Pharmacy", "kiosco": "Kiosk", "parada": "Bus stop", "salud": "Health centre", "biblio": "Library", "fuente": "Fountain", "cole": "School", "parque": "Park" },
+    "q": [["Rosa, 71", "In front of the market, the light turns red when I am halfway across.", "mercado"], ["Malik, 9", "At the kiosk I get off my scooter. The cars can't see me.", "kiosco"], ["Lola, nurse", "What reaches the door of the health centre is the smoke, not the people.", "salud"], ["Julián, retired", "The fountain has been dry for two summers.", "fuente"], ["Inés, with a pushchair", "The pushchair and I don't both fit on the pavement by the pharmacy.", "farmacia"], ["Bea, student", "I read on the library steps because there is no room inside.", "biblio"], ["Omar, delivery rider", "At the bus stop, cars have clipped my bike twice.", "parada"]],
+    "junto": "Five of the seven complaints fall on the same avenue. They were not five problems: they were one. Now look for another way.", "avenida": "the avenue",
+    "traza": "Tap the corners, one after another, from the school to the park.", "lejos": "You can only move to the next corner.", "ruido": "Not along the avenue: they drive too fast.", "choca": "Here you run into the complaint of {q}. Try another crossing.", "atras": "Undo", "esquina": "Corner",
+    "fin": "That quiet street has always been there, but until you drew it nobody could use it as one. The map has done two things: it has gathered scattered problems into a common one and it has created a new infrastructure. That is why the map is the first infrastructure of our problem."
+  },
+  "mesa": {
+    "g": {
+      "min": 20,
+      "intro": "Is Madrid's air breathable? Share out everything that makes up the problem: people, but also sensors, rules and even the wind. Speak for them and watch the question move elsewhere.",
+      "pasos": [
+        "Look in secret at whom you represent. You are going to speak for them in the first person.",
+        "Take turns to seat someone from your cards at the table and introduce them out loud. If you think they clash with one of yours, say “objection!” and seat yours on your turn.",
+        "When a controversy flares up, one minute for each side. Then the group decides where the question has moved."
+      ],
+      "carta": "You speak for all of these. Imagine what else they would say.",
+      "turno": "It is {p}'s turn: seat someone from your cards and speak in their name.",
+      "dice": "{p}, as “{a}”:",
+      "debate": "{a} speaks for “{x}” and {b} speaks for “{y}”. One minute for each side.",
+      "reloj": "Start the clock",
+      "tiempo": "Time!",
+      "tras": "The rest of the group: who is missing from the table to understand this?",
+      "fin": "Which of the six questions will you keep? Now set your own table with a problem from your neighbourhood."
+    },
+    "t": "The table of the air", "min": 6,
+    "intro": "Is Madrid's air breathable? It sounds like a question with an answer. Seat people, devices, data and rules at the table, and watch the question move elsewhere.",
+    "pasos": ["Tap whoever you want to invite. On sitting down they will have their say.", "When two that have something to argue about coincide, a controversy flares up and the table's question changes.", "Find the six controversies. Nobody is surplus here: you can seat everyone."],
+    "inicio": "Is the air breathable?", "cuenta": "{n} of 6 controversies", "invita": "Invite someone", "dice": "says", "salta": "Controversy", "muda": "The question has moved", "pista": "Who is missing?", "pistaT": "Try bringing these two parties together:", "y": "and", "levantar": "Clear the table",
+    "k": { "h": "People and collectives", "c": "Things and instruments", "d": "Data", "n": "Rules" },
+    "a": {
+      "asma": ["h", "Neighbour with asthma", "I don't need a sensor to know which days are bad."], "activ": ["h", "Activists", "We have been saying for years that they measure where it bothers least."], "ayto": ["h", "City council", "We have a protocol and we apply it."], "ninos": ["h", "Schoolchildren", "Our playground faces the street with the most cars."], "comer": ["h", "City-centre shops", "If you cut off the traffic, who will come and buy?"],
+      "estac": ["c", "Official station", "I measure precisely. But only here, where they put me."], "bajo": ["c", "Low-cost sensor", "I am cheap and a bit imprecise, but I can be on every balcony."], "coche": ["c", "Diesel car", "I was only passing through. Me and thousands of others."], "viento": ["c", "The wind", "When I blow, the problem disappears. Or it moves to another neighbourhood."],
+      "abier": ["d", "Open air data", "Anyone can download me. You have to know how to read me."], "ubic": ["d", "Map of stations", "Look where there are stations and where there are none."],
+      "umbral": ["n", "180 µg/m³ threshold", "Below me, officially, nothing is wrong."], "proto": ["n", "High-pollution protocol", "I am activated when two stations in the same zone raise the alarm."], "zbe": ["n", "Low-emission zone", "I keep some cars out. Around me, the air decides."]
+    },
+    "c": [["asma", "umbral", "Breathable for whom?", "The threshold draws one line and her lungs another. Who decided where to put it?"], ["activ", "ubic", "Where do we measure?", "If the stations are far from the smoke, the official air comes out clean. The map of the sensors is political too."], ["estac", "bajo", "Who can measure?", "One measures very well in a few places; the other, so-so everywhere. Two different maps of the same air."], ["viento", "proto", "Do we solve the problem or wait for the wind?", "The protocol switches off when the weather changes. The cars are still there."], ["comer", "zbe", "Whose street is it?", "We are no longer talking about air, but about how people live and work in the city centre."], ["ninos", "coche", "Why do so many cars drive past a school?", "The question has left the laboratory and arrived at the classroom door."]],
+    "fin": "You began by asking whether the air is breathable and have ended up talking about who measures, where and for whom, and about whose street it is. Nobody has solved the problem, but it is no longer the same one: it has moved and has more people around it. That is what a cartography of controversies is."
+  },
+  "volar": {
+    "g": {
+      "min": 12,
+      "intro": "Instead of the neighbourhood library, the neighbourhood as a library. You are going to move an infrastructure somewhere else as a group and blindfolded: nobody knows what the others are writing until the end.",
+      "pasos": [
+        "Three people each write one piece in secret: what is reclaimed, with whom and where.",
+        "The mix is revealed. Read it out loud and, however absurd it may be, take it seriously.",
+        "Take turns to answer the three questions, talking them over with the group first. Every answer raises the kite, and at the end you get your signed poster."
+      ],
+      "escribe": "{p} writes",
+      "cambia": "{p} can change it",
+      "abrir": "Write my piece",
+      "pide": [
+        "An infrastructure to reclaim",
+        "Someone, or something, to join forces with it",
+        "A place to move it to"
+      ],
+      "articulo": "Start with “the”, “a”, “an”…",
+      "idea": "Give me an idea",
+      "falta": "Write all three pieces blind to reveal the mix.",
+      "contesta": "{p} answers",
+      "firma": "An idea by {p}",
+      "fin": "And it belongs to nobody in particular: it came from joining pieces each of you put in without knowing about the others. Now make another kite with an infrastructure from your own neighbourhood."
+    },
+    "t": "The kite workshop", "min": 6,
+    "intro": "Instead of the neighbourhood library, the neighbourhood as a library. Moving an infrastructure somewhere else gives it new ideas. The more ideas you tie on, the higher your kite will fly.",
+    "pasos": ["Roll the dice until you get a mix that tickles you. You can hold any piece you like.", "Answer the three questions with one sentence each. Every answer ties on a bow and the kite climbs.", "With all three bows you get your poster, ready to print or copy."],
+    "tirar": "Roll the dice", "fijar": "Hold", "suelta": "Release", "propia": "or write your own", "propiaP": "E.g. the Sunday street market", "poner": "Use this one", "rol": ["We reclaim", "together with", "and move it to"], "ysi": "What if {x} joined forces with {y} and moved to {z}?",
+    "x": ["the library", "the school", "the sports centre", "the market", "the health centre", "the bus stop", "the day centre for older people", "the water network", "the neighbourhood radio", "the public wifi"],
+    "y": ["the grandparents", "a chess club", "the night-shift workers", "the music school", "the parents' associations", "the community gardeners", "the football team", "the newly arrived neighbours", "a repair workshop", "the pigeons"],
+    "z": ["an empty plot", "the rooftop", "a moving bus", "the balconies of a street", "the square, at night", "the school playground", "the riverbed", "the benches on the pavement", "a stall at the street market", "the metro platform"],
+    "preg": { "con": ["Thinking with", "What hidden infrastructures would it need to work? Cables, shade, keys, permits…"], "desde": ["Thinking from", "Who would look after it, and with what complicities? Who opens up, who spreads the word, who takes turns?"], "como": ["Thinking as", "If it were an infrastructure for the whole neighbourhood, what right would it sustain?"] },
+    "escribe": "One sentence is enough", "cartel": "Your poster", "titulo": "How to reclaim {x}", "imprimir": "Print the poster", "copiar": "Copy the text", "altura": "Bows tied: {n} of 3", "pie": "Reclaiming Infrastructures",
+    "fin": "Taking flight means losing our fear of imagining, speculating and designing. Your proposal may look like nonsense, but it already has what any infrastructure has: parts, people who look after it and a right to sustain. Show the poster to somebody who might disagree with you."
+  },
+  "hilos": {
+    "grupos": {
+      "caps": "To understand it better",
+      "juegos": "To put it into play",
+      "lecturas": "To read on",
+      "imgs": "To see it",
+      "pags": "In the book"
+    },
+    "todas": "See all the connections",
+    "porque": "You came here to…",
+    "tema": {
+      "derecho": "Start at the beginning: why an infrastructure can be a right",
+      "que-es": "Find out what we call infrastructure and why we only see it when it fails",
+      "hacerse-cargo": "Discover what it means to reckon with a problem without wanting to manage it all",
+      "jugar-con": "Discover why playing is a way of taking things seriously",
+      "pensar-con": "Learn to see infrastructures and to speak with them",
+      "pensar-desde": "Learn to inhabit infrastructures as if they were your friends",
+      "pensar-como": "Imagine infrastructures that reckon with others"
+    },
+    "juego": {
+      "sacar-a-la-luz": "Go out and look for the infrastructures nobody notices",
+      "hablar": "Learn to open up a design so that anyone can use it",
+      "complicidades": "Discover the invisible agreements that make sharing a court possible",
+      "buscar-las-cosquillas": "Investigate with Carmen why her home floods",
+      "hacer-mapas": "Learn to make a map that brings everyone's problems together",
+      "controversias": "Seat everything that makes up a problem at the table",
+      "echar-a-volar": "Imagine another life for an infrastructure in your neighbourhood"
+    },
+    "par": {
+      "derecho>que-es": "You know it can be a right. Now, what exactly is an infrastructure?",
+      "que-es>derecho": "See how a few nets and poles became a right to water",
+      "jugar-con>pensar-con": "First way to play: learning to see what nobody notices",
+      "jugar-con>pensar-desde": "Second way to play: inhabiting the infrastructure with other people",
+      "jugar-con>pensar-como": "Third way to play: inventing new infrastructures",
+      "pensar-con>pensar-desde": "You can see them and speak to them. Now learn to inhabit them",
+      "pensar-desde>pensar-con": "Can't see them yet? Learn to bring them to light first",
+      "pensar-desde>pensar-como": "From inhabiting them to inventing them: take the next step",
+      "pensar-como>pensar-desde": "Before inventing, look at how they are shared and cared for",
+      "que-es>sacar-a-la-luz": "If we only see them when they fail, go and find them before they break",
+      "hacerse-cargo>buscar-las-cosquillas": "See how Carmen reckons with a problem that looked like bad luck",
+      "sacar-a-la-luz>hablar": "You have found a makeshift fix. Learn to describe it so others can use it elsewhere",
+      "sacar-a-la-luz>hacer-mapas": "Put everything you have brought to light on a map",
+      "sacar-a-la-luz>que-es": "Why didn't we see them? Because they were working",
+      "hablar>sacar-a-la-luz": "Nothing to open up? Go and find a makeshift fix on your street",
+      "hablar>buscar-las-cosquillas": "What if the infrastructure won't speak? Find its ticklish spots",
+      "complicidades>sacar-a-la-luz": "From infrastructures you cannot touch to those in plain sight",
+      "complicidades>hacer-mapas": "You have drawn a court. Now draw the whole neighbourhood",
+      "buscar-las-cosquillas>hacer-mapas": "Carmen was not alone: learn to make a map that brings together people with the same problem",
+      "buscar-las-cosquillas>controversias": "What if the company says the data are wrong? Learn to map the argument",
+      "buscar-las-cosquillas>hablar": "Without open data there is no tickling: learn what it takes to open them",
+      "buscar-las-cosquillas>hacerse-cargo": "What Carmen does has a name: reckoning with",
+      "buscar-las-cosquillas>pensar-desde": "Carmen investigates from her flooded home: that is thinking from the infrastructure",
+      "hacer-mapas>buscar-las-cosquillas": "Cross your map with other data until it “speaks”, as Carmen did",
+      "hacer-mapas>controversias": "Do people disagree about what the map shows? Map that too",
+      "controversias>hacer-mapas": "Start with something simpler: a map of places and problems",
+      "controversias>echar-a-volar": "When the question moves, new ideas appear: let them take flight",
+      "controversias>buscar-las-cosquillas": "Missing data at the table? Go and look for them with Carmen",
+      "echar-a-volar>hablar": "Don't leave your idea in a drawer: learn to publish it openly",
+      "echar-a-volar>controversias": "Who would be against your idea? Seat them at the table"
+    },
+    "rec": {
+      "cazadores-nubes": "Read the report that inspired the story of the fog catchers",
+      "el-comercio": "Check whether the water from the nets is safe to drink",
+      "res-64-292": "Read the resolution that made water a human right",
+      "onu-agua-2023": "See how that right has advanced since 2010",
+      "ng-atrapanieblas": "Find out what became of the fog catchers fifteen years on",
+      "ojani-2027": "Meet the people who live by catching fog on the coast of Peru",
+      "right-to-infrastructure": "Read where the idea of the right to infrastructure comes from",
+      "star-1999": "Read the author who taught us that infrastructure shows when it breaks",
+      "larkin-2013": "Discover that infrastructures also make promises and stir emotions",
+      "chachra-2023": "Understand how the water, power and networks you use every day work",
+      "berlant-2016": "Think of the commons as infrastructure for troubling times",
+      "simone-2004": "Discover how people can be infrastructure",
+      "ciudad-escuela": "Visit a project that turned the city into a school",
+      "autobarrios": "See how a group of young people built their own space under a bridge",
+      "free-culture": "Get to know the history of the Madrid projects this guide grew out of",
+      "open-source-pedagogy": "Think of the city as a place for learning in the open",
+      "inteligencias-colectivas": "Be inspired by makeshift fixes from around the world",
+      "creative-commons": "Choose a free licence for your design",
+      "oshwa": "Understand what it takes for an object to be open",
+      "github": "Publish your design where anyone can find it",
+      "caja-herramientas": "Get to know matches without referees and other complicities that work",
+      "petabencana": "See how Jakarta maps its floods with help from its residents",
+      "aemet-opendata": "Get the rainfall data Carmen used",
+      "datos-madrid": "Download real open data and start crossing them",
+      "mapeo-colectivo": "Learn step by step how to make a map as a group",
+      "manual-iconoclasistas": "Pick up ideas and icons for drawing your map",
+      "en-bici": "See a map that invented a network of quiet streets",
+      "cadaveres": "See a map of what the crisis left half-built",
+      "los-madriles": "Explore a map with hundreds of neighbourhood initiatives",
+      "umap": "Make your own digital map, free and shared",
+      "mapping-controversies": "Get to know Bruno Latour's method for drawing arguments",
+      "protocolo-no2": "Read the rule that decides when Madrid's air is bad",
+      "sensor-community": "Build a cheap air sensor and share what it measures",
+      "smart-citizen": "Try an open kit for measuring your surroundings",
+      "mattern-library": "Think of the library as an infrastructure",
+      "mattern-city": "Discover why a city is not a computer",
+      "klinenberg-2018": "Discover what libraries, parks and squares hold up",
+      "procomun": "Find free materials for learning and teaching",
+      "guia-patio": "Learn to transform your school playground",
+      "guia-jane": "Organise a walk to converse with your neighbourhood",
+      "guia-huerto": "Turn an empty plot into a garden",
+      "guia-radio": "Set up a radio station in your neighbourhood",
+      "ubuweb": "Browse a free archive of art and the avant-garde",
+      "monoskop": "Search a collective library of art and thought",
+      "zenodo": "Cite or download this guide from its permanent archive",
+      "internet-archive": "Visit the library that keeps the memory of the Internet"
+    },
+    "img": {
+      "lima": "The hills of Lima that the water did not reach",
+      "atrapanieblas": "How to catch fog with a net and two poles",
+      "madras": "Fetching water from the pump when there is no tap at home",
+      "vls-alzado": "An imaginary infrastructure as large as a landscape",
+      "cupula": "Neighbours building their dome at the Campo de Cebada",
+      "autobarrios": "Young people building their own meeting place",
+      "broadway": "When wires blotted out the New York sky",
+      "tetracleta": "Instructions for joining four bicycles together",
+      "licencias": "The symbols of open licences",
+      "cancha": "Football on a basketball court: same court, another game",
+      "tejearana": "A web of ropes that makes complicities visible",
+      "vls-sinergias": "Water, energy and waste: everything is connected",
+      "madriles": "Hundreds of neighbourhood initiatives on a single map",
+      "coquinaria": "A body made of utensils: thinking as an infrastructure",
+      "iconoclasistas": "A map drawn by many hands in Mexico",
+      "moratalaz": "A neighbourhood that mapped everything it lacked",
+      "palomeras": "The census the neighbours made themselves",
+      "jane": "A city seen from an impossible craft"
+    }
+  },
+  "sub": {
+    "cartel": ["What is", "down here?"],
+    "loc": "en-GB",
+    "seguir": "Keep going down",
+    "volver": "Back up to the street",
+    "jugar": "Investigate with Carmen: play as a group",
+    "leer": "Read the story in the book",
+    "abiertos": "Which data are open?",
+    "abiertosA": "AEMET OpenData, Madrid air quality…",
+    "area": "Illustration of Carmen's home, her street and what lies beneath, changing as the story goes on",
+    "corte": "Carmen's street, sliced like a cake",
+    "plano": "Carmen's neighbourhood, seen from above",
+    "pasos": [
+      {
+        "k": "Carmen's ground-floor flat",
+        "h": "Go down with Carmen",
+        "t": "Let us imagine Carmen, who lives happily in a lovely ground-floor flat. Like almost everyone, she does not think about what lies under her street. Until one day she has to find out."
+      },
+      {
+        "k": "One autumn day",
+        "h": "It rains",
+        "t": "After a torrential downpour, Carmen comes home to find her flat flooded. The sewer in her street has overflowed."
+      },
+      {
+        "k": "And another, and another",
+        "h": "It happens again",
+        "t": "She calls the water company. The technicians assure her it will not happen again. But it does, not once, not twice, but several more times. Bad luck? Carmen decides to look underneath."
+      },
+      {
+        "k": "The first thing she finds",
+        "h": "The water that arrives",
+        "n": 17434,
+        "u": "km of pipes",
+        "c": "Almost halfway round the Earth",
+        "t": "Clean water climbs to her home through a pipe. In Madrid it is managed by a public company, the Canal de Isabel II."
+      },
+      {
+        "k": "A little further down",
+        "h": "The water that leaves",
+        "n": 14018,
+        "u": "km of sewers",
+        "c": "A third of the way round the Earth",
+        "t": "Another network carries off dirty water and rain. When too much falls at once, the sewer fills up and the water looks for a way out: Carmen's drain."
+      },
+      {
+        "k": "Someone is watching",
+        "h": "The sensors know",
+        "n": 19000,
+        "u": "sensors",
+        "c": "Spread over 1,664 locations",
+        "t": "Each yellow light is a sensor reporting how the network is doing. If something fails, it is on record. “The answer must be there,” thinks Carmen."
+      },
+      {
+        "k": "First piece of data",
+        "h": "Who else does it happen to?",
+        "t": "Carmen starts a blog and asks around. Other flooded homes turn up in her neighbourhood. Each drop is one of them, and the number is how many times it has happened. She checks the dates against rainfall data from the State Meteorological Agency."
+      },
+      {
+        "k": "Second piece of data",
+        "h": "Where are the pipes old?",
+        "t": "She looks up the network plans and paints red the blocks with the oldest pipes. There are many, and not all of them flood. Something is missing."
+      },
+      {
+        "k": "Third piece of data",
+        "h": "The map speaks",
+        "t": "On an old map she finds a stream that was buried. There it is! The homes that flood are those where an old pipe and the stream coincide. It was not bad luck: where the pipes are older, people have fewer rights."
+      },
+      {
+        "k": "Now let us stop imagining",
+        "h": "Closed data",
+        "t": "In the real world Carmen could not have done it. The data from those 19,000 sensors are not open: they are for the company's exclusive use, even though it is public. And with closed data there is no way to find the network's ticklish spots."
+      }
+    ],
+    "l": {
+      "carmen": "Carmen",
+      "limpia": "Clean water",
+      "sucia": "Sewer",
+      "sensor": "sensor",
+      "tecnico": "“It won't happen again”",
+      "vez": [
+        "1st time",
+        "2nd time",
+        "3rd time"
+      ],
+      "casas": "Flooded homes",
+      "viejas": "Old pipes",
+      "arroyo": "Buried stream",
+      "cerrado": "CLOSED DATA",
+      "que": "What is down here?"
+    }
+  },
+  "salida": {
+   "ui": {
+    "calle": "In the street",
+    "llevad": "Take with you:",
+    "fases": {
+     "antes": "Before you go out",
+     "calle": "In the street",
+     "comun": "Pooling what you found"
+    },
+    "tareas": "Who does what",
+    "rotar": "Share out differently",
+    "faltan": "If there are fewer of you than tasks, take two each or leave some for another day.",
+    "cuaderno": "The field notebook",
+    "imprimir": "Print the sheet",
+    "sinImpresora": "No printer? Copy the sheet by hand into a notebook. It works just as well.",
+    "hojaA": "Field notebook sheet",
+    "hojaT": "Field notebook · Game {n}",
+    "hojaQ": [
+     "Who",
+     "Where",
+     "When"
+    ],
+    "permiso": "If someone can be recognised in a photo, ask their permission before taking it. With children, ask their family too, or draw instead of photographing.",
+    "hablad": "To talk over as a group",
+    "volver": "Prepare the outing",
+    "calentar": "To warm up before going out, or if it rains",
+    "calentarP": "An on-screen table game: “{t}”. It is optional.",
+    "mural": {
+     "t": "The group's mural",
+     "subir": "Add photos and drawings",
+     "pase": "Look at them together, one by one",
+     "vaciar": "Empty the mural",
+     "seguro": "Sure? Press again to delete them",
+     "priv": "The pictures are not uploaded anywhere: they stay in this browser. To gather those from several phones, send them to the device you will be looking at together and add them from there.",
+     "ver": "Picture {n}",
+     "que": "What is it?",
+     "quien": "Whose is it?",
+     "quitar": "Remove picture {n}",
+     "antes": "Previous",
+     "sig": "Next",
+     "cerrar": "Close",
+     "cargando": "Preparing the pictures…",
+     "mal": "{n} pictures could not be opened. Try JPG or PNG."
+    }
+   },
+   "sacar-a-la-luz": {
+    "t": "A walk round the neighbourhood",
+    "tiempo": "One afternoon",
+    "gente": "The more eyes, the better",
+    "intro": "Go out separately to photograph and draw the infrastructures of your neighbourhood. When you get back, put the photos on the table and discover what each person saw that the others missed.",
+    "llevad": [
+     "A camera or a phone",
+     "A notebook",
+     "A pencil"
+    ],
+    "antes": [
+     "Agree which area you will walk, for how long and where you will meet again.",
+     "Share out the ways of looking: each person goes out alert to something different."
+    ],
+    "tareas": [
+     [
+      "Look at the ground",
+      "Covers, grates, kerbs, ramps, speed bumps."
+     ],
+     [
+      "Look up",
+      "Street lamps, cables, aerials, gutters, awnings."
+     ],
+     [
+      "What is nobody's and anybody's",
+      "Washing lines, café terraces, bins, benches, parking spaces."
+     ],
+     [
+      "Makeshift fixes",
+      "What someone has mended with whatever was to hand."
+     ],
+     [
+      "What fails",
+      "What is broken, what drips, what is no longer there."
+     ],
+     [
+      "What someone cares for",
+      "Tree pits with plants, chairs on the pavement, notes in a doorway."
+     ]
+    ],
+    "cuaderno": "Four finds drawn by hand. Drawing makes you look more slowly than a photo does.",
+    "hoja": [
+     "Draw it",
+     "What it is:",
+     "Where it is:",
+     "Who looks after it:"
+    ],
+    "calle": [
+     "Walk separately. Photograph every infrastructure you come across, large or humble.",
+     "Choose four and draw them in the notebook, standing in front of them.",
+     "Stay five minutes beside one and note who uses it and whether anyone notices it exists."
+    ],
+    "comun": [
+     "Sit down as a group and spread the drawings on the table. Add the photos to the mural and go through them one by one.",
+     "Make two piles: what almost everyone saw and what only one person saw.",
+     "Whoever brings something nobody else saw tells the others where it was and why they noticed it."
+    ],
+    "mural": "Gather the photos from the walk and pictures of the notebook drawings.",
+    "preguntas": [
+     "Who else saw this?",
+     "Is it public, private or neither?",
+     "What would happen tomorrow if it were gone?",
+     "Who looks after it?"
+    ]
+   },
+   "hablar": {
+    "t": "A makeshift fix told by many hands",
+    "tiempo": "One afternoon",
+    "gente": "3 people or more",
+    "intro": "Look for an ingenious makeshift fix in the street and learn to describe it: one person draws it, another measures it, someone asks whoever made it. If another person can build it again from your explanation, you have opened it.",
+    "llevad": [
+     "A notebook",
+     "A tape measure",
+     "A camera",
+     "A sound recorder or a phone"
+    ],
+    "antes": [
+     "Think what kind of fix you are looking for: a propped-up sunshade, a mended bench, a home-made latch.",
+     "Share out the languages. Each person will describe the same object in a different way."
+    ],
+    "tareas": [
+     [
+      "The one who draws",
+      "The whole object and each piece separately, with arrows."
+     ],
+     [
+      "The one who measures",
+      "Sizes, materials, knots, screws."
+     ],
+     [
+      "The one who photographs",
+      "From afar, close up and while it is being used."
+     ],
+     [
+      "The one who asks",
+      "Who made it, when and what problem it solved."
+     ],
+     [
+      "The one who listens",
+      "The sounds: how it creaks, knocks or clicks into place."
+     ]
+    ],
+    "cuaderno": "A sheet for taking the fix apart on paper.",
+    "hoja": [
+     "Draw the fix, with arrows pointing to each piece",
+     "What it is made of",
+     "How it works",
+     "Who made it and what problem it solved"
+    ],
+    "calle": [
+     "Walk around until you find a fix that surprises you. The more modest, the better.",
+     "Talk to whoever made it or uses it and ask permission to describe it.",
+     "Work at the same time and in silence, each person in their own language, without looking at what the others are doing."
+    ],
+    "comun": [
+     "Put drawings, measurements, photos and voices together. What does each language tell that the others do not?",
+     "Test it: give the explanation to someone who has not seen the object and ask them to draw it or build it with cardboard and string.",
+     "Correct whatever was not understood, choose a free licence and publish it."
+    ],
+    "mural": "Gather the photos, the drawings and the cardboard model.",
+    "preguntas": [
+     "Can it be understood without you explaining it aloud?",
+     "What does the drawing tell that the photo does not?",
+     "Who else could use this fix?",
+     "Who needs to be credited?"
+    ]
+   },
+   "complicidades": {
+    "t": "Seven minutes at the court",
+    "tiempo": "A good hour",
+    "gente": "Ideally seven people or more",
+    "intro": "Go to a court in a park when it is at its busiest. How do several teams manage to share the same court at the same time? You are going to find out with pencil, clock and camera.",
+    "llevad": [
+     "A notebook each",
+     "Coloured pencils",
+     "A stopwatch",
+     "A camera"
+    ],
+    "antes": [
+     "Find a public court and find out when it is busiest.",
+     "Share out the tasks. Each person observes just one thing for seven minutes."
+    ],
+    "tareas": [
+     [
+      "The one who follows a player",
+      "Traces their path in the notebook without lifting the pencil."
+     ],
+     [
+      "The one who follows a second player",
+      "The same, with another person on the same team."
+     ],
+     [
+      "The one who follows a third",
+      "The same, with someone else on that team."
+     ],
+     [
+      "The timekeeper",
+      "How long the team plays in each of the eight regions."
+     ],
+     [
+      "The one who watches gestures",
+      "Photos or drawings of whoever does not have the ball: how they signal, how they look for space."
+     ],
+     [
+      "The one who watches the edges",
+      "Who waits, who comes on, how people ask for room."
+     ],
+     [
+      "The starter",
+      "Calls the start and the finish, and notes what happens in between."
+     ]
+    ],
+    "cuaderno": "Two empty courts: one for the path and one for counting time in tally marks.",
+    "hoja": [
+     "One person's path, without lifting the pencil",
+     "Time: every ten seconds, a mark where the team is",
+     "Gestures and signals I have seen"
+    ],
+    "calle": [
+     "Sit along one side and choose a team. Introduce yourselves and explain what you are doing.",
+     "First session, seven minutes: each person on their task, without talking.",
+     "Repeat with another team, up to four times if you have time. Use a different colour for each."
+    ],
+    "nota": "There are often children on these courts: do not photograph them without their permission and their family's. Drawing the gestures works just as well.",
+    "comun": [
+     "Lay the path drawings over one another against a window pane. Each team's web will appear.",
+     "Compare the times: which regions fill up, which stay empty and where do the teams mix?",
+     "Act out the gestures you collected. The others guess what they meant."
+    ],
+    "mural": "Gather the photos of the overlaid drawings and those of the gestures.",
+    "preguntas": [
+     "How do people signal that there is a gap?",
+     "Which rule does everyone follow without anyone having written it?",
+     "What happens when two matches cross?",
+     "Where else have you seen this complicity: a market, a roundabout, a platform?"
+    ]
+   },
+   "buscar-las-cosquillas": {
+    "t": "Door to door, like Carmen",
+    "tiempo": "Several days",
+    "gente": "3 people or more",
+    "intro": "Choose something that fails time and again in your neighbourhood and looks like bad luck. Ask the people it happens to, look for clues in the street and cross what you find until the map speaks.",
+    "llevad": [
+     "A notebook",
+     "A paper map of the neighbourhood",
+     "Tracing or baking paper",
+     "Marker pens"
+    ],
+    "antes": [
+     "Choose a problem that recurs: floods, power cuts, bad smells, buses that never come.",
+     "Get hold of a large map of the neighbourhood and share out the enquiries."
+    ],
+    "tareas": [
+     [
+      "The one who asks",
+      "Talks to neighbours, caretakers and shops: where, when and how many times."
+     ],
+     [
+      "The one who looks for clues",
+      "Manhole covers, dates, damp, patches in the asphalt."
+     ],
+     [
+      "The one who goes to the archive",
+      "Old maps, newspapers and photos at the local library."
+     ],
+     [
+      "The one who requests data",
+      "Writes to the company or the council and notes what they reply."
+     ],
+     [
+      "The one who watches the sky",
+      "Dates of rain, heat or wind that coincide."
+     ]
+    ],
+    "cuaderno": "A table for noting each case and a piece of map to place it on.",
+    "hoja": [
+     "Where",
+     "When",
+     "How many times",
+     "What happened",
+     "Clues I have seen, drawn on the map",
+     "What do they have in common?"
+    ],
+    "calle": [
+     "Ask door to door or in the square. Begin by telling your own case: it makes it easier for people to tell you theirs.",
+     "Walk the affected streets and photograph or draw the clues in plain sight.",
+     "Note the refusals too: data they will not give you are also data."
+    ],
+    "nota": "Do not write down names or door numbers without permission. For the map, the block is enough.",
+    "comun": [
+     "Spread out the map and mark the cases you were told about on a sheet of tracing paper.",
+     "Make another sheet for each kind of clue: old pipes, watercourses, roadworks, rain. Lay them over one another.",
+     "Where do they coincide? Invite the people who told you their case to see the map and decide who you will take it to."
+    ],
+    "mural": "Gather the photographed clues and the map with its layers.",
+    "preguntas": [
+     "What coincides in the same places?",
+     "Which data are we missing and who has them?",
+     "Who else does it happen to without knowing it yet?",
+     "Who do we take this map to?"
+    ]
+   },
+   "hacer-mapas": {
+    "t": "The neighbourhood drawn from memory",
+    "tiempo": "One morning",
+    "gente": "3 people or more",
+    "intro": "Each draw your neighbourhood without looking at any map, then go out and check. With all the drawings you will make a single, enormous one that has room for the whole group's problems and joys.",
+    "llevad": [
+     "A sheet and a pencil each",
+     "Marker pens and coloured stickers",
+     "Wool or string",
+     "A large sheet of paper"
+    ],
+    "antes": [
+     "Choose what you want to put on the map: fears, shade, benches, noise, places where you feel good.",
+     "In ten minutes, without looking at your phone, draw the neighbourhood you remember. It does not have to look like anything."
+    ],
+    "tareas": [
+     [
+      "The guide",
+      "Leads the group along the route in their drawing."
+     ],
+     [
+      "The one who asks",
+      "Asks people to point out on the drawing their favourite place and the one they avoid."
+     ],
+     [
+      "The one who collects",
+      "A leaf, a leaflet, a colour, a sound from each place."
+     ],
+     [
+      "The one who draws",
+      "Adds to the paper what nobody remembered."
+     ],
+     [
+      "The one who counts steps",
+      "Measures distances, crossing times, benches between one place and the next."
+     ]
+    ],
+    "cuaderno": "Your neighbourhood from memory and a key for inventing symbols.",
+    "hoja": [
+     "My neighbourhood, from memory and without looking at any map",
+     "My symbols: draw them and say what they mean"
+    ],
+    "calle": [
+     "Swap drawings and try to find your way with someone else's.",
+     "As you go, mark what is missing, what should not be there and what has moved.",
+     "Ask three passers-by to add something to the drawing."
+    ],
+    "comun": [
+     "Spread the large sheet on the floor and copy all the drawings onto it. If a place appears in several, draw it bigger.",
+     "Put a sticker for each problem and one of another colour for each joy. Join with wool whatever is related.",
+     "Look at the whole from a distance, standing on a chair. Give it a title and hang it where more people can see it."
+    ],
+    "mural": "Photograph each person's drawing and the large map.",
+    "preguntas": [
+     "Which place appears in every drawing?",
+     "What lies between two places that nobody could draw?",
+     "Which problems seemed to belong to one person and belong to many?",
+     "Who should add something to this map?"
+    ]
+   },
+   "controversias": {
+    "t": "A table in the square",
+    "tiempo": "Two afternoons",
+    "gente": "5 people or more",
+    "intro": "Choose an argument that divides the neighbourhood and go out to listen to all its voices: those of people and also those of devices, rules and places. Then seat them at the same table.",
+    "llevad": [
+     "A notebook",
+     "Card",
+     "A ball of wool",
+     "A table, outdoors if possible"
+    ],
+    "antes": [
+     "Choose a controversy you can visit: building works, a cycle lane, the noise of a terrace, the air on an avenue.",
+     "List who and what takes part in it, and share out who each person will go and listen to."
+    ],
+    "tareas": [
+     [
+      "The one who visits those in favour",
+      "Listens to their reasons without arguing."
+     ],
+     [
+      "The one who visits those against",
+      "Listens to their reasons without arguing."
+     ],
+     [
+      "The one who visits the device",
+      "The sensor, the traffic light, the machine: what it measures and what it does not."
+     ],
+     [
+      "The one who reads the rule",
+      "What it says, who wrote it and who it forgot to mention."
+     ],
+     [
+      "The one who stays in the place",
+      "An hour sitting there, noting what happens."
+     ],
+     [
+      "The one who looks for who is missing",
+      "The voices nobody has asked: children, trees, night shifts."
+     ]
+    ],
+    "cuaderno": "A place card that folds and stands up, with its arguments on the back.",
+    "hoja": [
+     "Sitting at the table",
+     "fold here",
+     "What matters to me",
+     "What data I bring",
+     "Who I clash with"
+    ],
+    "calle": [
+     "Visit whoever you were given and listen more than you talk. Write down one of their sentences word for word.",
+     "If it is a thing or a rule, find out where it can be seen and what effects it has on the street.",
+     "Bring back evidence: a figure, a photo, a noise, an object."
+    ],
+    "comun": [
+     "Set the table and place the cards. Each person speaks on behalf of whoever they visited.",
+     "When you speak, pass the ball of wool to whoever contradicts you or depends on you. Never let go of the wool.",
+     "Have someone get up and drop their thread: what goes slack? Draw the web before undoing it."
+    ],
+    "mural": "Gather the evidence, the cards and the web seen from above.",
+    "preguntas": [
+     "Who received the most threads?",
+     "Who was never passed the ball?",
+     "What were we arguing about at the start and what are we arguing about now?",
+     "What would have to be invented to keep this table going?"
+    ]
+   },
+   "echar-a-volar": {
+    "t": "Reclaiming a real place",
+    "tiempo": "One afternoon",
+    "gente": "2 people or more",
+    "intro": "Go to a library, a school, a market or whichever place you want to reclaim. Spend some time there, draw what it is and what it could be, and hang your proposal where someone can reply to it.",
+    "llevad": [
+     "A notebook",
+     "Coloured pencils",
+     "Tracing paper",
+     "Sticky tape"
+    ],
+    "antes": [
+     "Choose what you want to reclaim. If in doubt, the dice below will give you three challenges.",
+     "Share out the ways of thinking: with, from and as."
+    ],
+    "tareas": [
+     [
+      "Thinking with",
+      "Draws everything that holds the place up and nobody looks at."
+     ],
+     [
+      "Thinking from",
+      "Talks to those who use it and those who look after it: which rules are unwritten?"
+     ],
+     [
+      "Thinking as",
+      "Imagines that the whole neighbourhood were that place. What would change?"
+     ],
+     [
+      "The one who draws",
+      "The place as it is today, from a fixed spot."
+     ],
+     [
+      "The one who asks",
+      "“What is this place missing?”, to five passers-by."
+     ]
+    ],
+    "cuaderno": "The place today and the place it could be, side by side.",
+    "hoja": [
+     "Instead of",
+     "How it is today",
+     "How it could be",
+     "Who would look after it and with what",
+     "What passers-by say"
+    ],
+    "calle": [
+     "Stay at least half an hour. Draw the place from a fixed spot.",
+     "Lay tracing paper over the drawing and add what is missing. Do not worry about whether it is possible.",
+     "Show it to passers-by and let them draw on top."
+    ],
+    "comun": [
+     "Lay the whole group's proposals over one another and keep what is repeated and what is wildest.",
+     "Make a poster: “Instead of…, …”. Hang it near the place, with permission, and leave a pencil tied on with string.",
+     "Go back a week later to read the replies."
+    ],
+    "mural": "Gather the drawings, the poster in place and people's replies.",
+    "preguntas": [
+     "Which part could be done tomorrow?",
+     "Who would have to get together to do it?",
+     "What did passers-by add?",
+     "Whose idea is it now?"
+    ]
+   }
+  }
+}

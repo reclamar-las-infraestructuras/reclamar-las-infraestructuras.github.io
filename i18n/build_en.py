@@ -8,6 +8,9 @@ Entradas (las fuentes siguen siendo las españolas):
   app.js        + i18n/app.en.txt      -> app.en.js
   index.html    + i18n/index.en.txt    -> en.html
 
+interfaz.en.json (textos de «Conexiones» y de los juegos) se escribe a mano: aquí solo se
+comprueba que tiene las mismas claves que interfaz.json. juegos.js sirve para los dos idiomas.
+
 textos.en.json es un diccionario {texto en español: traducción}. Si cambia un texto de
 content.json, el script lo lista como «sin traducir» (y lo deja en español) hasta que se
 añada su traducción. Si cambia un fragmento de app.js o index.html que tenía traducción,
@@ -83,7 +86,31 @@ def translate(src, pairs_file, dest, header=''):
         (ROOT / dest).write_text(text, encoding='utf-8')
 
 
+def interfaz():
+    """Las dos versiones de interfaz.json deben tener la misma forma y los mismos huecos {n}."""
+    es, en = (json.loads((ROOT / f).read_text(encoding='utf-8')) for f in ('interfaz.json', 'interfaz.en.json'))
+
+    def cmp(a, b, path):
+        if type(a) is not type(b):
+            problems.append(f'interfaz.en.json: {path} no coincide con interfaz.json')
+        elif isinstance(a, dict):
+            for k in a.keys() ^ b.keys():
+                problems.append(f'interfaz.en.json: {path}.{k} {"falta" if k in a else "sobra"}')
+            for k in a.keys() & b.keys():
+                cmp(a[k], b[k], f'{path}.{k}')
+        elif isinstance(a, list):
+            if len(a) != len(b):
+                problems.append(f'interfaz.en.json: {path} tiene {len(b)} elementos y debería tener {len(a)}')
+            for i, (x, y) in enumerate(zip(a, b)):
+                cmp(x, y, f'{path}[{i}]')
+        elif isinstance(a, str) and set(re.findall(r'{\w+}', a)) != set(re.findall(r'{\w+}', b)):
+            problems.append(f'interfaz.en.json: {path} no tiene los mismos huecos que interfaz.json')
+
+    cmp(es, en, 'interfaz')
+
+
 content()
+interfaz()
 translate('app.js', 'app.en.txt', 'app.en.js', '/* Generado por i18n/build_en.py a partir de app.js: no editar a mano. */\n')
 translate('index.html', 'index.en.txt', 'en.html', '<!-- Generado por i18n/build_en.py a partir de index.html: no editar a mano. -->\n')
 
