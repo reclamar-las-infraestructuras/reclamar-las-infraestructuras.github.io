@@ -1,10 +1,10 @@
 {
   "cx": {
-    "ex": "Cada capítulo, juego, lectura e imagen de esta web está enlazado con otros. Pulsa el botón «Conexiones», abajo a la derecha en cualquier página, y verás con qué se relaciona lo que estás leyendo. Sirve para seguir tu propio hilo sin perder el sitio por el que ibas.",
+    "ex": "Cada capítulo, juego, lectura e imagen de esta web está enlazado con otros. Pulsa el botón «Conexiones», abajo a la derecha en cualquier página, y verás varios hilos de los que tirar: un juego para probar lo que estás leyendo, una lectura para ir más lejos, un capítulo que lo explica mejor. Cada hilo te dice para qué sirve, y siempre podrás volver al sitio por el que ibas.",
     "exB": "Probar con un ejemplo",
     "tab": "Conexiones", "cerrar": "Cerrar las conexiones", "volver": "Volver a", "de": "Conexiones de",
-    "intro": "Tira del hilo: pulsa cualquier pieza para ver con qué se conecta, sin salir de esta página.",
-    "caps": "Capítulos", "juegos": "Juegos", "lecturas": "Lecturas y recursos", "imgs": "Imágenes", "pags": "En el libro", "subsuelo": "Bajar al subsuelo",
+    "intro": "Cada hilo te dice qué hay al otro lado. Tira del que más te llame.",
+    "caps": "Capítulos", "juegos": "Juegos", "lecturas": "Lecturas y recursos", "imgs": "Imágenes", "pags": "En el libro", "subsuelo": "Baja con Carmen a ver por qué se inunda su casa",
     "cap": "Capítulo", "juego": "Juego", "img": "Imagen", "mas": "Ver las otras", "todo": "Todo el libro", "todoT": "Tres recorridos, siete juegos y una biblioteca. Pulsa una pieza y sigue sus conexiones.",
     "leer": "Leer el capítulo", "jugar": "Jugar", "ficha": "Ficha", "texto": "Texto del libro", "abrir": "Abrir el recurso", "ampliar": "Ampliar", "visor": "Ver en el visor", "todasLect": "Ver toda la biblioteca",
     "aqui": "Estás aquí", "regreso": "Seguir donde lo dejaste:", "quitar": "Quitar este aviso", "tira": "Sigue tirando del hilo", "sirve": "Sirve para jugar a", "aparece": "Aparece en"
@@ -344,5 +344,224 @@
     "preg": { "con": ["Pensar con", "¿Qué infraestructuras escondidas necesitaría para funcionar? Cables, sombras, llaves, permisos…"], "desde": ["Pensar desde", "¿Quién la cuidaría y con qué complicidades? ¿Quién abre, quién avisa, quién se turna?"], "como": ["Pensar como", "Si fuera una infraestructura del barrio entero, ¿qué derecho sostendría?"] },
     "escribe": "Una frase basta", "cartel": "Vuestro cartel", "titulo": "Cómo reclamar {x}", "imprimir": "Imprimir el cartel", "copiar": "Copiar el texto", "altura": "Lazos atados: {n} de 3", "pie": "Reclamar las infraestructuras",
     "fin": "Echar a volar es perder el miedo a imaginar, especular y diseñar. Vuestra propuesta puede parecer un disparate, pero ya tiene lo que tiene cualquier infraestructura: piezas, gente que la cuida y un derecho que sostener. Enseñad el cartel a alguien que pueda llevaros la contraria."
+  },
+  "hilos": {
+    "grupos": {
+      "caps": "Para entenderlo mejor",
+      "juegos": "Para ponerlo en juego",
+      "lecturas": "Para seguir leyendo",
+      "imgs": "Para verlo",
+      "pags": "En el libro"
+    },
+    "todas": "Ver todas las conexiones",
+    "porque": "Has llegado aquí para…",
+    "tema": {
+      "derecho": "Empieza por el principio: por qué una infraestructura puede ser un derecho",
+      "que-es": "Averigua a qué llamamos infraestructura y por qué solo la vemos cuando falla",
+      "hacerse-cargo": "Descubre qué significa hacerse cargo de un problema sin querer gestionarlo todo",
+      "jugar-con": "Descubre por qué jugar es una manera de tomarse las cosas en serio",
+      "pensar-con": "Aprende a ver las infraestructuras y a hablar con ellas",
+      "pensar-desde": "Aprende a habitar las infraestructuras como si fueran tus amigas",
+      "pensar-como": "Imagina infraestructuras que se hacen cargo de otras"
+    },
+    "juego": {
+      "sacar-a-la-luz": "Sal a buscar las infraestructuras que nadie mira",
+      "hablar": "Aprende a abrir un diseño para que cualquiera pueda usarlo",
+      "complicidades": "Descubre los acuerdos invisibles que hacen posible compartir una pista",
+      "buscar-las-cosquillas": "Investiga con Carmen por qué se inunda su casa",
+      "hacer-mapas": "Aprende a hacer un mapa que junte los problemas de cada cual",
+      "controversias": "Sienta a la mesa a todo lo que compone un problema",
+      "echar-a-volar": "Imagina otra vida para una infraestructura de tu barrio"
+    },
+    "par": {
+      "derecho>que-es": "Ya sabes que puede ser un derecho. Ahora, ¿qué es exactamente una infraestructura?",
+      "que-es>derecho": "Mira cómo unas mallas y unos palos se convirtieron en derecho al agua",
+      "jugar-con>pensar-con": "Primera manera de jugar: aprender a ver lo que nadie mira",
+      "jugar-con>pensar-desde": "Segunda manera de jugar: habitar la infraestructura con otras personas",
+      "jugar-con>pensar-como": "Tercera manera de jugar: inventar infraestructuras nuevas",
+      "pensar-con>pensar-desde": "Ya sabes verlas y hablarles. Ahora aprende a habitarlas",
+      "pensar-desde>pensar-con": "¿Aún no las ves? Aprende primero a sacarlas a la luz",
+      "pensar-desde>pensar-como": "De habitarlas a inventarlas: da el siguiente paso",
+      "pensar-como>pensar-desde": "Antes de inventar, mira cómo se comparten y se cuidan",
+      "que-es>sacar-a-la-luz": "Si solo se ven cuando fallan, sal a buscarlas antes de que se rompan",
+      "hacerse-cargo>buscar-las-cosquillas": "Mira cómo Carmen se hace cargo de un problema que parecía mala suerte",
+      "sacar-a-la-luz>hablar": "Ya has encontrado un apaño. Aprende a contarlo para que lo usen en otros sitios",
+      "sacar-a-la-luz>hacer-mapas": "Pon en un mapa todo lo que has sacado a la luz",
+      "sacar-a-la-luz>que-es": "¿Por qué no las veíamos? Porque funcionaban",
+      "hablar>sacar-a-la-luz": "¿No tienes nada que abrir? Sal a buscar un apaño en tu calle",
+      "hablar>buscar-las-cosquillas": "¿Y si la infraestructura no quiere hablar? Búscale las cosquillas",
+      "complicidades>sacar-a-la-luz": "De las infraestructuras que no se tocan a las que están a la vista",
+      "complicidades>hacer-mapas": "Has dibujado una cancha. Ahora dibuja el barrio entero",
+      "buscar-las-cosquillas>hacer-mapas": "Carmen no estaba sola: aprende a hacer un mapa que junte a quienes tienen el mismo problema",
+      "buscar-las-cosquillas>controversias": "¿Y si la empresa dice que los datos están mal? Aprende a cartografiar la discusión",
+      "buscar-las-cosquillas>hablar": "Sin datos abiertos no hay cosquillas: aprende qué hace falta para abrirlos",
+      "buscar-las-cosquillas>hacerse-cargo": "Lo que hace Carmen tiene un nombre: hacerse cargo",
+      "buscar-las-cosquillas>pensar-desde": "Carmen investiga desde su casa inundada: eso es pensar desde la infraestructura",
+      "hacer-mapas>buscar-las-cosquillas": "Cruza tu mapa con otros datos hasta que «hable», como hizo Carmen",
+      "hacer-mapas>controversias": "¿Hay desacuerdos sobre lo que muestra el mapa? Ponlos también en un mapa",
+      "controversias>hacer-mapas": "Empieza por algo más sencillo: un mapa de lugares y problemas",
+      "controversias>echar-a-volar": "Cuando la pregunta se muda, aparecen ideas nuevas: échalas a volar",
+      "controversias>buscar-las-cosquillas": "¿Faltan datos en la mesa? Sal a buscarlos con Carmen",
+      "echar-a-volar>hablar": "Que tu idea no se quede en un cajón: aprende a publicarla abierta",
+      "echar-a-volar>controversias": "¿Quién estaría en contra de tu idea? Siéntalo a la mesa"
+    },
+    "rec": {
+      "cazadores-nubes": "Lee el reportaje que inspiró la historia de los atrapanieblas",
+      "el-comercio": "Comprueba si el agua que cae de las mallas se puede beber",
+      "res-64-292": "Lee la resolución que hizo del agua un derecho humano",
+      "onu-agua-2023": "Mira cómo ha avanzado ese derecho desde 2010",
+      "ng-atrapanieblas": "Averigua qué ha sido de los atrapanieblas quince años después",
+      "ojani-2027": "Conoce a quienes viven de atrapar niebla en la costa de Perú",
+      "right-to-infrastructure": "Lee de dónde sale la idea del derecho a la infraestructura",
+      "star-1999": "Lee a quien nos enseñó que la infraestructura se ve cuando se rompe",
+      "larkin-2013": "Descubre que las infraestructuras también prometen y emocionan",
+      "chachra-2023": "Entiende cómo funcionan el agua, la luz y las redes que usas cada día",
+      "berlant-2016": "Piensa lo común como infraestructura para tiempos difíciles",
+      "simone-2004": "Descubre cómo las personas pueden ser infraestructura",
+      "ciudad-escuela": "Visita un proyecto que convirtió la ciudad en escuela",
+      "autobarrios": "Mira cómo un grupo de jóvenes construyó su propio espacio bajo un puente",
+      "free-culture": "Conoce la historia de los proyectos madrileños de los que nace esta guía",
+      "open-source-pedagogy": "Piensa la ciudad como un lugar donde se aprende en abierto",
+      "inteligencias-colectivas": "Inspírate con apaños de medio mundo",
+      "creative-commons": "Elige una licencia libre para tu diseño",
+      "oshwa": "Entiende qué hace falta para que un objeto sea abierto",
+      "github": "Publica tu diseño donde cualquiera pueda encontrarlo",
+      "caja-herramientas": "Conoce partidos sin árbitro y otras complicidades que funcionan",
+      "petabencana": "Mira cómo Yakarta cartografía sus inundaciones entre todo el vecindario",
+      "aemet-opendata": "Consigue los datos de lluvia que usó Carmen",
+      "datos-madrid": "Descarga datos abiertos de verdad y ponte a cruzarlos",
+      "mapeo-colectivo": "Aprende paso a paso a hacer un mapa en grupo",
+      "manual-iconoclasistas": "Coge ideas e iconos para dibujar tu mapa",
+      "en-bici": "Mira un mapa que inventó una red de calles tranquilas",
+      "cadaveres": "Mira un mapa de lo que la crisis dejó a medias",
+      "los-madriles": "Recorre un mapa con cientos de iniciativas vecinales",
+      "umap": "Haz tu propio mapa digital, gratis y compartido",
+      "mapping-controversies": "Conoce el método de Bruno Latour para dibujar discusiones",
+      "protocolo-no2": "Lee la norma que decide cuándo el aire de Madrid es malo",
+      "sensor-community": "Monta un sensor de aire barato y comparte lo que mide",
+      "smart-citizen": "Prueba un kit abierto para medir tu entorno",
+      "mattern-library": "Piensa la biblioteca como una infraestructura",
+      "mattern-city": "Descubre por qué una ciudad no es un ordenador",
+      "klinenberg-2018": "Descubre lo que sostienen las bibliotecas, los parques y las plazas",
+      "procomun": "Encuentra materiales libres para aprender y enseñar",
+      "guia-patio": "Aprende a transformar el patio de tu colegio",
+      "guia-jane": "Organiza un paseo para conversar con tu barrio",
+      "guia-huerto": "Convierte un solar en huerto",
+      "guia-radio": "Monta una radio en tu barrio",
+      "ubuweb": "Curiosea en un archivo libre de arte y vanguardias",
+      "monoskop": "Busca en una biblioteca colectiva de arte y pensamiento",
+      "internet-archive": "Visita la biblioteca que guarda la memoria de Internet"
+    },
+    "img": {
+      "lima": "Los cerros de Lima adonde no llegaba el agua",
+      "atrapanieblas": "Así se atrapa la niebla con una malla y dos postes",
+      "madras": "Ir a por agua a la fuente cuando no hay grifo en casa",
+      "vls-alzado": "Una infraestructura imaginaria tan grande como un paisaje",
+      "cupula": "Vecinos construyendo su cúpula en el Campo de Cebada",
+      "autobarrios": "Jóvenes construyendo su propio lugar de encuentro",
+      "broadway": "Cuando los cables tapaban el cielo de Nueva York",
+      "tetracleta": "Instrucciones para unir cuatro bicicletas",
+      "licencias": "Los símbolos de las licencias abiertas",
+      "cancha": "Fútbol en una pista de baloncesto: la misma cancha, otro juego",
+      "tejearana": "Una telaraña de cuerdas que hace visibles las complicidades",
+      "vls-sinergias": "Agua, energía y residuos: todo está conectado",
+      "madriles": "Cientos de iniciativas vecinales en un solo mapa",
+      "coquinaria": "Un cuerpo hecho de utensilios: pensar como una infraestructura",
+      "iconoclasistas": "Un mapa dibujado a muchas manos en México",
+      "moratalaz": "Un barrio que contó en un plano todo lo que le faltaba",
+      "palomeras": "El censo que hicieron los propios vecinos",
+      "jane": "Una ciudad vista desde una nave imposible"
+    }
+  },
+  "sub": {
+    "cartel": ["¿Qué hay", "aquí abajo?"],
+    "loc": "es-ES",
+    "seguir": "Sigue bajando",
+    "volver": "Volver a la calle",
+    "jugar": "Investiga con Carmen: jugar en grupo",
+    "leer": "Leer la historia en el libro",
+    "abiertos": "¿Qué datos sí son abiertos?",
+    "abiertosA": "AEMET OpenData, calidad del aire de Madrid…",
+    "area": "Ilustración de la casa de Carmen, su calle y lo que hay debajo, que cambia al avanzar el relato",
+    "corte": "La calle de Carmen, cortada como una tarta",
+    "plano": "El barrio de Carmen, visto desde arriba",
+    "pasos": [
+      {
+        "k": "El bajo de Carmen",
+        "h": "Baja con Carmen",
+        "t": "Imaginemos a Carmen, que vive feliz en un bonito bajo. Como casi todo el mundo, no piensa en lo que hay debajo de su calle. Hasta que un día le toca averiguarlo."
+      },
+      {
+        "k": "Un día de otoño",
+        "h": "Llueve",
+        "t": "Tras una lluvia torrencial, Carmen vuelve a casa y se encuentra el bajo inundado. El alcantarillado de su calle se ha desbordado."
+      },
+      {
+        "k": "Y otro, y otro",
+        "h": "Vuelve a ocurrir",
+        "t": "Llama a la empresa del agua. Los técnicos le aseguran que no volverá a pasar. Pero pasa, no una, ni dos, sino varias veces más. ¿Mala suerte? Carmen decide mirar debajo."
+      },
+      {
+        "k": "Lo primero que encuentra",
+        "h": "El agua que llega",
+        "n": 17434,
+        "u": "km de tuberías",
+        "c": "Casi media vuelta a la Tierra",
+        "t": "Por una tubería sube a su casa el agua limpia. En Madrid la gestiona una empresa pública, el Canal de Isabel II."
+      },
+      {
+        "k": "Un poco más abajo",
+        "h": "El agua que se va",
+        "n": 14018,
+        "u": "km de alcantarillas",
+        "c": "Un tercio de la vuelta a la Tierra",
+        "t": "Otra red se lleva el agua sucia y la lluvia. Cuando cae demasiada de golpe, la alcantarilla se llena y el agua busca salida: el desagüe de Carmen."
+      },
+      {
+        "k": "Alguien vigila",
+        "h": "Los sensores lo saben",
+        "n": 19000,
+        "u": "sensores",
+        "c": "Repartidos en 1.664 lugares",
+        "t": "Cada luz amarilla es un sensor que avisa de cómo va la red. Si algo falla, queda apuntado. «Ahí tiene que estar la respuesta», piensa Carmen."
+      },
+      {
+        "k": "Primer dato",
+        "h": "¿A quién más le pasa?",
+        "t": "Carmen abre un blog y pregunta. Aparecen otras casas inundadas en su barrio. Cada gota es una de ellas, y el número, las veces que les ha pasado. Contrasta las fechas con los datos de lluvia de la Agencia Estatal de Meteorología."
+      },
+      {
+        "k": "Segundo dato",
+        "h": "¿Dónde son viejas las tuberías?",
+        "t": "Busca los planos de la red y pinta de rojo las manzanas con las tuberías más antiguas. Hay muchas, y no todas se inundan. Falta algo."
+      },
+      {
+        "k": "Tercer dato",
+        "h": "El mapa habla",
+        "t": "En un plano antiguo encuentra un arroyo que quedó enterrado. ¡Ahí está! Se inundan las casas donde coinciden una tubería vieja y el arroyo. No era mala suerte: donde las tuberías son más viejas, la gente tiene menos derechos."
+      },
+      {
+        "k": "Ahora dejemos de imaginar",
+        "h": "Datos cerrados",
+        "t": "En el mundo real Carmen no habría podido hacerlo. Los datos de esos 19.000 sensores no son abiertos: son de uso exclusivo de la empresa, aunque sea pública. Y con datos cerrados no hay manera de buscarle las cosquillas a la red."
+      }
+    ],
+    "l": {
+      "carmen": "Carmen",
+      "limpia": "Agua limpia",
+      "sucia": "Alcantarilla",
+      "sensor": "sensor",
+      "tecnico": "«No volverá a ocurrir»",
+      "vez": [
+        "1.ª vez",
+        "2.ª vez",
+        "3.ª vez"
+      ],
+      "casas": "Casas inundadas",
+      "viejas": "Tuberías viejas",
+      "arroyo": "Arroyo enterrado",
+      "cerrado": "DATOS CERRADOS",
+      "que": "¿Qué hay aquí abajo?"
+    }
   }
 }

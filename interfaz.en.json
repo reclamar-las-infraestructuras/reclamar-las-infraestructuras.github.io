@@ -1,10 +1,10 @@
 {
   "cx": {
-    "ex": "Every chapter, game, reading and image on this website is linked to others. Press the “Connections” button, at the bottom right of any page, and you will see what relates to whatever you are reading. Use it to follow your own thread without losing your place.",
+    "ex": "Every chapter, game, reading and image on this website is linked to others. Press the “Connections” button, at the bottom right of any page, and you will see several threads to pull: a game to try out what you are reading, a text to go further, a chapter that explains it better. Each thread tells you what it is for, and you can always return to where you were.",
     "exB": "Try an example",
     "tab": "Connections", "cerrar": "Close the connections", "volver": "Back to", "de": "Connections of",
-    "intro": "Pull the thread: tap any piece to see what it connects to, without leaving this page.",
-    "caps": "Chapters", "juegos": "Games", "lecturas": "Readings and resources", "imgs": "Images", "pags": "In the book", "subsuelo": "Go down underground",
+    "intro": "Each thread tells you what is at the other end. Pull whichever appeals to you most.",
+    "caps": "Chapters", "juegos": "Games", "lecturas": "Readings and resources", "imgs": "Images", "pags": "In the book", "subsuelo": "Go down with Carmen to see why her home floods",
     "cap": "Chapter", "juego": "Game", "img": "Image", "mas": "See the other", "todo": "The whole book", "todoT": "Three routes, seven games and a library. Tap a piece and follow its connections.",
     "leer": "Read the chapter", "jugar": "Play", "ficha": "Game card", "texto": "Text from the book", "abrir": "Open the resource", "ampliar": "Enlarge", "visor": "See it in the viewer", "todasLect": "See the whole library",
     "aqui": "You are here", "regreso": "Pick up where you left off:", "quitar": "Dismiss this notice", "tira": "Keep pulling the thread", "sirve": "Useful for playing", "aparece": "Appears in"
@@ -344,5 +344,224 @@
     "preg": { "con": ["Thinking with", "What hidden infrastructures would it need to work? Cables, shade, keys, permits…"], "desde": ["Thinking from", "Who would look after it, and with what complicities? Who opens up, who spreads the word, who takes turns?"], "como": ["Thinking as", "If it were an infrastructure for the whole neighbourhood, what right would it sustain?"] },
     "escribe": "One sentence is enough", "cartel": "Your poster", "titulo": "How to reclaim {x}", "imprimir": "Print the poster", "copiar": "Copy the text", "altura": "Bows tied: {n} of 3", "pie": "Reclaiming Infrastructures",
     "fin": "Taking flight means losing our fear of imagining, speculating and designing. Your proposal may look like nonsense, but it already has what any infrastructure has: parts, people who look after it and a right to sustain. Show the poster to somebody who might disagree with you."
+  },
+  "hilos": {
+    "grupos": {
+      "caps": "To understand it better",
+      "juegos": "To put it into play",
+      "lecturas": "To read on",
+      "imgs": "To see it",
+      "pags": "In the book"
+    },
+    "todas": "See all the connections",
+    "porque": "You came here to…",
+    "tema": {
+      "derecho": "Start at the beginning: why an infrastructure can be a right",
+      "que-es": "Find out what we call infrastructure and why we only see it when it fails",
+      "hacerse-cargo": "Discover what it means to reckon with a problem without wanting to manage it all",
+      "jugar-con": "Discover why playing is a way of taking things seriously",
+      "pensar-con": "Learn to see infrastructures and to speak with them",
+      "pensar-desde": "Learn to inhabit infrastructures as if they were your friends",
+      "pensar-como": "Imagine infrastructures that reckon with others"
+    },
+    "juego": {
+      "sacar-a-la-luz": "Go out and look for the infrastructures nobody notices",
+      "hablar": "Learn to open up a design so that anyone can use it",
+      "complicidades": "Discover the invisible agreements that make sharing a court possible",
+      "buscar-las-cosquillas": "Investigate with Carmen why her home floods",
+      "hacer-mapas": "Learn to make a map that brings everyone's problems together",
+      "controversias": "Seat everything that makes up a problem at the table",
+      "echar-a-volar": "Imagine another life for an infrastructure in your neighbourhood"
+    },
+    "par": {
+      "derecho>que-es": "You know it can be a right. Now, what exactly is an infrastructure?",
+      "que-es>derecho": "See how a few nets and poles became a right to water",
+      "jugar-con>pensar-con": "First way to play: learning to see what nobody notices",
+      "jugar-con>pensar-desde": "Second way to play: inhabiting the infrastructure with other people",
+      "jugar-con>pensar-como": "Third way to play: inventing new infrastructures",
+      "pensar-con>pensar-desde": "You can see them and speak to them. Now learn to inhabit them",
+      "pensar-desde>pensar-con": "Can't see them yet? Learn to bring them to light first",
+      "pensar-desde>pensar-como": "From inhabiting them to inventing them: take the next step",
+      "pensar-como>pensar-desde": "Before inventing, look at how they are shared and cared for",
+      "que-es>sacar-a-la-luz": "If we only see them when they fail, go and find them before they break",
+      "hacerse-cargo>buscar-las-cosquillas": "See how Carmen reckons with a problem that looked like bad luck",
+      "sacar-a-la-luz>hablar": "You have found a makeshift fix. Learn to describe it so others can use it elsewhere",
+      "sacar-a-la-luz>hacer-mapas": "Put everything you have brought to light on a map",
+      "sacar-a-la-luz>que-es": "Why didn't we see them? Because they were working",
+      "hablar>sacar-a-la-luz": "Nothing to open up? Go and find a makeshift fix on your street",
+      "hablar>buscar-las-cosquillas": "What if the infrastructure won't speak? Find its ticklish spots",
+      "complicidades>sacar-a-la-luz": "From infrastructures you cannot touch to those in plain sight",
+      "complicidades>hacer-mapas": "You have drawn a court. Now draw the whole neighbourhood",
+      "buscar-las-cosquillas>hacer-mapas": "Carmen was not alone: learn to make a map that brings together people with the same problem",
+      "buscar-las-cosquillas>controversias": "What if the company says the data are wrong? Learn to map the argument",
+      "buscar-las-cosquillas>hablar": "Without open data there is no tickling: learn what it takes to open them",
+      "buscar-las-cosquillas>hacerse-cargo": "What Carmen does has a name: reckoning with",
+      "buscar-las-cosquillas>pensar-desde": "Carmen investigates from her flooded home: that is thinking from the infrastructure",
+      "hacer-mapas>buscar-las-cosquillas": "Cross your map with other data until it “speaks”, as Carmen did",
+      "hacer-mapas>controversias": "Do people disagree about what the map shows? Map that too",
+      "controversias>hacer-mapas": "Start with something simpler: a map of places and problems",
+      "controversias>echar-a-volar": "When the question moves, new ideas appear: let them take flight",
+      "controversias>buscar-las-cosquillas": "Missing data at the table? Go and look for them with Carmen",
+      "echar-a-volar>hablar": "Don't leave your idea in a drawer: learn to publish it openly",
+      "echar-a-volar>controversias": "Who would be against your idea? Seat them at the table"
+    },
+    "rec": {
+      "cazadores-nubes": "Read the report that inspired the story of the fog catchers",
+      "el-comercio": "Check whether the water from the nets is safe to drink",
+      "res-64-292": "Read the resolution that made water a human right",
+      "onu-agua-2023": "See how that right has advanced since 2010",
+      "ng-atrapanieblas": "Find out what became of the fog catchers fifteen years on",
+      "ojani-2027": "Meet the people who live by catching fog on the coast of Peru",
+      "right-to-infrastructure": "Read where the idea of the right to infrastructure comes from",
+      "star-1999": "Read the author who taught us that infrastructure shows when it breaks",
+      "larkin-2013": "Discover that infrastructures also make promises and stir emotions",
+      "chachra-2023": "Understand how the water, power and networks you use every day work",
+      "berlant-2016": "Think of the commons as infrastructure for troubling times",
+      "simone-2004": "Discover how people can be infrastructure",
+      "ciudad-escuela": "Visit a project that turned the city into a school",
+      "autobarrios": "See how a group of young people built their own space under a bridge",
+      "free-culture": "Get to know the history of the Madrid projects this guide grew out of",
+      "open-source-pedagogy": "Think of the city as a place for learning in the open",
+      "inteligencias-colectivas": "Be inspired by makeshift fixes from around the world",
+      "creative-commons": "Choose a free licence for your design",
+      "oshwa": "Understand what it takes for an object to be open",
+      "github": "Publish your design where anyone can find it",
+      "caja-herramientas": "Get to know matches without referees and other complicities that work",
+      "petabencana": "See how Jakarta maps its floods with help from its residents",
+      "aemet-opendata": "Get the rainfall data Carmen used",
+      "datos-madrid": "Download real open data and start crossing them",
+      "mapeo-colectivo": "Learn step by step how to make a map as a group",
+      "manual-iconoclasistas": "Pick up ideas and icons for drawing your map",
+      "en-bici": "See a map that invented a network of quiet streets",
+      "cadaveres": "See a map of what the crisis left half-built",
+      "los-madriles": "Explore a map with hundreds of neighbourhood initiatives",
+      "umap": "Make your own digital map, free and shared",
+      "mapping-controversies": "Get to know Bruno Latour's method for drawing arguments",
+      "protocolo-no2": "Read the rule that decides when Madrid's air is bad",
+      "sensor-community": "Build a cheap air sensor and share what it measures",
+      "smart-citizen": "Try an open kit for measuring your surroundings",
+      "mattern-library": "Think of the library as an infrastructure",
+      "mattern-city": "Discover why a city is not a computer",
+      "klinenberg-2018": "Discover what libraries, parks and squares hold up",
+      "procomun": "Find free materials for learning and teaching",
+      "guia-patio": "Learn to transform your school playground",
+      "guia-jane": "Organise a walk to converse with your neighbourhood",
+      "guia-huerto": "Turn an empty plot into a garden",
+      "guia-radio": "Set up a radio station in your neighbourhood",
+      "ubuweb": "Browse a free archive of art and the avant-garde",
+      "monoskop": "Search a collective library of art and thought",
+      "internet-archive": "Visit the library that keeps the memory of the Internet"
+    },
+    "img": {
+      "lima": "The hills of Lima that the water did not reach",
+      "atrapanieblas": "How to catch fog with a net and two poles",
+      "madras": "Fetching water from the pump when there is no tap at home",
+      "vls-alzado": "An imaginary infrastructure as large as a landscape",
+      "cupula": "Neighbours building their dome at the Campo de Cebada",
+      "autobarrios": "Young people building their own meeting place",
+      "broadway": "When wires blotted out the New York sky",
+      "tetracleta": "Instructions for joining four bicycles together",
+      "licencias": "The symbols of open licences",
+      "cancha": "Football on a basketball court: same court, another game",
+      "tejearana": "A web of ropes that makes complicities visible",
+      "vls-sinergias": "Water, energy and waste: everything is connected",
+      "madriles": "Hundreds of neighbourhood initiatives on a single map",
+      "coquinaria": "A body made of utensils: thinking as an infrastructure",
+      "iconoclasistas": "A map drawn by many hands in Mexico",
+      "moratalaz": "A neighbourhood that mapped everything it lacked",
+      "palomeras": "The census the neighbours made themselves",
+      "jane": "A city seen from an impossible craft"
+    }
+  },
+  "sub": {
+    "cartel": ["What is", "down here?"],
+    "loc": "en-GB",
+    "seguir": "Keep going down",
+    "volver": "Back up to the street",
+    "jugar": "Investigate with Carmen: play as a group",
+    "leer": "Read the story in the book",
+    "abiertos": "Which data are open?",
+    "abiertosA": "AEMET OpenData, Madrid air quality…",
+    "area": "Illustration of Carmen's home, her street and what lies beneath, changing as the story goes on",
+    "corte": "Carmen's street, sliced like a cake",
+    "plano": "Carmen's neighbourhood, seen from above",
+    "pasos": [
+      {
+        "k": "Carmen's ground-floor flat",
+        "h": "Go down with Carmen",
+        "t": "Let us imagine Carmen, who lives happily in a lovely ground-floor flat. Like almost everyone, she does not think about what lies under her street. Until one day she has to find out."
+      },
+      {
+        "k": "One autumn day",
+        "h": "It rains",
+        "t": "After a torrential downpour, Carmen comes home to find her flat flooded. The sewer in her street has overflowed."
+      },
+      {
+        "k": "And another, and another",
+        "h": "It happens again",
+        "t": "She calls the water company. The technicians assure her it will not happen again. But it does, not once, not twice, but several more times. Bad luck? Carmen decides to look underneath."
+      },
+      {
+        "k": "The first thing she finds",
+        "h": "The water that arrives",
+        "n": 17434,
+        "u": "km of pipes",
+        "c": "Almost halfway round the Earth",
+        "t": "Clean water climbs to her home through a pipe. In Madrid it is managed by a public company, the Canal de Isabel II."
+      },
+      {
+        "k": "A little further down",
+        "h": "The water that leaves",
+        "n": 14018,
+        "u": "km of sewers",
+        "c": "A third of the way round the Earth",
+        "t": "Another network carries off dirty water and rain. When too much falls at once, the sewer fills up and the water looks for a way out: Carmen's drain."
+      },
+      {
+        "k": "Someone is watching",
+        "h": "The sensors know",
+        "n": 19000,
+        "u": "sensors",
+        "c": "Spread over 1,664 locations",
+        "t": "Each yellow light is a sensor reporting how the network is doing. If something fails, it is on record. “The answer must be there,” thinks Carmen."
+      },
+      {
+        "k": "First piece of data",
+        "h": "Who else does it happen to?",
+        "t": "Carmen starts a blog and asks around. Other flooded homes turn up in her neighbourhood. Each drop is one of them, and the number is how many times it has happened. She checks the dates against rainfall data from the State Meteorological Agency."
+      },
+      {
+        "k": "Second piece of data",
+        "h": "Where are the pipes old?",
+        "t": "She looks up the network plans and paints red the blocks with the oldest pipes. There are many, and not all of them flood. Something is missing."
+      },
+      {
+        "k": "Third piece of data",
+        "h": "The map speaks",
+        "t": "On an old map she finds a stream that was buried. There it is! The homes that flood are those where an old pipe and the stream coincide. It was not bad luck: where the pipes are older, people have fewer rights."
+      },
+      {
+        "k": "Now let us stop imagining",
+        "h": "Closed data",
+        "t": "In the real world Carmen could not have done it. The data from those 19,000 sensors are not open: they are for the company's exclusive use, even though it is public. And with closed data there is no way to find the network's ticklish spots."
+      }
+    ],
+    "l": {
+      "carmen": "Carmen",
+      "limpia": "Clean water",
+      "sucia": "Sewer",
+      "sensor": "sensor",
+      "tecnico": "“It won't happen again”",
+      "vez": [
+        "1st time",
+        "2nd time",
+        "3rd time"
+      ],
+      "casas": "Flooded homes",
+      "viejas": "Old pipes",
+      "arroyo": "Buried stream",
+      "cerrado": "CLOSED DATA",
+      "que": "What is down here?"
+    }
   }
 }

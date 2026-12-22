@@ -226,8 +226,8 @@
       s += path('M66 614 V690', { stroke: '#3b6f9c', 'stroke-width': 4 }) + person(96, G, { c: '#7d3c4a', skirt: true, hat: false });
       return s + `<text class="tag-hidden" x="65" y="540">alcantarilla que se desborda</text>`;
     } },
-    { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Bajar al subsuelo', draw: () => `
-      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
+    { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Baja con Carmen a ver por qué se inunda su casa', draw: () => `
+      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/><g class="cartel"><rect x="-16" y="${G - 98}" width="92" height="42" rx="5" fill="#fffaf0" stroke="${BRICK}" stroke-width="2.5"/>${T.sub.cartel.map((t, i) => `<text x="30" y="${G - 81 + i * 16}">${esc(t)}</text>`).join('')}</g>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
     { id: 'hacerse-cargo', kind: 'tema', w: 150, top: 470, label: 'Una cúpula autoconstruida', draw: () => {
       let s = path(`M5 ${G} A70 70 0 0 1 145 ${G}`, { fill: 'rgb(239 227 198 / .6)', 'stroke-width': 2.2 });
       for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; s += line(75 - 70 * Math.cos(a), G - 70 * Math.sin(a), 75, G, { 'stroke-width': .9 }); }
@@ -386,7 +386,7 @@
         <div class="lens-note" id="lensNote" aria-live="polite" hidden></div>
         <div class="sx-wrap" id="sxWrap">${sectionSvg(vivas())}<div class="sx-tip" id="sxTip" hidden></div></div>
       </div>
-      <p class="urbe-hint">La flecha roja junto a la alcantarilla te lleva <a href="#subsuelo">bajo tierra</a>. <span class="only-touch">Desliza para recorrer la calle.</span></p>
+      <p class="urbe-hint">La casa de Carmen se inunda cada vez que llueve fuerte. Sigue la flecha roja junto a la alcantarilla y <a href="#subsuelo">baja con ella a averiguar por qué</a>. <span class="only-touch">Desliza para recorrer la calle.</span></p>
       ${huellas()}
       <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
     </section>`;
@@ -457,70 +457,71 @@
   }
 
   // ---------------------------------------------------------------- bajar al subsuelo: el Canal de Isabel II
-  // El texto del juego 4, troceado. Al avanzar, el plano se dibuja, llueve, se inunda el bajo de Carmen,
-  // se cruzan capas de datos… y al final los sensores se apagan: sus datos no son abiertos.
-  const CANAL = [
-    { k: 'Buscar las cosquillas', h: 'Bajar al subsuelo', t: 'Las grandes infraestructuras imponen. Su complejidad y su tamaño le quitan el aliento a cualquiera. Pero eso no significa que lo tengan todo resuelto. Bajemos a ver una.' },
-    { k: 'El Canal de Isabel II', n: 'ciclo', t: 'En Madrid, la empresa pública que gestiona el ciclo integral del agua, desde su captura hasta su saneamiento, es el Canal de Isabel II.' },
-    { k: 'Red de distribución', n: 17434, u: 'km', t: 'Una red de distribución de 17.434 km lleva el agua bajo las calles hasta cada casa.' },
-    { k: 'Red de saneamiento', n: 14018, u: 'km', t: 'Otra red, de 14.018 km, se la lleva de vuelta. Además: 14 potabilizadoras, 157 depuradoras, 384 depósitos y 23 plantas de reutilización.' },
-    { k: 'Telecontrol', n: 19000, u: 'sensores', t: 'Para dar cuenta de todo ello, un sistema de telecontrol con 19.000 sensores en 1.664 ubicaciones informa del funcionamiento de la red o alerta de fallos.' },
-    { k: 'Carmen', h: 'Llueve', t: 'Imaginemos a Carmen, que vive feliz en un bonito bajo. Un día, tras una lluvia torrencial, descubre que el bajo se ha inundado por el desbordamiento del alcantarillado cercano.' },
-    { k: 'Carmen', h: 'Vuelve a ocurrir', t: 'Llama al Canal. Los técnicos le aseguran que no volverá a ocurrir. Pero vuelve a ocurrir, no una, ni dos, sino varias veces más.' },
-    { k: 'Carmen investiga', h: 'Cruzar datos', t: 'Carmen consulta los planos de la red de su barrio y el histórico del telecontrol en temporada de lluvias, y lo contrasta con los datos de la Agencia Estatal de Meteorología. Abre un blog e invita a otras personas con el mismo problema.' },
-    { k: 'Se suman personas', h: 'El mapa habla', t: 'Los fallos se concentran en los barrios con dotaciones más antiguas, construidas sobre el curso de ríos subterráneos. Cruzan unos datos con otros y el mapa «habla»: a dotaciones más antiguas, mayor pérdida de derechos.' },
-    { k: 'Ahora dejemos de imaginar', h: 'Datos cerrados', t: 'En el mundo real Carmen no habría podido hacerlo: los datos de los 19.000 sensores del Canal no son abiertos. Son de uso exclusivo de la empresa, aunque sea pública. Con ellos no se puede jugar: no hay manera de buscarles las cosquillas.' }
-  ];
+  // La historia de Carmen (juego 4), contada con dos dibujos: la calle en corte y el barrio visto desde arriba.
+  // Cada paso enciende unas clases en la figura; los textos están en interfaz.json (sub).
+  const SUB = ['corte tapa', 'corte tapa lluvia inunda', 'corte tapa lluvia inunda veces', 'corte dist', 'corte dist san lluvia inunda', 'corte dist san sens', 'plano l1', 'plano l1 l2', 'plano l1 l2 l3', 'corte dist san sens cerrado'];
   function canalSvg() {
-    // Plano de barrio: casco antiguo irregular a la izquierda, ensanche en cuadrícula a la derecha, un arroyo enterrado.
-    let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
-    const W = 800, H = 600, streets = [], nodes = [];
-    for (let i = 0; i <= 8; i++) { const y = 40 + i * 65; streets.push(`M20 ${y + (r() - .5) * 18} L${W - 20} ${y + (r() - .5) * 8}`); }
-    for (let i = 0; i <= 11; i++) { const x = 30 + i * 68; streets.push(`M${x + (r() - .5) * 20} 30 L${x + (r() - .5) * 6} ${H - 30}`); }
-    for (let i = 0; i <= 11; i++) for (let j = 0; j <= 8; j++) nodes.push([30 + i * 68 + (r() - .5) * 10, 40 + j * 65 + (r() - .5) * 10]);
-    const river = 'M20 120 C160 160 220 300 330 330 S520 420 560 560';
-    const nearRiver = nodes.filter(([x, y]) => { const ty = x < 330 ? 120 + (x - 20) * .68 : 330 + (x - 330) * 1.0; return Math.abs(y - ty) < 50 && x < 600; });
-    const sensors = nodes.filter((_, k) => k % 3 === 0);
-    const carmen = nearRiver[Math.floor(nearRiver.length / 2)] || [300, 330];
-    return `<svg class="canal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano de un barrio con sus redes de agua, sensores y un arroyo enterrado">
-      <rect class="c-bg" width="${W}" height="${H}"/>
-      <g class="c-streets">${streets.map(d => `<path d="${d}"/>`).join('')}</g>
-      <path class="c-river" d="${river}"/>
-      <g class="c-dist">${streets.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g>
-      <g class="c-san">${streets.filter((_, k) => k % 2 === 0).map(d => `<path pathLength="1" d="${d}" transform="translate(5 5)"/>`).join('')}</g>
-      <g class="c-sens">${sensors.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="4" style="--d:${(k % 17) * .12}s"/>`).join('')}</g>
-      <g class="c-rain">${Array.from({ length: 70 }, () => { const x = r() * W, y = r() * H; return `<line x1="${x}" y1="${y}" x2="${x - 8}" y2="${y + 22}" style="--d:${(r() * 1.2).toFixed(2)}s"/>`; }).join('')}</g>
-      <g class="c-floods">${nearRiver.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="13" style="--d:${k * .12}s"/>`).join('')}</g>
-      <g class="c-aemet">${[[120, 90], [420, 260], [650, 140], [260, 480]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="34"/><text y="5">mm</text></g>`).join('')}</g>
-      <g class="c-carmen" transform="translate(${carmen[0]} ${carmen[1]})"><circle class="c-home" r="11"/><text y="-18">Carmen</text><circle class="c-ring" r="11"/></g>
-      <g class="c-old">${nodes.filter(([x]) => x < 330).map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6"/>`).join('')}</g>
-      <text class="c-lbl c-lbl-river" x="70" y="170">arroyo enterrado</text>
-      <text class="c-lbl c-lbl-old" x="40" y="590">dotaciones antiguas</text>
-      <g class="c-lock"><rect x="${W / 2 - 120}" y="${H / 2 - 34}" width="240" height="68" rx="6"/><text x="${W / 2}" y="${H / 2 + 8}">DATOS CERRADOS</text></g>
+    const l = T.sub.l, INK2 = '#2b2118';
+    const casa = (x, w, y, c) => `<rect x="${x}" y="${y}" width="${w}" height="${250 - y}" fill="${c}" stroke="${INK2}" stroke-width="2"/>${Array.from({ length: Math.floor((250 - y) / 58) }, (_, j) => Array.from({ length: Math.floor(w / 46) }, (_, i) => `<rect x="${x + 14 + i * 44}" y="${y + 16 + j * 56}" width="22" height="32" fill="#f6ead0" stroke="${INK2}" stroke-width="1.5"/>`).join('')).join('')}`;
+    const gota = (x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -22C10 -6 16 2 16 10A16 16 0 0 1 -16 10C-16 2 -10 -6 0 -22Z" fill="#2f6fa6" stroke="#fffaf0" stroke-width="2.5"/>`;
+    const sens = [[90, 340], [250, 340], [430, 340], [700, 340], [60, 446], [300, 446], [560, 446], [740, 446]];
+    const nube = (x, k) => `<g transform="translate(${x} 58) scale(1.3)"><path d="M-40 14a17 17 0 0 1 6 -33a25 25 0 0 1 45 -5a20 20 0 0 1 24 38z" fill="#3f4c58" stroke="${INK2}" stroke-width="2"/><text y="5" fill="#fff">${esc(l.vez[k])}</text></g>`;
+    // barrio de 6 × 4: se inundan las manzanas donde coinciden tubería vieja y arroyo
+    const VIEJA = [1, 2, 6, 7, 8, 12, 13, 14, 15, 19], FL = { 7: 3, 8: 5, 14: 6, 15: 4 }, cx = k => 94 + (k % 6) * 122, cy = k => 92 + Math.floor(k / 6) * 116;
+    return `<svg class="canal" viewBox="0 0 800 600" role="img" aria-label="${esc(T.sub.area)}">
+      <g class="c-corte">
+        <rect width="800" height="250" fill="#b7dbe4"/><rect class="c-gris" width="800" height="250" fill="#62788a"/>
+        <g class="c-sol"><circle cx="218" cy="62" r="30" fill="#f2b233" stroke="${INK2}" stroke-width="2"/></g>
+        ${casa(20, 150, 90, '#d9b273')}${casa(600, 180, 60, '#cfd9c0')}${casa(270, 280, 20, '#b4553f')}
+        <rect x="270" y="140" width="280" height="110" fill="#fbeecb" stroke="${INK2}" stroke-width="3"/>
+        <g stroke="${INK2}" stroke-width="2"><rect x="290" y="158" width="44" height="42" fill="#cfe6e6"/><path d="M312 158V200M290 179H334" /><path d="M470 140v14m-14 14l6 -14h16l6 14z" fill="#f2b233"/><path d="M356 214h74v28h-74zM350 206h10v38h-10zM426 206h10v38h-10z" fill="#2f6fa6"/><path d="M512 208h28v42h-28z" fill="#fffaf0"/><path d="M526 208v-10h-12" fill="none" stroke-width="4"/></g>
+        <g class="c-carmen"><path d="M463 250v-34q0 -12 14 -12t14 12v34z" fill="#c73a27" stroke="${INK2}" stroke-width="2"/><circle cx="477" cy="191" r="11" fill="#e8b48c" stroke="${INK2}" stroke-width="2"/><path d="M465 191q0 -15 12 -15t12 15q-4 -8 -12 -8t-12 8z" fill="${INK2}"/></g>
+        <g class="c-agua-casa"><rect x="272" y="212" width="276" height="37" fill="#3f86b8" opacity=".82"/><path d="M272 212q12 -7 23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0" fill="none" stroke="#e6f3f8" stroke-width="3"/></g>
+        <g class="c-eti"><rect x="345" y="92" width="150" height="42" rx="13" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="420" y="122">${esc(l.carmen)}</text></g>
+        <g class="c-rain">${Array.from({ length: 60 }, (_, k) => { const x = (k * 137) % 800, y = (k * 71) % 235; return `<line x1="${x}" y1="${y}" x2="${x - 7}" y2="${y + 20}" style="--d:${(k % 9) * .1}s"/>`; }).join('')}</g>
+        <g class="c-veces">${[66, 192, 720].map(nube).join('')}<g><path d="M512 104h272a12 12 0 0 1 12 12v34a12 12 0 0 1 -12 12h-190l-24 22l4 -22h-62a12 12 0 0 1 -12 -12v-34a12 12 0 0 1 12 -12z" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="648" y="141">${esc(l.tecnico)}</text></g></g>
+        <rect y="250" width="800" height="350" fill="#7a5238"/><rect y="250" width="800" height="16" fill="#8f8577" stroke="${INK2}" stroke-width="2"/>
+        <g fill="#5e3d29">${Array.from({ length: 46 }, (_, k) => `<ellipse cx="${(k * 173) % 790 + 5}" cy="${285 + (k * 97) % 305}" rx="${3 + k % 4}" ry="${2 + k % 3}"/>`).join('')}</g>
+        <g class="c-dist"><path class="t" d="M0 340H800M526 340V244"/><path class="a" d="M0 340H800M526 340V244"/><g class="c-eti"><rect x="556" y="277" width="226" height="44" rx="14" fill="#fffaf0" stroke="#2f6fa6" stroke-width="3"/><text x="669" y="308">${esc(l.limpia)}</text></g></g>
+        <g class="c-san"><path d="M0 430H800V510H0Z" fill="#4a3a30" stroke="#a59a8a" stroke-width="9"/><path d="M320 250V432M140 266V432" stroke="#a59a8a" stroke-width="30"/><path d="M320 250V438M140 266V438" stroke="#4a3a30" stroke-width="18"/><rect class="c-sucia" y="446" width="800" height="60" fill="#6f8f5c"/><path class="b" d="M0 476H800"/><path class="sube" d="M320 480V262"/><g class="c-eti"><rect x="556" y="532" width="226" height="44" rx="14" fill="#fffaf0" stroke="#6f8f5c" stroke-width="3"/><text x="669" y="563">${esc(l.sucia)}</text></g></g>
+        <g class="c-sens">${sens.map(([x, y], k) => `<g transform="translate(${x} ${y})" style="--d:${k * .17}s"><circle class="o" r="12"/><circle class="p" r="9"/></g>`).join('')}</g>
+        <g class="c-tapa"><rect y="267" width="800" height="333" fill="#3d291d"/><text x="400" y="440">${esc(l.que)}</text></g>
+        <g class="c-lock"><rect x="230" y="345" width="340" height="150" rx="14" fill="#2b2118" stroke="#c73a27" stroke-width="5"/><path d="M382 400v-14a18 18 0 0 1 36 0v14" fill="none" stroke="#f2b233" stroke-width="7"/><rect x="373" y="400" width="54" height="40" rx="6" fill="#f2b233"/><text x="400" y="475">${esc(l.cerrado)}</text></g>
+      </g>
+      <g class="c-plano">
+        <rect width="800" height="600" fill="#a59a8a"/>
+        ${Array.from({ length: 24 }, (_, k) => `<g transform="translate(${cx(k)} ${cy(k)})"><rect x="-52" y="-49" width="104" height="98" rx="7" fill="#efe3c6" stroke="${INK2}" stroke-width="2"/>${VIEJA.includes(k) ? '<rect class="v" x="-51" y="-48" width="102" height="96" rx="6" fill="#c4563f"/>' : ''}<g class="tejado" fill="none" stroke="${INK2}" stroke-width="1.5" opacity=".4"><path d="M-38 -34h30v26h-30zM8 -34h30v26h-30zM-38 10h30v26h-30zM8 10h30v26h-30z"/></g></g>`).join('')}
+        <path class="rio" d="M-10 60C120 70 130 210 220 208S330 230 336 320S440 330 466 330S480 420 580 448S700 470 810 440"/>
+        ${Object.entries(FL).map(([k, n]) => `<rect class="cruce" x="${cx(k) - 56}" y="${cy(k) - 53}" width="112" height="106" rx="9"/>`).join('')}
+        <g class="gotas">${Object.entries(FL).map(([k, n]) => `${gota(cx(k), cy(k) + 2, 1.25)}<text x="${cx(k)}" y="${cy(k) + 21}" fill="#fff">${n}</text>`).join('')}
+          <g class="c-eti"><rect x="${cx(14) - 58}" y="${cy(14) + 32}" width="116" height="36" rx="18" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="${cx(14)}" y="${cy(14) + 58}">${esc(l.carmen)}</text></g></g>
+        <g class="ley"><rect y="514" width="800" height="86" fill="#fffaf0"/><path d="M0 514H800" stroke="${INK2}" stroke-width="3"/>
+          <g class="g1">${gota(32, 560, .9)}<text x="56" y="566">${esc(l.casas)}</text></g><g class="g2"><rect x="266" y="542" width="34" height="32" rx="5" fill="#c4563f" stroke="${INK2}" stroke-width="2"/><text x="308" y="566">${esc(l.viejas)}</text></g><g class="g3"><path d="M512 558q10 -14 20 0t20 0" fill="none" stroke="#3b8ed0" stroke-width="10" stroke-linecap="round"/><text x="564" y="566">${esc(l.arroyo)}</text></g></g>
+      </g>
     </svg>`;
   }
-  V.subsuelo = () => `
+  V.subsuelo = () => { const t = T.sub, last = t.pasos.length - 1; return `
     <section class="canal-page">
-      <div class="canal-stage"><div class="canal-fig">${canalSvg()}<div class="canal-count" id="canalCount" aria-hidden="true"></div></div></div>
+      <div class="canal-stage"><div class="canal-fig ${SUB[0]}"><p class="canal-cap ui" id="canalCap">${t.corte}</p>${canalSvg()}</div></div>
       <div class="canal-steps">
-        ${CANAL.map((s, i) => `<div class="cstep" data-i="${i}"><div class="cstep-in">
-          <p class="kicker">${esc(s.k)}</p>${s.h ? `<h${i ? 2 : 1}>${esc(s.h)}</h${i ? 2 : 1}>` : ''}
-          ${s.n && typeof s.n === 'number' ? `<p class="big-n">${s.n.toLocaleString('es-ES')} <small>${s.u}</small></p>` : ''}
+        ${t.pasos.map((s, i) => `<div class="cstep" data-i="${i}"><div class="cstep-in">
+          <p class="kicker">${esc(s.k)}</p><h${i ? 2 : 1}>${esc(s.h)}</h${i ? 2 : 1}>
           <p>${esc(s.t)}</p>
-          ${i === CANAL.length - 1 ? `<div class="row" style="margin-top:1rem"><a class="btn" href="#juego-buscar-las-cosquillas/actividad">Jugar a buscar las cosquillas</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">Leer el texto completo</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">¿Datos que sí son abiertos? <a href="#aprender/dato">AEMET OpenData, datos de calidad del aire de Madrid…</a></p>` : ''}
+          ${s.n ? `<p class="big-n">${s.n.toLocaleString(t.loc)} <small>${esc(s.u)}</small></p><p class="big-c hand">${esc(s.c)}</p>` : ''}
+          ${i ? '' : `<p class="canal-ve hand">${t.seguir} <span aria-hidden="true">↓</span></p>`}
+          ${i === last ? `<div class="row" style="margin-top:1rem"><a class="btn" href="#juego-buscar-las-cosquillas/actividad">${t.jugar}</a><a class="btn ghost" href="#juego-buscar-las-cosquillas/texto">${t.leer}</a></div><p class="ui muted" style="font-size:.9rem;margin-top:1rem">${t.abiertos} <a href="#aprender/dato">${t.abiertosA}</a></p>` : ''}
         </div></div>`).join('')}
       </div>
-      <a class="back-city ui" href="#inicio">↑ Volver a la calle</a>
-    </section>`;
+      <a class="back-city ui" href="#inicio">↑ ${t.volver}</a>
+    </section>`; };
   function mountSubsuelo() {
     const fig = $('.canal-fig');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
-      const i = +e.target.dataset.i; fig.dataset.step = i;
+      const i = +e.target.dataset.i; fig.className = `canal-fig ${SUB[i]}`; $('#canalCap').textContent = SUB[i].startsWith('plano') ? T.sub.plano : T.sub.corte;
       $$('.cstep').forEach(s => s.classList.toggle('on', s === e.target));
-    }), { rootMargin: '-45% 0px -45% 0px' });
+    }), { rootMargin: matchMedia('(max-width: 820px)').matches ? '-72% 0px -22% 0px' : '-45% 0px -45% 0px' });
     $$('.cstep').forEach(s => io.observe(s));
-    fig.dataset.step = 0;
   }
 
   // ---------------------------------------------------------------- láminas: recortes de la ciudad
@@ -1398,6 +1399,10 @@
   const uniq = a => [...new Set(a)];
   const deNotas = id => Object.values(NOTAS[id] || {}).flatMap(n => n.r || []);
   const lectsOf = (k, id) => k === 'juego' ? uniq([...BY.juego[id].recursos, ...deNotas(id)]) : uniq([...lecturas().filter(r => r.temas.includes(id)).map(r => r.id), ...deNotas(id)]);
+  // De un juego a otro: los que continúan la misma pregunta
+  const VECINOS = { 'sacar-a-la-luz': ['hablar', 'hacer-mapas'], hablar: ['buscar-las-cosquillas', 'sacar-a-la-luz'], complicidades: ['hacer-mapas', 'sacar-a-la-luz'], 'buscar-las-cosquillas': ['hacer-mapas', 'controversias', 'hablar'], 'hacer-mapas': ['buscar-las-cosquillas', 'controversias'], controversias: ['echar-a-volar', 'hacer-mapas', 'buscar-las-cosquillas'], 'echar-a-volar': ['hablar', 'controversias'] };
+  // El epígrafe de cada conexión: para qué ir de una pieza (de) a otra (k, id). Si no hay uno propio del par, vale el de la pieza de destino
+  const hilo = (de, k, id) => { const H = T.hilos; return (de && H.par[`${de}>${id}`]) || (k !== 'todo' && H[k][id]) || ''; };
   function enlaces(k, id) {
     const E = { caps: [], juegos: [], lecturas: [], imgs: [], pags: null, sub: false };
     if (k === 'tema') {
@@ -1406,7 +1411,7 @@
       E.caps = recoOf(id).temas.filter(x => x !== id);
     } else if (k === 'juego') {
       const j = BY.juego[id];
-      Object.assign(E, { caps: uniq([j.tema, ...C.temas.filter(t => t.id !== 'jugar-con' && t.juegos.includes(id)).map(t => t.id)]), juegos: C.juegos.filter(x => x.part === j.part && x.id !== id).map(x => x.id), lecturas: lectsOf(k, id), imgs: j.imgs, pags: j.pages, sub: id === 'buscar-las-cosquillas' });
+      Object.assign(E, { caps: uniq([j.tema, ...C.temas.filter(t => t.id !== 'jugar-con' && t.juegos.includes(id)).map(t => t.id)]), juegos: VECINOS[id] || C.juegos.filter(x => x.part === j.part && x.id !== id).map(x => x.id), lecturas: lectsOf(k, id), imgs: j.imgs, pags: j.pages, sub: id === 'buscar-las-cosquillas' });
     } else if (k === 'rec') {
       const r = BY.rec[id];
       Object.assign(E, { caps: uniq([...r.temas, ...C.temas.filter(t => deNotas(t.id).includes(id)).map(t => t.id)]), juegos: C.juegos.filter(j => lectsOf('juego', j.id).includes(id)).map(j => j.id), imgs: BY.img[id] ? [id] : [], pags: r.page ? [r.page] : null });
@@ -1420,6 +1425,7 @@
   const nudo = (k, id, extra = '') => `data-nk="${k}" data-ni="${id}"${extra}`;
   const titulo = (k, id) => k === 'todo' ? T.cx.todo : (k === 'tema' ? BY.tema : k === 'juego' ? BY.juego : k === 'rec' ? BY.rec : BY.img)[id].title;
   const colorOf = (k, id) => k === 'tema' ? 'pensar' : k === 'juego' ? BY.juego[id].part : k === 'rec' ? 'aprender' : 'libro';
+  const pieza = (k, id) => k === 'tema' ? `${T.cx.cap} ${BY.tema[id].num} · ${esc(titulo(k, id))}` : k === 'juego' ? `${T.cx.juego} ${BY.juego[id].num} · ${esc(titulo(k, id))}` : k === 'rec' ? `${esc(titulo(k, id))}${BY.rec[id].by ? `, ${esc(BY.rec[id].by)}` : ''}` : esc(titulo(k, id));
   const cuantas = E => E.caps.length + E.juegos.length + E.lecturas.length + E.imgs.length + (E.pags ? 1 : 0) + (E.sub ? 1 : 0);
 
   // Chips de conexión para fichas de recurso, imágenes ampliadas y el cajón de la portada: cada una abre el panel
@@ -1430,11 +1436,12 @@
     return `<p class="lazo ui"><span>${k === 'rec' ? (E.juegos.length ? T.cx.sirve : T.cx.aparece) : T.cx.aparece}</span>${(k === 'rec' && E.juegos.length ? L.filter(x => x[0] === 'juego') : L).map(([a, b]) => `<button type="button" class="c-${colorOf(a, b)}" ${nudo(a, b)}>${esc(titulo(a, b))}</button>`).join('')}</p>`;
   }
   const ICO = '<svg class="cx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v7a5 5 0 0 0 5 5h5M6 10h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="5" r="3"/><circle cx="18" cy="10" r="3"/><circle cx="18" cy="18" r="3"/></svg>';
-  // Al final de cada página: las conexiones resumidas por tipo
+  // Al final de cada página: tres hilos con su epígrafe y la puerta al resto
   function tira(k, id) {
-    const E = enlaces(k, id), c = T.cx;
-    const G = [['caps', 'pensar', E.caps.length], ['juegos', 'jugar', E.juegos.length], ['lecturas', 'aprender', E.lecturas.length], ['imgs', 'imagen', E.imgs.length], ['pags', 'libro', E.pags ? 1 : 0]].filter(g => g[2]);
-    return `<nav class="tira no-print" aria-label="${c.tira}"><p class="hand">${c.tira}</p><div>${G.map(([g, cl, n]) => `<button type="button" class="t-${cl}" ${nudo(k, id, ` data-ng="${g}"`)}><b>${g === 'pags' ? E.pags[0] + (E.pags.length > 1 ? '–' + E.pags[E.pags.length - 1] : '') : n}</b>${c[g]}</button>`).join('')}</div></nav>`;
+    const E = enlaces(k, id), c = T.cx, H = T.hilos;
+    const L = [E.juegos.length && ['juego', E.juegos[0]], E.caps.length && ['tema', E.caps.find(x => T.hilos.par[`${id}>${x}`]) || E.caps[0]], E.lecturas.length && ['rec', E.lecturas[0]]].filter(Boolean);
+    return `<nav class="tira no-print" aria-label="${c.tira}"><p class="hand">${c.tira}</p><div>${L.map(([a, b]) => { const dentro = `<b>${esc(hilo(id, a, b))}</b><small>${pieza(a, b)}</small>`, cl = `class="c-${colorOf(a, b)}"`; return a === 'rec' ? `<button type="button" ${cl} ${nudo(a, b)}>${dentro}</button>` : `<a ${cl} href="#${a === 'tema' ? 'capitulo' : 'juego'}-${b}${a === 'juego' ? '/actividad' : ''}">${dentro}</a>`; }).join('')}</div>
+      <button type="button" class="tira-m ui" ${nudo(k, id)}>${ICO} ${H.todas} (${cuantas(E)})</button></nav>`;
   }
 
   let cxBox = null, cxTab = null, cxHere = null, cxTrail = [], cxFrom = null, cxRet = null, cxLeave = null;
@@ -1476,19 +1483,19 @@
     const text = k === 'tema' ? o.lead : k === 'juego' ? o.goal : k === 'rec' ? o.desc : k === 'img' ? [o.by, o.lic].filter(Boolean).join(', ') : c.todoT;
     const acts = k === 'tema' ? here && /^#cap/.test(location.hash) ? [] : [[`#capitulo-${id}`, c.leer]] : k === 'juego' ? [[`#juego-${id}/actividad`, c.jugar], [`#juego-${id}`, c.ficha], [`#juego-${id}/texto`, c.texto]] : [];
     const art = k === 'tema' || k === 'juego' ? plate(id, '', 2) : k === 'img' ? `<img class="cx-img" src="${o.img}" alt="${esc(o.alt)}" data-zoom="${id}">` : '';
-    const row = (a, b, n) => `<li><button type="button" class="cx-r c-${colorOf(a, b)}" ${nudo(a, b)}><span class="cx-n">${n || ''}</span><span>${esc(titulo(a, b))}${a === 'rec' && BY.rec[b].by ? `<small>${esc(BY.rec[b].by)}</small>` : ''}</span></button></li>`;
-    const grp = (g, body) => body ? `<section class="cx-g g-${g}" data-g="${g}"><h3>${c[g]}</h3>${body}</section>` : '';
+    const row = (a, b, n) => { const h = hilo(id, a, b); return `<li><button type="button" class="cx-r c-${colorOf(a, b)}" ${nudo(a, b)}>${a === 'img' ? `<img src="${BY.img[b].img}" alt="" loading="lazy">` : `<span class="cx-n">${n || ''}</span>`}<span>${h ? `${esc(h)}<small>${pieza(a, b)}</small>` : pieza(a, b)}</span></button></li>`; };
+    const grp = (g, body) => body ? `<section class="cx-g g-${g}" data-g="${g}"><h3>${T.hilos.grupos[g]}</h3>${body}</section>` : '';
     const rl = E.lecturas.map(x => row('rec', x));
     cxBox.innerHTML = `
       <div class="cx-top">${prev ? `<button type="button" class="cx-back ui">← ${c.volver} <b>${esc(titulo(...prev))}</b></button>` : `<span class="cx-lab ui">${ICO} ${c.tab}</span>`}<button type="button" class="cx-x" aria-label="${c.cerrar}">×</button></div>
-      <header class="cx-h c-${k === 'todo' ? 'libro' : colorOf(k, id)}">${art}<p class="ui">${kick}${here ? ` · ${c.aqui}` : ''}</p><h2 tabindex="-1">${esc(titulo(k, id))}</h2><p>${esc(text || '')}</p>
+      <header class="cx-h c-${k === 'todo' ? 'libro' : colorOf(k, id)}">${art}<p class="ui">${kick}${here ? ` · ${c.aqui}` : ''}</p><h2 tabindex="-1">${esc(titulo(k, id))}</h2>${prev && prev[0] !== 'todo' && hilo(prev[1], k, id) ? `<p class="cx-por">${esc(hilo(prev[1], k, id))}</p>` : ''}<p>${esc(text || '')}</p>
         ${acts.length || (o && o.url) ? `<div class="cx-a">${acts.map(([h, t], i) => `<a class="btn small${i ? ' ghost' : ''}" href="${h}">${t}</a>`).join('')}${k === 'rec' && o.url ? `<a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">${c.abrir} ↗</a>` : ''}</div>` : ''}</header>
       ${cxTrail.length === 1 ? `<p class="cx-i hand">${c.intro}</p>` : ''}
       <div class="cx-net">
         ${grp('caps', E.caps.length && `<ul>${E.caps.map(x => row('tema', x, BY.tema[x].num)).join('')}</ul>`)}
         ${grp('juegos', E.juegos.length && `<ul>${E.juegos.map(x => row('juego', x, BY.juego[x].num)).join('')}</ul>`)}
         ${grp('lecturas', k === 'todo' ? `<p class="ui"><a href="#aprender">${c.todasLect} (${lecturas().length})</a></p>` : rl.length && `<ul>${rl.slice(0, 4).join('')}</ul>${rl.length > 4 ? `<details><summary class="ui">${c.mas} ${rl.length - 4}</summary><ul>${rl.slice(4).join('')}</ul></details>` : ''}`)}
-        ${grp('imgs', E.imgs.length && `<div class="cx-ims">${E.imgs.map(x => `<button type="button" ${nudo('img', x)} aria-label="${esc(BY.img[x].title)}" title="${esc(BY.img[x].title)}"><img src="${BY.img[x].img}" alt="" loading="lazy"></button>`).join('')}</div>`)}
+        ${grp('imgs', E.imgs.length && (k === 'todo' ? `<div class="cx-ims">${E.imgs.map(x => `<button type="button" ${nudo('img', x)} aria-label="${esc(BY.img[x].title)}" title="${esc(BY.img[x].title)}"><img src="${BY.img[x].img}" alt="" loading="lazy"></button>`).join('')}</div>` : `<ul>${E.imgs.map(x => row('img', x)).join('')}</ul>`))}
         ${grp('pags', E.pags && `<a class="cx-pg" href="#visor-${E.pags[0]}"><img src="${pageSrc(E.pags[0])}" alt="" loading="lazy"><span class="ui"><b>${range(E.pags)}</b>${c.visor} →</span></a>`)}
         ${E.sub ? `<section class="cx-g g-sub"><p class="ui"><a href="#subsuelo">${c.subsuelo} ↓</a></p></section>` : ''}
       </div>`;
