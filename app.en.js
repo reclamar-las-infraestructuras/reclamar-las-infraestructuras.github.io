@@ -228,7 +228,7 @@
       return s + `<text class="tag-hidden" x="65" y="540">overflowing sewer</text>`;
     } },
     { id: 'bajar', kind: 'link', href: '#subsuelo', w: 40, top: 480, label: 'Go down with Carmen to see why her home floods', draw: () => `
-      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/><g class="cartel"><rect x="-16" y="${G - 98}" width="92" height="42" rx="5" fill="#fffaf0" stroke="${BRICK}" stroke-width="2.5"/>${T.sub.cartel.map((t, i) => `<text x="30" y="${G - 81 + i * 16}">${esc(t)}</text>`).join('')}</g>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
+      <ellipse cx="20" cy="${G + 3}" rx="19" ry="5" fill="#4a4440" stroke="${INK}"/><g class="cartel"><rect x="-16" y="${G - 98}" width="92" height="42" rx="5" fill="#fffaf0" stroke="${BRICK}" stroke-width="2.5"/>${T.sub.cartel.map((t, i) => `<text x="30" y="${G - 81 + i * 16}" text-anchor="middle" fill="#2b2118" style="font:800 14px Overpass,Arial,sans-serif">${esc(t)}</text>`).join('')}</g>${path(`M20 ${G - 46} l0 30 m-8 -10 l8 10 l8 -10`, { stroke: BRICK, 'stroke-width': 3, class: 'arrow' })}` },
     { id: 'hacerse-cargo', kind: 'tema', w: 150, top: 470, label: 'A self-built dome', draw: () => {
       let s = path(`M5 ${G} A70 70 0 0 1 145 ${G}`, { fill: 'rgb(239 227 198 / .6)', 'stroke-width': 2.2 });
       for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; s += line(75 - 70 * Math.cos(a), G - 70 * Math.sin(a), 75, G, { 'stroke-width': .9 }); }
@@ -629,8 +629,8 @@
     </svg>`;
   };
   // Qué es el panel «Conexiones», explicado en la portada de Pensar
-  const cxExplica = () => `<aside class="cx-ex"><div><h2>${ICO} ${T.cx.tab}</h2><p>${T.cx.ex}</p></div>
-      <button type="button" class="btn" ${nudo('tema', 'derecho')}>${T.cx.exB}</button></aside>`;
+  const cxExplica = () => `<aside class="cx-ex"><h2>${ICO} ${T.cx.tab}</h2><p>${T.cx.ex}</p>
+      <button type="button" class="ui" ${nudo('tema', 'derecho')}>${T.cx.exB}</button></aside>`;
   V.pensar = () => `
     <section class="band pensar"><div class="wrap band-grid deco">
       <div>
@@ -638,8 +638,7 @@
         <p class="lead">Infrastructures are rights, not things. Thinking the <em>right to infrastructure</em>, however, calls for a modest adventure:</p>
         <ol class="aventura">${RECO.map(r => `<li><a href="#pensar" data-go="reco-${r.n}" class="${r.c}"><span class="av-n">${r.n}</span><span class="av-t">${esc(r.p)}</span></a></li>`).join('')}</ol>
       </div>
-      ${rutaMap()}
-      ${cxExplica()}
+      <div class="pensar-lado">${rutaMap()}${cxExplica()}</div>
     </div></section>
     <div class="wrap recos">
       ${RECO.map(recoBlock).join('')}

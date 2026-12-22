@@ -1029,9 +1029,10 @@ body[data-view="inicio"] .cx-ret { max-width: min(26rem, calc(100vw - 2rem)); }
 @media (min-width: 901px) { .urbe-head .wrap > :last-child { padding-left: clamp(1rem, 2vw, 2rem); } }
 
 /* ---------- Conexiones, explicadas en la portada de Pensar */
-.cx-ex { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; background: #fffaf0; color: #2b2118; border: 2.5px solid #2b2118; border-radius: 18px; box-shadow: 5px 6px 0 var(--c-jugar); padding: 1.2rem 1.5rem 1.3rem; }
-.cx-ex > div { flex: 1 1 24rem; } .cx-ex h2 { display: flex; align-items: center; gap: .55rem; font: 400 1.6rem/1.1 var(--f-display); margin: 0 0 .4rem; color: inherit; } .cx-ex p { margin: 0; max-width: 52rem; line-height: 1.5; font-size: 1.06rem; }
-.cx-ex .btn { background: #2b2118; border-color: #2b2118; color: #fffaf0; }
+.pensar-lado { display: grid; gap: 1rem; min-width: 0; }
+.cx-ex { justify-self: end; width: 14.5rem; min-height: 14.5rem; display: flex; flex-direction: column; background: #fffaf0; color: #2b2118; border: 2px solid #2b2118; border-radius: 14px; padding: 1rem 1.1rem; }
+.cx-ex h2 { display: flex; align-items: center; gap: .5rem; font: 400 1.25rem/1.1 var(--f-display); margin: 0 0 .5rem; color: inherit; } .cx-ex p { margin: 0; line-height: 1.42; font-size: .98rem; }
+.cx-ex button { margin-top: auto; align-self: start; border: 0; background: none; padding: .5rem 0 0; color: inherit; font-weight: 800; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 /* ---------- jugar en grupo */
 .jg-modo { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: .2rem 0 1rem; } .jg-modo button { border: 0; background: transparent; color: var(--ink); font: 800 .95rem var(--f-ui); padding: .6rem 1.1rem .5rem; min-height: 2.75rem; cursor: pointer; } .jg-modo button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .gr { border: 2px solid var(--k); border-radius: 16px; padding: 1rem 1.2rem 1.1rem; margin-bottom: 1.5rem; } .gr h3 { font: 800 1rem var(--f-ui); margin: 0; }
@@ -1052,7 +1053,7 @@ body[data-view="inicio"] .cx-ret { max-width: min(26rem, calc(100vw - 2rem)); }
 .comun { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); } .co-l { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .5rem; } .co-l li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; padding: .5rem .8rem; border: 1.5px solid var(--line); border-radius: 12px; } .co-l div { display: flex; flex-wrap: wrap; gap: .35rem; } .co-l button { min-height: 2.6rem; border: 2px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: 700 .88rem var(--f-ui); padding: .3rem .8rem; cursor: pointer; } .co-l button[aria-pressed="true"] { background: var(--c-jugar); color: #2b2118; border-color: #2b2118; }
 .co-x { align-items: end; } .co-x label { flex: 1 1 14rem; } .co-r { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .7rem; margin-top: 1.3rem; } .co-r > div { border-radius: 14px; padding: .8rem 1rem; background: var(--grey); } .co-r .c { background: var(--c-jugar); color: #2b2118; } .co-r h4 { margin: 0 0 .3rem; font: 400 1.2rem var(--f-display); } .co-r p { margin: 0; line-height: 1.45; } .co-q { font: 700 1.5rem/1.2 var(--f-hand); margin: 1rem 0 0; }
 .jg-fin .btn.small:not(.ghost) { background: #f2b233; border-color: #f2b233; color: #2b2118; }
-@media (max-width: 900px) { .pensar .band-grid.deco > .cx-ex { display: flex; } .pensar .band-grid.deco > :nth-child(2) { display: none; } }
+@media (max-width: 900px) { .pensar .band-grid.deco > .pensar-lado { display: block; } .pensar-lado > :not(.cx-ex) { display: none; } }
 
 /* ---------- los hilos de Conexiones, con su epígrafe */
 .tira > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
@@ -1111,3 +1112,6 @@ body[data-view="inicio"] .cx-ret { max-width: min(26rem, calc(100vw - 2rem)); }
 @media print { body.solo-hoja > :not(#imprenta) { display: none !important; } #imprenta { page: hoja; } #imprenta .hoja > header, #imprenta .hoja > footer { display: flex !important; } .hoja { break-inside: avoid; } }
 .hoja > footer::before { display: none; } .hoja header b { white-space: nowrap; } .sa-r .btn { margin-top: .8rem; } .sa #comunBox { padding: 0 1.4rem 1.4rem; } .sa .comun { margin: 0; } .sa .comun > :is(h3, .help) { display: none; }
 .h-controversias > :is(.ho-t, .ho-d) { order: -1; } .hoja.h-controversias > header { margin-top: 1cqw; } .h-controversias .ho-t { flex: 0 0 60cqw; rotate: 180deg; padding-block: 8cqw 12cqw; } .h-controversias .ho-t b { font-size: 7cqw; }
+@media (min-width: 1240px) { .pensar .cx-ex { margin-top: -7rem; } }
+@media (min-width: 1060px) and (max-width: 1239px) { .pensar .cx-ex { margin-top: -5.5rem; } }
+@media (max-width: 900px) { .cx-ex { justify-self: start; } }
