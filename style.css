@@ -1059,7 +1059,8 @@ body[data-view="inicio"] .cx-ret { max-width: min(26rem, calc(100vw - 2rem)); }
 @media (max-width: 560px) { .cartel { grid-template-columns: 1fr; } .cartel svg { max-height: 12rem; } }
 .activity .btn.ghost:disabled, .activity .btn:disabled { opacity: .4; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .cx, .vl-k { transition: none; } .cq-map *, .cq-map::after, .cq-map *::after, .huella.nueva, .lz-hint.go { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .lz-hint.go { animation: none; opacity: .9; } }
-@media print { body.solo-cartel :is(.game > .band, .jg-h, .calle, .narrow-head, .jg-fin, #jg > :not(#vlC), #vlC h4) { display: none !important; } body.solo-cartel .activity { border: 0 !important; box-shadow: none !important; } .cartel { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { body.solo-cartel :is(.game > .band, .jg-h, .calle, .narrow-head, .jg-fin, #jg > :not(#vlC), #vlC h4) { display: none !important; } body.solo-cartel .activity { border: 0 !important; box-shadow: none !important; } .cartel { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .toast { display: none; }
+  body.solo-cartel .cartel { zoom: 1.35; min-height: 17cm; align-content: center; align-items: center; } }
 
 .mp-v { min-width: 0; max-width: 30rem; margin-inline: auto; } .mp-v text { font-size: 19px; }
 .toast { border: 1.5px solid var(--sheet); }

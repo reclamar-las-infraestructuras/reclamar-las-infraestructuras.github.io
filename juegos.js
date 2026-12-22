@@ -374,7 +374,7 @@ window.RI_JUEGOS = (h) => {
     const t = T.volar, R = ['x', 'y', 'z'], P = Object.keys(t.preg), COL = { con: '#f2b233', desde: '#1b7d78', como: '#c73a27' };
     const S = store.get('cometa', { i: [0, 0, 0], hold: [0, 0, 0], own: '', r: {} });
     const val = k => k === 0 && S.own ? S.own : t[R[k]][S.i[k]];
-    const ysi = () => put(t.ysi, { x: val(0), y: val(1), z: val(2) });
+    const ysi = () => put(t.ysi, { x: val(0), y: val(1), z: val(2) }).replace(/ a el /g, ' al ');
     const bow = (x, y, c) => `<path d="M${x - 13} ${y - 8}L${x + 13} ${y + 8}V${y - 8}L${x - 13} ${y + 8}Z" fill="${c}" stroke="#2b2118" stroke-width="1.5"/>`;
     const kite = n => `<path d="M0 -62L42 -12L0 62L-42 -12Z" fill="#fffaf0"/><path d="M0 -62V-12H-42Z" fill="#c73a27"/><path d="M0 -62L42 -12H0Z" fill="#f2b233"/><path d="M-42 -12H0V62Z" fill="#2f6fa6"/><path d="M42 -12H0V62Z" fill="#4f9e6b"/><path d="M0 -62L42 -12L0 62L-42 -12ZM0 -62V62M-42 -12H42" fill="none" stroke="#2b2118" stroke-width="2"/><path d="M0 62q-14 22 0 44t0 44t0 40" fill="none" stroke="#2b2118" stroke-width="2"/>${n.map((k, i) => bow(0, 92 + i * 38, COL[k])).join('')}`;
     const done = () => P.filter(k => (S.r[k] || '').trim());
