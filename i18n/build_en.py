@@ -9,7 +9,7 @@ Entradas (las fuentes siguen siendo las españolas):
   index.html    + i18n/index.en.txt    -> en.html
 
 interfaz.en.json (textos de «Conexiones» y de los juegos) se escribe a mano: aquí solo se
-comprueba que tiene las mismas claves que interfaz.json. juegos.js sirve para los dos idiomas.
+comprueba que tiene las mismas claves que interfaz.json. juegos.js y subsuelo.js sirven para los dos idiomas.
 
 textos.en.json es un diccionario {texto en español: traducción}. Si cambia un texto de
 content.json, el script lo lista como «sin traducir» (y lo deja en español) hasta que se
