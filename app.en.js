@@ -461,46 +461,7 @@
   // La historia de Carmen (juego 4), contada con dos dibujos: la calle en corte y el barrio visto desde arriba.
   // Cada paso enciende unas clases en la figura; los textos están en interfaz.json (sub).
   const SUB = ['corte tapa', 'corte tapa lluvia inunda', 'corte tapa lluvia inunda veces', 'corte dist', 'corte dist san lluvia inunda', 'corte dist san sens', 'plano l1', 'plano l1 l2', 'plano l1 l2 l3', 'corte dist san sens cerrado'];
-  function canalSvg() {
-    const l = T.sub.l, INK2 = '#2b2118';
-    const casa = (x, w, y, c) => `<rect x="${x}" y="${y}" width="${w}" height="${250 - y}" fill="${c}" stroke="${INK2}" stroke-width="2"/>${Array.from({ length: Math.floor((250 - y) / 58) }, (_, j) => Array.from({ length: Math.floor(w / 46) }, (_, i) => `<rect x="${x + 14 + i * 44}" y="${y + 16 + j * 56}" width="22" height="32" fill="#f6ead0" stroke="${INK2}" stroke-width="1.5"/>`).join('')).join('')}`;
-    const gota = (x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -22C10 -6 16 2 16 10A16 16 0 0 1 -16 10C-16 2 -10 -6 0 -22Z" fill="#2f6fa6" stroke="#fffaf0" stroke-width="2.5"/>`;
-    const sens = [[90, 340], [250, 340], [430, 340], [700, 340], [60, 446], [300, 446], [560, 446], [740, 446]];
-    const nube = (x, k) => `<g transform="translate(${x} 58) scale(1.3)"><path d="M-40 14a17 17 0 0 1 6 -33a25 25 0 0 1 45 -5a20 20 0 0 1 24 38z" fill="#3f4c58" stroke="${INK2}" stroke-width="2"/><text y="5" fill="#fff">${esc(l.vez[k])}</text></g>`;
-    // barrio de 6 × 4: se inundan las manzanas donde coinciden tubería vieja y arroyo
-    const VIEJA = [1, 2, 6, 7, 8, 12, 13, 14, 15, 19], FL = { 7: 3, 8: 5, 14: 6, 15: 4 }, cx = k => 94 + (k % 6) * 122, cy = k => 92 + Math.floor(k / 6) * 116;
-    return `<svg class="canal" viewBox="0 0 800 600" role="img" aria-label="${esc(T.sub.area)}">
-      <g class="c-corte">
-        <rect width="800" height="250" fill="#b7dbe4"/><rect class="c-gris" width="800" height="250" fill="#62788a"/>
-        <g class="c-sol"><circle cx="218" cy="62" r="30" fill="#f2b233" stroke="${INK2}" stroke-width="2"/></g>
-        ${casa(20, 150, 90, '#d9b273')}${casa(600, 180, 60, '#cfd9c0')}${casa(270, 280, 20, '#b4553f')}
-        <rect x="270" y="140" width="280" height="110" fill="#fbeecb" stroke="${INK2}" stroke-width="3"/>
-        <g stroke="${INK2}" stroke-width="2"><rect x="290" y="158" width="44" height="42" fill="#cfe6e6"/><path d="M312 158V200M290 179H334" /><path d="M470 140v14m-14 14l6 -14h16l6 14z" fill="#f2b233"/><path d="M356 214h74v28h-74zM350 206h10v38h-10zM426 206h10v38h-10z" fill="#2f6fa6"/><path d="M512 208h28v42h-28z" fill="#fffaf0"/><path d="M526 208v-10h-12" fill="none" stroke-width="4"/></g>
-        <g class="c-carmen"><path d="M463 250v-34q0 -12 14 -12t14 12v34z" fill="#c73a27" stroke="${INK2}" stroke-width="2"/><circle cx="477" cy="191" r="11" fill="#e8b48c" stroke="${INK2}" stroke-width="2"/><path d="M465 191q0 -15 12 -15t12 15q-4 -8 -12 -8t-12 8z" fill="${INK2}"/></g>
-        <g class="c-agua-casa"><rect x="272" y="212" width="276" height="37" fill="#3f86b8" opacity=".82"/><path d="M272 212q12 -7 23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0t23 0" fill="none" stroke="#e6f3f8" stroke-width="3"/></g>
-        <g class="c-eti"><rect x="345" y="92" width="150" height="42" rx="13" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="420" y="122">${esc(l.carmen)}</text></g>
-        <g class="c-rain">${Array.from({ length: 60 }, (_, k) => { const x = (k * 137) % 800, y = (k * 71) % 235; return `<line x1="${x}" y1="${y}" x2="${x - 7}" y2="${y + 20}" style="--d:${(k % 9) * .1}s"/>`; }).join('')}</g>
-        <g class="c-veces">${[66, 192, 720].map(nube).join('')}<g><path d="M512 104h272a12 12 0 0 1 12 12v34a12 12 0 0 1 -12 12h-190l-24 22l4 -22h-62a12 12 0 0 1 -12 -12v-34a12 12 0 0 1 12 -12z" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="648" y="141">${esc(l.tecnico)}</text></g></g>
-        <rect y="250" width="800" height="350" fill="#7a5238"/><rect y="250" width="800" height="16" fill="#8f8577" stroke="${INK2}" stroke-width="2"/>
-        <g fill="#5e3d29">${Array.from({ length: 46 }, (_, k) => `<ellipse cx="${(k * 173) % 790 + 5}" cy="${285 + (k * 97) % 305}" rx="${3 + k % 4}" ry="${2 + k % 3}"/>`).join('')}</g>
-        <g class="c-dist"><path class="t" d="M0 340H800M526 340V244"/><path class="a" d="M0 340H800M526 340V244"/><g class="c-eti"><rect x="556" y="277" width="226" height="44" rx="14" fill="#fffaf0" stroke="#2f6fa6" stroke-width="3"/><text x="669" y="308">${esc(l.limpia)}</text></g></g>
-        <g class="c-san"><path d="M0 430H800V510H0Z" fill="#4a3a30" stroke="#a59a8a" stroke-width="9"/><path d="M320 250V432M140 266V432" stroke="#a59a8a" stroke-width="30"/><path d="M320 250V438M140 266V438" stroke="#4a3a30" stroke-width="18"/><rect class="c-sucia" y="446" width="800" height="60" fill="#6f8f5c"/><path class="b" d="M0 476H800"/><path class="sube" d="M320 480V262"/><g class="c-eti"><rect x="556" y="532" width="226" height="44" rx="14" fill="#fffaf0" stroke="#6f8f5c" stroke-width="3"/><text x="669" y="563">${esc(l.sucia)}</text></g></g>
-        <g class="c-sens">${sens.map(([x, y], k) => `<g transform="translate(${x} ${y})" style="--d:${k * .17}s"><circle class="o" r="12"/><circle class="p" r="9"/></g>`).join('')}</g>
-        <g class="c-tapa"><rect y="267" width="800" height="333" fill="#3d291d"/><text x="400" y="440">${esc(l.que)}</text></g>
-        <g class="c-lock"><rect x="230" y="345" width="340" height="150" rx="14" fill="#2b2118" stroke="#c73a27" stroke-width="5"/><path d="M382 400v-14a18 18 0 0 1 36 0v14" fill="none" stroke="#f2b233" stroke-width="7"/><rect x="373" y="400" width="54" height="40" rx="6" fill="#f2b233"/><text x="400" y="475">${esc(l.cerrado)}</text></g>
-      </g>
-      <g class="c-plano">
-        <rect width="800" height="600" fill="#a59a8a"/>
-        ${Array.from({ length: 24 }, (_, k) => `<g transform="translate(${cx(k)} ${cy(k)})"><rect x="-52" y="-49" width="104" height="98" rx="7" fill="#efe3c6" stroke="${INK2}" stroke-width="2"/>${VIEJA.includes(k) ? '<rect class="v" x="-51" y="-48" width="102" height="96" rx="6" fill="#c4563f"/>' : ''}<g class="tejado" fill="none" stroke="${INK2}" stroke-width="1.5" opacity=".4"><path d="M-38 -34h30v26h-30zM8 -34h30v26h-30zM-38 10h30v26h-30zM8 10h30v26h-30z"/></g></g>`).join('')}
-        <path class="rio" d="M-10 60C120 70 130 210 220 208S330 230 336 320S440 330 466 330S480 420 580 448S700 470 810 440"/>
-        ${Object.entries(FL).map(([k, n]) => `<rect class="cruce" x="${cx(k) - 56}" y="${cy(k) - 53}" width="112" height="106" rx="9"/>`).join('')}
-        <g class="gotas">${Object.entries(FL).map(([k, n]) => `${gota(cx(k), cy(k) + 2, 1.25)}<text x="${cx(k)}" y="${cy(k) + 21}" fill="#fff">${n}</text>`).join('')}
-          <g class="c-eti"><rect x="${cx(14) - 58}" y="${cy(14) + 32}" width="116" height="36" rx="18" fill="#fffaf0" stroke="${INK2}" stroke-width="2"/><text x="${cx(14)}" y="${cy(14) + 58}">${esc(l.carmen)}</text></g></g>
-        <g class="ley"><rect y="514" width="800" height="86" fill="#fffaf0"/><path d="M0 514H800" stroke="${INK2}" stroke-width="3"/>
-          <g class="g1">${gota(32, 560, .9)}<text x="56" y="566">${esc(l.casas)}</text></g><g class="g2"><rect x="266" y="542" width="34" height="32" rx="5" fill="#c4563f" stroke="${INK2}" stroke-width="2"/><text x="308" y="566">${esc(l.viejas)}</text></g><g class="g3"><path d="M512 558q10 -14 20 0t20 0" fill="none" stroke="#3b8ed0" stroke-width="10" stroke-linecap="round"/><text x="564" y="566">${esc(l.arroyo)}</text></g></g>
-      </g>
-    </svg>`;
-  }
+  const canalSvg = () => window.RI_SUBSUELO(T.sub.l, esc, T.sub.area); // el dibujo está en subsuelo.js
   V.subsuelo = () => { const t = T.sub, last = t.pasos.length - 1; return `
     <section class="canal-page">
       <div class="canal-stage"><div class="canal-fig ${SUB[0]}"><p class="canal-cap ui" id="canalCap">${t.corte}</p>${canalSvg()}</div></div>
